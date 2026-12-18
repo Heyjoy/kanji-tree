@@ -109,10 +109,10 @@
       background: rgba(255,255,255,0.06);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 10px 6px 28px;
+      padding: 6px 26px 6px 28px;
       border-radius: 8px;
       font-size: 12.5px;
-      width: 185px;
+      width: 220px;
       outline: none;
       transition: border-color .15s, background .15s;
     }
@@ -126,6 +126,104 @@
       font-size: 12px;
       color: var(--text-faint);
       pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      color: var(--text-faint);
+      cursor: pointer;
+      font-size: 12px;
+      display: none;
+      padding: 2px 4px;
+    }
+    .search-clear:hover { color: #fff; }
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 300px;
+      max-width: 88vw;
+      max-height: 340px;
+      overflow-y: auto;
+      background: rgba(18, 21, 28, 0.98);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.65);
+      display: none;
+      z-index: 60;
+      padding: 5px;
+    }
+    .search-dropdown.open { display: block; }
+    .search-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background .12s;
+    }
+    .search-item:hover, .search-item.active {
+      background: rgba(234, 182, 103, 0.16);
+    }
+    .search-item-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .search-item .k-mini {
+      width: 19px; height: 19px;
+      border-radius: 4px;
+      background: var(--seal);
+      color: #fff;
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .search-item .k-mini.empty {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-faint);
+      font-family: inherit;
+    }
+    .search-item-handle {
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .search-item-name {
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .search-item-meta {
+      font-size: 10.5px;
+      color: var(--gold);
+      flex-shrink: 0;
+      text-align: right;
+    }
+    .search-empty {
+      padding: 10px 10px 8px;
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .search-empty button {
+      margin-top: 8px;
+      width: 100%;
+      justify-content: center;
     }
 
     .seg {
@@ -681,13 +779,16 @@
     </div>
 
     <div class="controls">
-      <div class="search-box">
+      <div class="search-box" id="search-box">
         <span class="icon">🔍</span>
-        <input id="search-input" type="text" placeholder="搜 @handle 或汉字…" autocomplete="off" />
+        <input id="search-input" type="text" placeholder="输用户名 @handle 定位…" autocomplete="off" />
+        <button id="search-clear" class="search-clear" title="清空">✕</button>
+        <div id="search-dropdown" class="search-dropdown"></div>
       </div>
 
       <div class="seg" role="group" aria-label="Layout">
-        <button id="btn-layout-tree" class="active" title="横向代数演化树">演化树</button>
+        <button id="btn-layout-waterfall" class="active" title="从上到下瀑布树">瀑布树</button>
+        <button id="btn-layout-tree" title="从左到右横向演化树">横向树</button>
         <button id="btn-layout-force" title="力导向星系图（可拖拽）">星系图</button>
       </div>
 
@@ -775,10 +876,12 @@
     let RAW_META = {};
     let NODES_MAP = new Map(); // id -> node
     let LIVE_IDS = new Set();
-    let LAYOUT = 'tree'; // 'tree' | 'force'
+    let LAYOUT = 'waterfall'; // 'waterfall' | 'tree' | 'force'
     let FORCE_SIM = null;
     let FORCE_NODES = [];
     let SHOW_BACKBONE = true;
+    let SEARCH_RESULTS = [];
+    let SEARCH_CURSOR = -1;
     let ACTIVE_KANJI = '';
     let SELECTED_ID = '';
     let TIME_CUTOFF = Infinity;
@@ -918,7 +1021,106 @@
       gGuides.selectAll('*').remove();
 
       let nodes, links;
-      if (LAYOUT === 'tree') {
+      if (LAYOUT === 'waterfall') {
+        // 从上到下瀑布树：横向节点间距 114px，垂直代数层高 78px
+        const dx = 114;
+        const dy = 78;
+        const treeLayout = d3.tree()
+          .nodeSize([dx, dy])
+          .separation((a, b) => (a.parent === b.parent ? 1.04 : 1.24));
+        treeLayout(root);
+        nodes = root.descendants();
+        links = root.links();
+
+        const maxD = d3.max(nodes, d => d.depth) || 0;
+        const minX = (d3.min(nodes, d => d.x) || 0) - 86;
+        const maxX = (d3.max(nodes, d => d.x) || 0) + 86;
+        for (let g = 0; g <= maxD; g++) {
+          const gy = g * dy;
+          gGuides.append('line')
+            .attr('class', 'gen-guide')
+            .attr('x1', minX).attr('y1', gy)
+            .attr('x2', maxX).attr('y2', gy);
+          gGuides.append('text')
+            .attr('class', 'gen-label')
+            .attr('x', minX - 18).attr('y', gy + 3.5)
+            .text(`G${String(g).padStart(2, '0')}`);
+        }
+
+        const linkGen = d3.linkVertical().x(d => d.x).y(d => d.y);
+        gLinks.selectAll('path.link')
+          .data(links, d => d.target.id)
+          .join('path')
+          .attr('class', d => {
+            const cls = ['link'];
+            if (SHOW_BACKBONE && d.target.data.on_backbone) cls.push('backbone');
+            if (LIVE_IDS.has(d.target.id)) cls.push('live-edge');
+            return cls.join(' ');
+          })
+          .attr('d', linkGen);
+
+        const nodeSel = gNodes.selectAll('g.node')
+          .data(nodes, d => d.id)
+          .join(enter => {
+            const g = enter.append('g').attr('class', 'node');
+            g.append('circle').attr('class', 'halo');
+            g.append('circle').attr('class', 'core');
+            g.append('rect').attr('class', 'kanji-box');
+            g.append('text').attr('class', 'kanji-char');
+            g.append('text').attr('class', 'handle-label');
+            return g;
+          });
+
+        nodeSel
+          .on('.drag', null)
+          .attr('class', d => {
+            const cls = ['node'];
+            if (SHOW_BACKBONE && d.data.on_backbone) cls.push('backbone');
+            if (LIVE_IDS.has(d.id)) cls.push('live-node');
+            return cls.join(' ');
+          })
+          .attr('transform', d => `translate(${d.x},${d.y})`)
+          .on('mouseenter', (_, d) => applyHighlight(d.id))
+          .on('mouseleave', () => applyHighlight())
+          .on('click', (ev, d) => {
+            ev.stopPropagation();
+            selectNode(d.id);
+          });
+
+        nodeSel.each(function(d) {
+          const g = d3.select(this);
+          const isRoot = d.id === RAW_META.root_id;
+          const r = isRoot ? 10.5 : nodeRadius(d.data);
+          const col = LIVE_IDS.has(d.id) ? '#f472b6' : (SCRIPT_COLOR[d.data.script] || '#9aa3b2');
+          g.select('circle.core')
+            .attr('r', r)
+            .attr('fill', col)
+            .attr('stroke', (d.data.on_backbone && SHOW_BACKBONE) || isRoot ? '#eab667' : '#0c0e12')
+            .attr('stroke-width', isRoot ? 2.8 : (d.data.on_backbone && SHOW_BACKBONE ? 2.1 : 1.3));
+          g.select('circle.halo')
+            .attr('r', r + 5)
+            .attr('stroke', d.data.on_backbone || isRoot ? '#eab667' : col)
+            .style('opacity', isRoot ? 0.7 : null);
+
+          const hasK = !!d.data.kanji;
+          g.select('rect.kanji-box')
+            .style('display', hasK ? null : 'none')
+            .attr('x', r + 5).attr('y', -9).attr('width', 17).attr('height', 17);
+          g.select('text.kanji-char')
+            .style('display', hasK ? null : 'none')
+            .attr('x', r + 13.5).attr('y', -0.5)
+            .text(d.data.kanji || '');
+
+          const rawHandle = `@${d.data.handle}`;
+          const shortHandle = rawHandle.length > 15 ? rawHandle.slice(0, 14) + '…' : rawHandle;
+          g.select('text.handle-label')
+            .attr('x', 0)
+            .attr('y', isRoot ? -(r + 10) : (r + 14))
+            .attr('text-anchor', 'middle')
+            .text(isRoot ? `源头 @${d.data.handle}` : shortHandle);
+        });
+
+      } else if (LAYOUT === 'tree') {
         const dx = 25;
         const dy = 132;
         const treeLayout = d3.tree()
@@ -1144,7 +1346,10 @@
       const H = wrap.clientHeight;
       if (focusId) {
         let tx = null, ty = null;
-        if (LAYOUT === 'tree' && CURRENT_ROOT) {
+        if (LAYOUT === 'waterfall' && CURRENT_ROOT) {
+          const target = CURRENT_ROOT.descendants().find(d => d.id === focusId);
+          if (target) { tx = target.x; ty = target.y; }
+        } else if (LAYOUT === 'tree' && CURRENT_ROOT) {
           const target = CURRENT_ROOT.descendants().find(d => d.id === focusId);
           if (target) { tx = target.y; ty = target.x; }
         } else if (LAYOUT === 'force') {
@@ -1155,7 +1360,7 @@
           const k = 1.25;
           svg.transition().duration(480).call(
             zoom.transform,
-            d3.zoomIdentity.translate(W * 0.44 - tx * k, H * 0.5 - ty * k).scale(k)
+            d3.zoomIdentity.translate(W * 0.44 - tx * k, H * 0.48 - ty * k).scale(k)
           );
           return;
         }
@@ -1485,18 +1690,16 @@
         applyHighlight();
       });
 
-      document.getElementById('btn-layout-tree').onclick = () => {
-        LAYOUT = 'tree';
-        document.getElementById('btn-layout-tree').classList.add('active');
-        document.getElementById('btn-layout-force').classList.remove('active');
+      function setLayout(mode) {
+        LAYOUT = mode;
+        document.getElementById('btn-layout-waterfall').classList.toggle('active', mode === 'waterfall');
+        document.getElementById('btn-layout-tree').classList.toggle('active', mode === 'tree');
+        document.getElementById('btn-layout-force').classList.toggle('active', mode === 'force');
         renderTree(true);
-      };
-      document.getElementById('btn-layout-force').onclick = () => {
-        LAYOUT = 'force';
-        document.getElementById('btn-layout-force').classList.add('active');
-        document.getElementById('btn-layout-tree').classList.remove('active');
-        renderTree(true);
-      };
+      }
+      document.getElementById('btn-layout-waterfall').onclick = () => setLayout('waterfall');
+      document.getElementById('btn-layout-tree').onclick = () => setLayout('tree');
+      document.getElementById('btn-layout-force').onclick = () => setLayout('force');
       document.getElementById('btn-backbone').onclick = (e) => {
         SHOW_BACKBONE = !SHOW_BACKBONE;
         e.currentTarget.classList.toggle('active-toggle', SHOW_BACKBONE);
@@ -1511,19 +1714,135 @@
         applyHighlight();
       };
 
-      let searchTimer = null;
-      document.getElementById('search-input').addEventListener('input', (e) => {
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => {
-          applyHighlight();
-          const q = e.target.value.trim().toLowerCase().replace(/^@/, '');
-          if (!q) return;
-          const exact = Array.from(NODES_MAP.values()).find(n => n.handle.toLowerCase() === q);
-          if (exact) {
-            selectNode(exact.id);
-            fitView(exact.id);
+      /* ---------- Username / Kanji Jump Search ---------- */
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      const searchDD = document.getElementById('search-dropdown');
+
+      function closeSearchDD() {
+        searchDD.classList.remove('open');
+        SEARCH_CURSOR = -1;
+      }
+
+      function jumpToNode(nodeId) {
+        closeSearchDD();
+        // 如果正在回放中途，自动拉满时间轴保证节点可见
+        if (TIME_CUTOFF !== Infinity) {
+          stopPlayback();
+          setSliderPct(100);
+        }
+        selectNode(nodeId);
+        fitView(nodeId);
+      }
+
+      function renderSearchDD(raw) {
+        const q = raw.trim().toLowerCase().replace(/^@/, '');
+        searchClear.style.display = raw ? 'inline' : 'none';
+        if (!q) {
+          closeSearchDD();
+          SEARCH_RESULTS = [];
+          return;
+        }
+        const all = Array.from(NODES_MAP.values());
+        const scored = [];
+        for (const n of all) {
+          const h = n.handle.toLowerCase();
+          const nm = (n.name || '').toLowerCase();
+          const k = n.kanji || '';
+          let score = 0;
+          if (h === q) score = 100;
+          else if (h.startsWith(q)) score = 80;
+          else if (h.includes(q)) score = 60;
+          else if (k === q) score = 55;
+          else if (nm.includes(q)) score = 40;
+          if (score > 0) scored.push({ n, score });
+        }
+        scored.sort((a, b) => b.score - a.score || (b.n.views || 0) - (a.n.views || 0));
+        SEARCH_RESULTS = scored.slice(0, 14).map(x => x.n);
+        SEARCH_CURSOR = SEARCH_RESULTS.length ? 0 : -1;
+
+        if (!SEARCH_RESULTS.length) {
+          searchDD.innerHTML = `
+            <div class="search-empty">
+              未在当前快照中找到 <b>@${escapeHtml(q)}</b>（可能尚未被公开索引收录）。
+              <button class="btn btn-primary" id="btn-dd-live">➕ 贴上推文链接实时入树</button>
+            </div>`;
+          searchDD.classList.add('open');
+          document.getElementById('btn-dd-live').onclick = () => {
+            closeSearchDD();
+            document.getElementById('live-modal').classList.add('open');
+            document.getElementById('live-url-input').focus();
+          };
+          return;
+        }
+
+        searchDD.innerHTML = SEARCH_RESULTS.map((n, idx) => `
+          <div class="search-item ${idx === SEARCH_CURSOR ? 'active' : ''}" data-id="${n.id}" data-idx="${idx}">
+            <div class="search-item-left">
+              <span class="k-mini ${n.kanji ? '' : 'empty'}">${escapeHtml(n.kanji || '·')}</span>
+              <div style="min-width:0">
+                <div class="search-item-handle">@${escapeHtml(n.handle)}</div>
+                <div class="search-item-name">${escapeHtml(n.name || '')}</div>
+              </div>
+            </div>
+            <div class="search-item-meta">G${String(n.depth).padStart(2, '0')} · ${fmtNum(n.views)}</div>
+          </div>
+        `).join('');
+        searchDD.classList.add('open');
+        searchDD.querySelectorAll('.search-item').forEach(el => {
+          el.onclick = () => {
+            const node = NODES_MAP.get(el.dataset.id);
+            if (node) searchInput.value = '@' + node.handle;
+            jumpToNode(el.dataset.id);
+          };
+        });
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        renderSearchDD(e.target.value);
+        applyHighlight();
+      });
+      searchInput.addEventListener('focus', () => {
+        if (searchInput.value.trim()) renderSearchDD(searchInput.value);
+      });
+      searchInput.addEventListener('keydown', (e) => {
+        if (!searchDD.classList.contains('open') || !SEARCH_RESULTS.length) {
+          if (e.key === 'Enter' && SEARCH_RESULTS.length) jumpToNode(SEARCH_RESULTS[0].id);
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          SEARCH_CURSOR = (SEARCH_CURSOR + 1) % SEARCH_RESULTS.length;
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          SEARCH_CURSOR = (SEARCH_CURSOR - 1 + SEARCH_RESULTS.length) % SEARCH_RESULTS.length;
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const pick = SEARCH_RESULTS[Math.max(0, SEARCH_CURSOR)];
+          if (pick) {
+            searchInput.value = '@' + pick.handle;
+            jumpToNode(pick.id);
           }
-        }, 140);
+          return;
+        } else if (e.key === 'Escape') {
+          closeSearchDD();
+          return;
+        } else {
+          return;
+        }
+        searchDD.querySelectorAll('.search-item').forEach((el, idx) => {
+          el.classList.toggle('active', idx === SEARCH_CURSOR);
+        });
+      });
+      searchClear.onclick = () => {
+        searchInput.value = '';
+        searchClear.style.display = 'none';
+        closeSearchDD();
+        applyHighlight();
+        searchInput.focus();
+      };
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('search-box').contains(e.target)) closeSearchDD();
       });
 
       document.getElementById('time-slider').addEventListener('input', (e) => {
@@ -1560,10 +1879,17 @@
         if (e.key === 'Enter') runLiveTrace();
       });
 
-      // 支持 URL 参数 ?tweet=... 直接分享并定位节点，甚至现场入树
+      // 支持 URL 参数 ?user=handle 或 ?tweet=... 直接分享并定位节点
       const params = new URLSearchParams(location.search);
+      const qUser = (params.get('user') || '').trim().toLowerCase().replace(/^@/, '');
       const qTweet = params.get('tweet');
-      if (qTweet) {
+      if (qUser) {
+        const hit = Array.from(NODES_MAP.values()).find(n => n.handle.toLowerCase() === qUser);
+        if (hit) {
+          selectNode(hit.id);
+          fitView(hit.id);
+        }
+      } else if (qTweet) {
         const tid = extractTweetId(qTweet);
         if (tid && NODES_MAP.has(tid)) {
           selectNode(tid);
