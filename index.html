@@ -295,13 +295,13 @@
 
     .link {
       fill: none;
-      stroke: rgba(154, 163, 178, 0.25);
+      stroke: rgba(154, 163, 178, 0.24);
       stroke-width: 1.5px;
-      transition: stroke .18s, stroke-opacity .18s, stroke-width .18s;
+      transition: stroke .22s, stroke-opacity .22s, stroke-width .22s;
     }
     .link.backbone {
-      stroke: rgba(234, 182, 103, 0.58);
-      stroke-width: 2.3px;
+      stroke: rgba(234, 182, 103, 0.52);
+      stroke-width: 2.2px;
     }
     .link.live-edge {
       stroke: var(--live);
@@ -317,8 +317,59 @@
       stroke-opacity: 0.08 !important;
     }
 
-    .node { cursor: pointer; }
-    .node.dimmed { opacity: 0.16; }
+    /* Flowing energy pulse along backbone / active lineage */
+    @keyframes flowDash {
+      from { stroke-dashoffset: 36; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .link-flow {
+      fill: none;
+      stroke: #ffe4a3;
+      stroke-width: 2.4px;
+      stroke-linecap: round;
+      stroke-dasharray: 8 28;
+      opacity: 0.85;
+      pointer-events: none;
+      filter: drop-shadow(0 0 5px rgba(234, 182, 103, 0.85));
+      animation: flowDash 1.35s linear infinite;
+    }
+    .link-flow.dimmed { opacity: 0 !important; }
+    .link-flow.highlighted {
+      stroke: #fff3c4;
+      stroke-width: 3px;
+      opacity: 1;
+      animation-duration: 0.9s;
+    }
+
+    /* Root ambient breath & target locator ping */
+    @keyframes rootBreath {
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      50%      { transform: scale(1.45); opacity: 0.18; }
+    }
+    @keyframes pingRipple {
+      0%   { r: 8; opacity: 0.95; stroke-width: 3px; }
+      100% { r: 44; opacity: 0; stroke-width: 0.5px; }
+    }
+    circle.root-pulse {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.8px;
+      pointer-events: none;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rootBreath 2.6s ease-in-out infinite;
+    }
+    circle.ping-ring {
+      fill: none;
+      stroke: #fde68a;
+      pointer-events: none;
+      animation: pingRipple 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .node { cursor: pointer; transition: opacity .22s; }
+    .node.dimmed { opacity: 0.14; }
+    .node circle.core { transition: r .18s, filter .18s; }
+    .node:hover circle.core { filter: drop-shadow(0 0 8px rgba(234, 182, 103, 0.85)); }
     .node circle.halo {
       fill: none;
       stroke-width: 1.5px;
@@ -794,7 +845,7 @@
 
       <button id="btn-backbone" class="btn active-toggle" title="高亮 @heyjo_Z 考古的 16 代主干线">★ 16代主干</button>
       <button id="btn-fit" class="btn" title="重置视角适配全树">⌖ 居中</button>
-      <button id="btn-open-live" class="btn btn-primary">➕ 测你的推文</button>
+      <button id="btn-open-find" class="btn btn-primary">📍 找到我在哪</button>
     </div>
   </header>
 
@@ -836,21 +887,36 @@
     </div>
   </footer>
 
-  <!-- Real-time Tweet Trace Modal -->
-  <div class="modal-backdrop" id="live-modal">
+  <!-- Find My Account & Live Trace Modal -->
+  <div class="modal-backdrop" id="find-modal">
     <div class="modal">
-      <h2>🌱 实时把你的推文接进传播树</h2>
+      <h2>📍 输入你的 X 账号，找到你在哪一代</h2>
       <p class="desc">
-        粘贴你参与「年度汉字」那条推文的链接（或 19 位推文 ID）。浏览器会直接通过公开 FxTwitter 接口向上追溯你的 Quote 血脉链，<b>纯前端实时计算、无需登录</b>，立刻告诉你你是第几代、从谁那里分叉！
+        直接输入你的 X 用户名（如 <b>@heyjo_Z</b> 或 <b>chengyongru</b>），立刻在传播树中定位你的位置、高亮整条传承血脉；若尚未在公开快照中，也能一步接入你的推文实时上树。
       </p>
       <div class="modal-input-row">
-        <input id="live-url-input" type="text" placeholder="https://x.com/username/status/2133..." />
-        <button id="btn-run-live" class="btn btn-primary">追溯入树</button>
+        <input id="find-handle-input" type="text" placeholder="输入你的 X 用户名（例如 @heyjo_Z）" autocomplete="off" />
+        <button id="btn-run-find" class="btn btn-primary">查找定位</button>
       </div>
-      <div id="live-status"></div>
+
+      <div id="find-status" style="display:none;font-size:12px;line-height:1.55;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text-dim);white-space:pre-line;margin-bottom:10px;"></div>
+
+      <div id="live-fallback-box" style="display:none;border-top:1px solid var(--border);padding-top:12px;margin-top:8px;">
+        <div style="font-size:12px;color:var(--gold);font-weight:600;margin-bottom:8px;">🌱 没在快照里？2 步实时把自己接进树：</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <a id="btn-x-self-search" class="btn" href="#" target="_blank" rel="noopener">① 点此去 X 找到我发过的年度汉字帖 ↗</a>
+        </div>
+        <div class="modal-input-row" style="margin-bottom:8px;">
+          <input id="live-url-input" type="text" placeholder="② 粘贴那条推文链接 https://x.com/.../status/..." />
+          <button id="btn-run-live" class="btn btn-primary">实时入树</button>
+        </div>
+        <div id="live-status"></div>
+      </div>
+
       <div class="modal-foot">
         <a id="btn-submit-issue" class="btn" href="#" target="_blank" rel="noopener" style="display:none;">📌 提交收录进主树</a>
-        <button id="btn-close-live" class="btn" style="margin-left:auto;">关闭</button>
+        <button id="btn-toggle-url-mode" class="btn" style="font-size:11.5px;color:var(--text-dim);">我有推文链接，直接贴 ▾</button>
+        <button id="btn-close-find" class="btn" style="margin-left:auto;">关闭</button>
       </div>
     </div>
   </div>
@@ -893,7 +959,9 @@
     const gRoot = svg.append('g').attr('class', 'viewport');
     const gGuides = gRoot.append('g').attr('class', 'guides');
     const gLinks = gRoot.append('g').attr('class', 'links');
+    const gFlow = gRoot.append('g').attr('class', 'flow-links');
     const gNodes = gRoot.append('g').attr('class', 'nodes');
+    const gFx = gRoot.append('g').attr('class', 'fx-layer');
 
     const zoom = d3.zoom()
       .scaleExtent([0.15, 3.5])
@@ -1013,12 +1081,33 @@
     }
 
     let CURRENT_ROOT = null;
+    let NODE_POS = new Map(); // id -> {x, y}
 
-    function renderTree(autoFit = false) {
+    function emitPing(nodeId) {
+      const pos = NODE_POS.get(nodeId);
+      if (!pos) return;
+      gFx.selectAll('*').remove();
+      [0, 220, 440].forEach(delay => {
+        setTimeout(() => {
+          const p = NODE_POS.get(nodeId);
+          if (!p) return;
+          gFx.append('circle')
+            .attr('class', 'ping-ring')
+            .attr('cx', p.x)
+            .attr('cy', p.y)
+            .attr('r', 8)
+            .on('animationend', function() { d3.select(this).remove(); });
+        }, delay);
+      });
+    }
+
+    function renderTree(autoFit = false, animateCascade = false) {
       if (FORCE_SIM) { FORCE_SIM.stop(); FORCE_SIM = null; }
       const root = buildHierarchy();
       CURRENT_ROOT = root;
+      NODE_POS = new Map();
       gGuides.selectAll('*').remove();
+      gFx.selectAll('*').remove();
 
       let nodes, links;
       if (LAYOUT === 'waterfall') {
@@ -1031,6 +1120,7 @@
         treeLayout(root);
         nodes = root.descendants();
         links = root.links();
+        nodes.forEach(d => NODE_POS.set(d.id, { x: d.x, y: d.y }));
 
         const maxD = d3.max(nodes, d => d.depth) || 0;
         const minX = (d3.min(nodes, d => d.x) || 0) - 86;
@@ -1048,7 +1138,7 @@
         }
 
         const linkGen = d3.linkVertical().x(d => d.x).y(d => d.y);
-        gLinks.selectAll('path.link')
+        const linkSel = gLinks.selectAll('path.link')
           .data(links, d => d.target.id)
           .join('path')
           .attr('class', d => {
@@ -1059,10 +1149,34 @@
           })
           .attr('d', linkGen);
 
+        // 流动光脉层（主干与高亮血脉）
+        gFlow.selectAll('path.link-flow')
+          .data(links, d => d.target.id)
+          .join('path')
+          .attr('class', 'link-flow')
+          .attr('d', linkGen)
+          .style('display', d => (SHOW_BACKBONE && d.target.data.on_backbone) || LIVE_IDS.has(d.target.id) ? null : 'none');
+
+        if (animateCascade) {
+          linkSel.each(function(d) {
+            const len = this.getTotalLength ? this.getTotalLength() : 120;
+            d3.select(this)
+              .attr('stroke-dasharray', `${len} ${len}`)
+              .attr('stroke-dashoffset', len)
+              .transition()
+              .delay(Math.min(d.source.depth * 55, 1100))
+              .duration(420)
+              .ease(d3.easeCubicOut)
+              .attr('stroke-dashoffset', 0)
+              .on('end', function() { d3.select(this).attr('stroke-dasharray', LIVE_IDS.has(d.target.id) ? '5 3' : null); });
+          });
+        }
+
         const nodeSel = gNodes.selectAll('g.node')
           .data(nodes, d => d.id)
           .join(enter => {
             const g = enter.append('g').attr('class', 'node');
+            g.append('circle').attr('class', 'root-pulse');
             g.append('circle').attr('class', 'halo');
             g.append('circle').attr('class', 'core');
             g.append('rect').attr('class', 'kanji-box');
@@ -1079,19 +1193,38 @@
             if (LIVE_IDS.has(d.id)) cls.push('live-node');
             return cls.join(' ');
           })
-          .attr('transform', d => `translate(${d.x},${d.y})`)
           .on('mouseenter', (_, d) => applyHighlight(d.id))
           .on('mouseleave', () => applyHighlight())
           .on('click', (ev, d) => {
             ev.stopPropagation();
-            selectNode(d.id);
+            selectNode(d.id, true);
           });
+
+        if (animateCascade) {
+          nodeSel
+            .attr('transform', d => `translate(${d.x},${d.y - 14}) scale(0.35)`)
+            .style('opacity', 0)
+            .transition()
+            .delay(d => Math.min(d.depth * 55, 1150))
+            .duration(380)
+            .ease(d3.easeBackOut.overshoot(1.2))
+            .attr('transform', d => `translate(${d.x},${d.y}) scale(1)`)
+            .style('opacity', 1);
+        } else {
+          nodeSel
+            .interrupt()
+            .style('opacity', 1)
+            .attr('transform', d => `translate(${d.x},${d.y})`);
+        }
 
         nodeSel.each(function(d) {
           const g = d3.select(this);
           const isRoot = d.id === RAW_META.root_id;
           const r = isRoot ? 10.5 : nodeRadius(d.data);
           const col = LIVE_IDS.has(d.id) ? '#f472b6' : (SCRIPT_COLOR[d.data.script] || '#9aa3b2');
+          g.select('circle.root-pulse')
+            .style('display', isRoot ? null : 'none')
+            .attr('r', r + 8);
           g.select('circle.core')
             .attr('r', r)
             .attr('fill', col)
@@ -1129,8 +1262,8 @@
         treeLayout(root);
         nodes = root.descendants();
         links = root.links();
+        nodes.forEach(d => NODE_POS.set(d.id, { x: d.y, y: d.x }));
 
-        // 绘制代数标尺
         const maxD = d3.max(nodes, d => d.depth) || 0;
         const minX = (d3.min(nodes, d => d.x) || 0) - 34;
         const maxX = (d3.max(nodes, d => d.x) || 0) + 34;
@@ -1147,7 +1280,7 @@
         }
 
         const linkGen = d3.linkHorizontal().x(d => d.y).y(d => d.x);
-        gLinks.selectAll('path.link')
+        const linkSel = gLinks.selectAll('path.link')
           .data(links, d => d.target.id)
           .join('path')
           .attr('class', d => {
@@ -1158,10 +1291,33 @@
           })
           .attr('d', linkGen);
 
+        gFlow.selectAll('path.link-flow')
+          .data(links, d => d.target.id)
+          .join('path')
+          .attr('class', 'link-flow')
+          .attr('d', linkGen)
+          .style('display', d => (SHOW_BACKBONE && d.target.data.on_backbone) || LIVE_IDS.has(d.target.id) ? null : 'none');
+
+        if (animateCascade) {
+          linkSel.each(function(d) {
+            const len = this.getTotalLength ? this.getTotalLength() : 120;
+            d3.select(this)
+              .attr('stroke-dasharray', `${len} ${len}`)
+              .attr('stroke-dashoffset', len)
+              .transition()
+              .delay(Math.min(d.source.depth * 48, 1000))
+              .duration(380)
+              .ease(d3.easeCubicOut)
+              .attr('stroke-dashoffset', 0)
+              .on('end', function() { d3.select(this).attr('stroke-dasharray', LIVE_IDS.has(d.target.id) ? '5 3' : null); });
+          });
+        }
+
         const nodeSel = gNodes.selectAll('g.node')
           .data(nodes, d => d.id)
           .join(enter => {
             const g = enter.append('g').attr('class', 'node');
+            g.append('circle').attr('class', 'root-pulse');
             g.append('circle').attr('class', 'halo');
             g.append('circle').attr('class', 'core');
             g.append('rect').attr('class', 'kanji-box');
@@ -1178,19 +1334,35 @@
             if (LIVE_IDS.has(d.id)) cls.push('live-node');
             return cls.join(' ');
           })
-          .attr('transform', d => `translate(${d.y},${d.x})`)
           .on('mouseenter', (_, d) => applyHighlight(d.id))
           .on('mouseleave', () => applyHighlight())
           .on('click', (ev, d) => {
             ev.stopPropagation();
-            selectNode(d.id);
+            selectNode(d.id, true);
           });
+
+        if (animateCascade) {
+          nodeSel
+            .attr('transform', d => `translate(${d.y - 12},${d.x}) scale(0.4)`)
+            .style('opacity', 0)
+            .transition()
+            .delay(d => Math.min(d.depth * 48, 1050))
+            .duration(340)
+            .ease(d3.easeBackOut.overshoot(1.15))
+            .attr('transform', d => `translate(${d.y},${d.x}) scale(1)`)
+            .style('opacity', 1);
+        } else {
+          nodeSel.interrupt().style('opacity', 1).attr('transform', d => `translate(${d.y},${d.x})`);
+        }
 
         nodeSel.each(function(d) {
           const g = d3.select(this);
           const isRoot = d.id === RAW_META.root_id;
           const r = isRoot ? 9.5 : nodeRadius(d.data);
           const col = LIVE_IDS.has(d.id) ? '#f472b6' : (SCRIPT_COLOR[d.data.script] || '#9aa3b2');
+          g.select('circle.root-pulse')
+            .style('display', isRoot ? null : 'none')
+            .attr('r', r + 8);
           g.select('circle.core')
             .attr('r', r)
             .attr('fill', col)
@@ -1245,10 +1417,17 @@
             return cls.join(' ');
           });
 
+        const flowSel = gFlow.selectAll('path.link-flow')
+          .data(links, d => d.target.id)
+          .join('path')
+          .attr('class', 'link-flow')
+          .style('display', d => (SHOW_BACKBONE && d.target.data.on_backbone) || LIVE_IDS.has(d.target.id) ? null : 'none');
+
         const nodeSel = gNodes.selectAll('g.node')
           .data(nodes, d => d.id)
           .join(enter => {
             const g = enter.append('g').attr('class', 'node');
+            g.append('circle').attr('class', 'root-pulse');
             g.append('circle').attr('class', 'halo');
             g.append('circle').attr('class', 'core');
             g.append('rect').attr('class', 'kanji-box');
@@ -1258,6 +1437,8 @@
           });
 
         nodeSel
+          .interrupt()
+          .style('opacity', 1)
           .attr('class', d => {
             const cls = ['node'];
             if (SHOW_BACKBONE && d.data.on_backbone) cls.push('backbone');
@@ -1268,7 +1449,7 @@
           .on('mouseleave', () => applyHighlight())
           .on('click', (ev, d) => {
             ev.stopPropagation();
-            selectNode(d.id);
+            selectNode(d.id, true);
           });
 
         nodeSel.each(function(d) {
@@ -1276,6 +1457,9 @@
           const isRoot = d.id === RAW_META.root_id;
           const r = isRoot ? 11 : nodeRadius(d.data) + (d.data.quotes >= 10 ? 2 : 0);
           const col = LIVE_IDS.has(d.id) ? '#f472b6' : (SCRIPT_COLOR[d.data.script] || '#9aa3b2');
+          g.select('circle.root-pulse')
+            .style('display', isRoot ? null : 'none')
+            .attr('r', r + 8);
           g.select('circle.core')
             .attr('r', r)
             .attr('fill', col)
@@ -1301,14 +1485,17 @@
             .text(isRoot ? `源头 @${d.data.handle}` : `@${d.data.handle}`);
         });
 
+        const arcD = d => {
+          const dx = d.target.x - d.source.x;
+          const dy = d.target.y - d.source.y;
+          const dr = Math.hypot(dx, dy) * 1.65;
+          return `M${d.source.x},${d.source.y}A${dr},${dr} 0 0,1 ${d.target.x},${d.target.y}`;
+        };
         const tickFn = () => {
-          linkSel.attr('d', d => {
-            const dx = d.target.x - d.source.x;
-            const dy = d.target.y - d.source.y;
-            const dr = Math.hypot(dx, dy) * 1.65;
-            return `M${d.source.x},${d.source.y}A${dr},${dr} 0 0,1 ${d.target.x},${d.target.y}`;
-          });
+          linkSel.attr('d', arcD);
+          flowSel.attr('d', arcD);
           nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
+          nodes.forEach(n => NODE_POS.set(n.id, { x: n.x, y: n.y }));
         };
 
         FORCE_SIM = d3.forceSimulation(nodes)
@@ -1319,8 +1506,7 @@
           .force('y', d3.forceY(H * 0.5).strength(0.06))
           .on('tick', tickFn);
 
-        // 先静默迭代 140 步让星系图秒出稳态，不等慢悠悠晃动
-        FORCE_SIM.tick(140);
+        FORCE_SIM.tick(120);
         tickFn();
 
         nodeSel.call(d3.drag()
@@ -1411,11 +1597,21 @@
       gLinks.selectAll('path.link')
         .classed('highlighted', d => activeIds ? (activeIds.has(d.target.id) && activeIds.has(d.source.id)) : false)
         .classed('dimmed', d => activeIds ? !(activeIds.has(d.target.id) && activeIds.has(d.source.id)) : false);
+
+      // 流动光脉：有选中/悬停血脉时沿血脉流光，否则沿 16 代主干与实时分支流光
+      gFlow.selectAll('path.link-flow')
+        .style('display', d => {
+          if (activeIds) return (activeIds.has(d.target.id) && activeIds.has(d.source.id)) ? null : 'none';
+          return ((SHOW_BACKBONE && d.target.data.on_backbone) || LIVE_IDS.has(d.target.id)) ? null : 'none';
+        })
+        .classed('highlighted', d => !!(activeIds && activeIds.has(d.target.id) && activeIds.has(d.source.id)))
+        .classed('dimmed', false);
     }
 
-    function selectNode(id) {
+    function selectNode(id, withPing = false) {
       SELECTED_ID = id;
       applyHighlight();
+      if (withPing) emitPing(id);
       const n = NODES_MAP.get(id);
       if (!n) return;
       const panel = document.getElementById('detail-panel');
@@ -1479,7 +1675,7 @@
 
         <div class="detail-actions">
           <a class="btn btn-primary" href="https://x.com/${encodeURIComponent(n.handle)}/status/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">↗ 打开 X 原帖</a>
-          <button class="btn" id="btn-focus-node">⌖ 定位居中</button>
+          <button class="btn" id="btn-copy-share">🔗 复制定位链</button>
         </div>
       `;
       panel.classList.add('open');
@@ -1488,10 +1684,15 @@
         panel.classList.remove('open');
         applyHighlight();
       };
-      document.getElementById('btn-focus-node').onclick = () => fitView(id);
+      document.getElementById('btn-copy-share').onclick = (ev) => {
+        const url = `${location.origin}${location.pathname}?user=${encodeURIComponent(n.handle)}`;
+        navigator.clipboard?.writeText(url).catch(() => {});
+        ev.currentTarget.textContent = '✓ 已复制分享链';
+        setTimeout(() => { ev.currentTarget.textContent = '🔗 复制定位链'; }, 1600);
+      };
       panel.querySelectorAll('.crumb').forEach(el => {
         el.onclick = () => {
-          selectNode(el.dataset.id);
+          selectNode(el.dataset.id, true);
           fitView(el.dataset.id);
         };
       });
@@ -1681,7 +1882,7 @@
 
       updateKPI();
       renderKanjiChips();
-      renderTree(true);
+      renderTree(true, true);
 
       // Events
       svg.on('click', () => {
@@ -1695,7 +1896,7 @@
         document.getElementById('btn-layout-waterfall').classList.toggle('active', mode === 'waterfall');
         document.getElementById('btn-layout-tree').classList.toggle('active', mode === 'tree');
         document.getElementById('btn-layout-force').classList.toggle('active', mode === 'force');
-        renderTree(true);
+        renderTree(true, mode !== 'force');
       }
       document.getElementById('btn-layout-waterfall').onclick = () => setLayout('waterfall');
       document.getElementById('btn-layout-tree').onclick = () => setLayout('tree');
@@ -1731,7 +1932,7 @@
           stopPlayback();
           setSliderPct(100);
         }
-        selectNode(nodeId);
+        selectNode(nodeId, true);
         fitView(nodeId);
       }
 
@@ -1764,14 +1965,13 @@
         if (!SEARCH_RESULTS.length) {
           searchDD.innerHTML = `
             <div class="search-empty">
-              未在当前快照中找到 <b>@${escapeHtml(q)}</b>（可能尚未被公开索引收录）。
-              <button class="btn btn-primary" id="btn-dd-live">➕ 贴上推文链接实时入树</button>
+              当前 111 人快照里还没收录 <b>@${escapeHtml(q)}</b>。
+              <button class="btn btn-primary" id="btn-dd-live">📍 去定位或实时入树 →</button>
             </div>`;
           searchDD.classList.add('open');
           document.getElementById('btn-dd-live').onclick = () => {
             closeSearchDD();
-            document.getElementById('live-modal').classList.add('open');
-            document.getElementById('live-url-input').focus();
+            openFindModal(q, true);
           };
           return;
         }
@@ -1866,14 +2066,97 @@
         }, 180);
       };
 
-      // Live modal
-      const modal = document.getElementById('live-modal');
-      document.getElementById('btn-open-live').onclick = () => {
-        modal.classList.add('open');
-        document.getElementById('live-url-input').focus();
+      /* ---------- Find My Account Modal ---------- */
+      const findModal = document.getElementById('find-modal');
+      const findInput = document.getElementById('find-handle-input');
+      const findStatus = document.getElementById('find-status');
+      const liveFallback = document.getElementById('live-fallback-box');
+
+      function openFindModal(prefillHandle = '', autoRun = false) {
+        findModal.classList.add('open');
+        findStatus.style.display = 'none';
+        liveFallback.style.display = 'none';
+        document.getElementById('live-status').className = '';
+        document.getElementById('btn-submit-issue').style.display = 'none';
+        if (prefillHandle) findInput.value = prefillHandle.startsWith('@') ? prefillHandle : '@' + prefillHandle;
+        setTimeout(() => findInput.focus(), 40);
+        if (autoRun && prefillHandle) runFindMyAccount();
+      }
+
+      function runFindMyAccount() {
+        const raw = findInput.value.trim();
+        if (!raw) {
+          findStatus.style.display = 'block';
+          findStatus.style.borderColor = 'rgba(248,113,113,0.45)';
+          findStatus.style.color = '#fecaca';
+          findStatus.textContent = '请输入你的 X 用户名（例如 @heyjo_Z），或者贴上推文链接。';
+          return;
+        }
+        // 如果用户直接贴了推文 URL，无缝转去实时爬链
+        if (/status\/\d{15,22}/.test(raw)) {
+          liveFallback.style.display = 'block';
+          document.getElementById('live-url-input').value = raw;
+          runLiveTrace();
+          return;
+        }
+
+        const q = raw.replace(/^@/, '').toLowerCase();
+        const all = Array.from(NODES_MAP.values());
+        const exact = all.find(n => n.handle.toLowerCase() === q);
+        const partial = !exact ? all.filter(n => n.handle.toLowerCase().includes(q) || (n.name || '').toLowerCase().includes(q)) : [];
+        const hit = exact || (partial.length === 1 ? partial[0] : null);
+
+        if (hit) {
+          findModal.classList.remove('open');
+          searchInput.value = '@' + hit.handle;
+          searchClear.style.display = 'inline';
+          jumpToNode(hit.id);
+          return;
+        }
+
+        if (partial.length > 1) {
+          findStatus.style.display = 'block';
+          findStatus.style.borderColor = 'rgba(234,182,103,0.45)';
+          findStatus.style.color = '#fde68a';
+          findStatus.innerHTML = `匹配到 ${partial.length} 个相近账号，点击直接定位：` +
+            `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">` +
+            partial.slice(0, 8).map(n =>
+              `<button class="btn" data-jump="${n.id}" style="padding:4px 9px;">@${escapeHtml(n.handle)} (G${n.depth})</button>`
+            ).join('') + `</div>`;
+          findStatus.querySelectorAll('[data-jump]').forEach(btn => {
+            btn.onclick = () => {
+              findModal.classList.remove('open');
+              jumpToNode(btn.dataset.jump);
+            };
+          });
+          return;
+        }
+
+        // 未在快照中找到 -> 提供一键去 X 找自己帖 + 贴链接实时入树
+        findStatus.style.display = 'block';
+        findStatus.style.borderColor = 'rgba(234,182,103,0.4)';
+        findStatus.style.color = '#e6dfd0';
+        findStatus.textContent = `当前 ${NODES_MAP.size} 人公开快照里暂未收录 @${q}（私密账号、刚发不久或未进入公开搜索）。\n点下方按钮找到你那条年度汉字推文，贴进来即可 3 秒实时接入传播树！`;
+        const searchQ = encodeURIComponent(`from:${q} (一字汉字 OR 汉字 OR 漢字 OR grok)`);
+        document.getElementById('btn-x-self-search').href = `https://x.com/search?q=${searchQ}&f=live`;
+        liveFallback.style.display = 'block';
+      }
+
+      document.getElementById('btn-open-find').onclick = () => openFindModal('');
+      document.getElementById('btn-close-find').onclick = () => findModal.classList.remove('open');
+      findModal.onclick = (e) => { if (e.target === findModal) findModal.classList.remove('open'); };
+      document.getElementById('btn-run-find').onclick = runFindMyAccount;
+      findInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runFindMyAccount(); });
+      document.getElementById('btn-toggle-url-mode').onclick = () => {
+        const show = liveFallback.style.display === 'none';
+        liveFallback.style.display = show ? 'block' : 'none';
+        if (show) {
+          const h = findInput.value.trim().replace(/^@/, '');
+          const searchQ = encodeURIComponent(h ? `from:${h} (一字汉字 OR 汉字 OR 漢字 OR grok)` : `(回顾我一年的帖子 OR 今年の漢字コンテスト) @grok`);
+          document.getElementById('btn-x-self-search').href = `https://x.com/search?q=${searchQ}&f=live`;
+          document.getElementById('live-url-input').focus();
+        }
       };
-      document.getElementById('btn-close-live').onclick = () => modal.classList.remove('open');
-      modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
       document.getElementById('btn-run-live').onclick = runLiveTrace;
       document.getElementById('live-url-input').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') runLiveTrace();
@@ -1886,17 +2169,18 @@
       if (qUser) {
         const hit = Array.from(NODES_MAP.values()).find(n => n.handle.toLowerCase() === qUser);
         if (hit) {
-          selectNode(hit.id);
-          fitView(hit.id);
+          setTimeout(() => jumpToNode(hit.id), 450);
+        } else {
+          openFindModal(qUser, true);
         }
       } else if (qTweet) {
         const tid = extractTweetId(qTweet);
         if (tid && NODES_MAP.has(tid)) {
-          selectNode(tid);
-          fitView(tid);
+          setTimeout(() => jumpToNode(tid), 450);
         } else if (tid) {
+          openFindModal('');
+          liveFallback.style.display = 'block';
           document.getElementById('live-url-input').value = qTweet;
-          modal.classList.add('open');
           runLiveTrace();
         }
       }
