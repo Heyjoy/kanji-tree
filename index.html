@@ -4,10 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026 X 年度汉字 · 跨语种 Quote 传播树</title>
-  <meta name="description" content="追踪 @DurantRaym93677 发起的 @grok 年度汉字接力：跨越日/简/繁/英/俄五种文字、21 代传承的实时交互传播树。贴上你的推文链接即可现场实时入树。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <meta name="description" content="追踪 @DurantRaym93677 发起的 @grok 年度汉字接力：跨越日/简/繁/英/俄五种文字、22 代传承的交互瀑布传播树与热力图。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 X 年度汉字 · 跨语种 Quote 传播树" />
+  <meta property="og:description" content="111+ 活人节点 · 22 代传承 · 5 种文字。输入你的 X 用户名，立刻定位你在第几代、谁传给了你。" />
+  <meta property="og:url" content="https://heyjoy.github.io/kanji-tree/" />
+  <meta property="og:image" content="https://heyjoy.github.io/kanji-tree/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026 X 年度汉字 · 跨语种 Quote 传播树" />
+  <meta name="twitter:description" content="顺着一条日语 @grok 年度汉字 Quote 链画出 22 代跨语种传播瀑布树。输入你的 X 用户名找到你在哪里。" />
+  <meta name="twitter:image" content="https://heyjoy.github.io/kanji-tree/og-image.png" />
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <style>
     :root {
@@ -67,7 +73,7 @@
       border-radius: 6px;
       background: var(--seal);
       color: #fff6f2;
-      font-family: 'Noto Serif SC', serif;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
       font-weight: 900;
       font-size: 20px;
       display: grid;
@@ -412,13 +418,129 @@
     }
     .node text.kanji-char {
       fill: #fff9f5;
-      font-family: 'Noto Serif SC', serif;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
       font-weight: 700;
       font-size: 10.5px;
       text-anchor: middle;
       dominant-baseline: central;
       pointer-events: none;
     }
+    .milestone-tag rect {
+      fill: rgba(20, 24, 34, 0.92);
+      stroke: rgba(234, 182, 103, 0.55);
+      stroke-width: 1px;
+      rx: 5px;
+    }
+    .milestone-tag text {
+      fill: #fde68a;
+      font-size: 10px;
+      font-weight: 600;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .milestone-tag line {
+      stroke: rgba(234, 182, 103, 0.5);
+      stroke-width: 1px;
+      stroke-dasharray: 2 2;
+    }
+
+    /* Stats & Heatmap Modal */
+    .modal-wide {
+      width: 880px;
+      max-width: 96vw;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .stats-top-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-tile {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat-tile .sv { font-size: 20px; font-weight: 700; color: #fff; }
+    .stat-tile .sk { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+    .hm-section-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold);
+      margin: 12px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hm-wrap {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      overflow-x: auto;
+    }
+    .hm-grid {
+      display: grid;
+      gap: 3px;
+      align-items: center;
+      font-size: 10px;
+      color: var(--text-faint);
+    }
+    .hm-cell {
+      height: 18px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: transform .12s, outline .12s;
+      display: grid;
+      place-items: center;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.88);
+    }
+    .hm-cell:hover { transform: scale(1.14); outline: 1.5px solid #fff; z-index: 2; }
+    .hm-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .hub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 12px;
+      transition: border-color .15s;
+    }
+    .hub-row:hover { border-color: var(--gold); }
+    .script-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      margin: 8px 0;
+    }
+    .script-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+    .mobile-drawer-btn { display: none; }
     .gen-guide {
       stroke: rgba(255,255,255,0.035);
       stroke-dasharray: 3 5;
@@ -809,11 +931,33 @@
     }
 
     @media (max-width: 780px) {
-      .left-dock { display: none; }
+      .left-dock {
+        display: none;
+        top: auto;
+        bottom: 58px;
+        left: 10px;
+        right: 10px;
+        max-width: none;
+        z-index: 35;
+      }
+      .left-dock.mobile-open { display: flex; }
+      .mobile-drawer-btn { display: inline-flex; }
       .footnote { display: none; }
-      .search-box input { width: 135px; }
-      header { padding: 8px 12px; }
-      #canvas-wrap { padding-top: 96px; }
+      .brand-sub { display: none; }
+      .search-box input { width: 145px; }
+      #btn-backbone, #btn-fit { display: none; }
+      header { padding: 8px 10px; gap: 6px 8px; }
+      #canvas-wrap { padding-top: 90px; }
+      #detail-panel {
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: 52px;
+        width: auto;
+        max-height: 58vh;
+      }
+      .stats-top-grid { grid-template-columns: repeat(2, 1fr); }
+      .hm-sub-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -844,6 +988,7 @@
       </div>
 
       <button id="btn-backbone" class="btn active-toggle" title="高亮 @heyjo_Z 考古的 16 代主干线">★ 16代主干</button>
+      <button id="btn-stats" class="btn" title="查看传播热力图与统计看板">🔥 热力图</button>
       <button id="btn-fit" class="btn" title="重置视角适配全树">⌖ 居中</button>
       <button id="btn-open-find" class="btn btn-primary">📍 找到我在哪</button>
     </div>
@@ -880,12 +1025,44 @@
       <button id="btn-play" class="btn" style="padding:4px 10px;">▶ 扩散回放</button>
       <input id="time-slider" type="range" min="0" max="100" value="100" />
       <span class="playback-time" id="time-label">全部节点</span>
+      <button id="btn-mobile-kanji" class="btn mobile-drawer-btn" style="padding:4px 9px;">字榜</button>
     </div>
-    <div class="footnote">
-      根帖 <a href="https://x.com/DurantRaym93677/status/2133273972972384336" target="_blank" rel="noopener">@DurantRaym93677</a> · 仅收录公开可检索 Quote 及实时追溯节点 ·
+    <div class="footnote" id="footnote-bar">
+      根帖 <a href="https://x.com/DurantRaym93677/status/2133273972972384336" target="_blank" rel="noopener">@DurantRaym93677</a> · 自动抓取公开快照 + 前端实时追溯 ·
       <a id="repo-link" href="https://github.com/Heyjoy/kanji-tree" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
+
+  <!-- Stats & Propagation Heatmap Modal -->
+  <div class="modal-backdrop" id="stats-modal">
+    <div class="modal modal-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">🔥 传播热力图与实时统计看板</h2>
+        <button class="close-btn" id="btn-close-stats">✕</button>
+      </div>
+      <div class="stats-top-grid" id="stats-top-grid"></div>
+
+      <div class="hm-section-title">
+        <span>时间 × 代数 爆发热力图（UTC+8 每 2 小时 × 代数分组，点击格子高亮该波节点）</span>
+        <span id="hm-updated" style="font-size:11px;color:var(--text-dim);font-weight:400;"></span>
+      </div>
+      <div class="hm-wrap"><div id="heatmap-box"></div></div>
+
+      <div class="hm-sub-grid">
+        <div>
+          <div class="hm-section-title"><span>🚀 头部传播枢纽（点击定位）</span></div>
+          <div class="hub-list" id="top-hubs-list"></div>
+        </div>
+        <div>
+          <div class="hm-section-title"><span>🌏 跨语种扩散分布</span></div>
+          <div class="script-bar" id="script-bar"></div>
+          <div class="script-legend" id="script-legend"></div>
+          <div class="hm-section-title" style="margin-top:14px;"><span>🧱 年度汉字 Top 10（点击筛选）</span></div>
+          <div class="kanji-chips" id="modal-kanji-chips" style="max-height:110px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Find My Account & Live Trace Modal -->
   <div class="modal-backdrop" id="find-modal">
@@ -914,7 +1091,6 @@
       </div>
 
       <div class="modal-foot">
-        <a id="btn-submit-issue" class="btn" href="#" target="_blank" rel="noopener" style="display:none;">📌 提交收录进主树</a>
         <button id="btn-toggle-url-mode" class="btn" style="font-size:11.5px;color:var(--text-dim);">我有推文链接，直接贴 ▾</button>
         <button id="btn-close-find" class="btn" style="margin-left:auto;">关闭</button>
       </div>
@@ -1252,6 +1428,28 @@
             .attr('text-anchor', 'middle')
             .text(isRoot ? `源头 @${d.data.handle}` : shortHandle);
         });
+
+        // 基因变异里程碑微标注（仅在瀑布树全量展示时出现，一目了然讲清跨语种故事）
+        if (TIME_CUTOFF === Infinity) {
+          const MILESTONES = [
+            { handle: 'zhiyeranxi', text: '🧬 译为简中', dx: -94, dy: -6 },
+            { handle: 'fexisnpc', text: '🧬 tag 脱落', dx: -86, dy: -4 },
+            { handle: '2196F3', text: '🧬 切英文→分出俄语', dx: 112, dy: -4 },
+            { handle: 'chengyongru', text: '⚡ 破万双支分叉', dx: -102, dy: -6 },
+          ];
+          const byHandle = new Map(nodes.map(d => [d.data.handle, d]));
+          for (const ms of MILESTONES) {
+            const dn = byHandle.get(ms.handle);
+            if (!dn) continue;
+            const mg = gGuides.append('g').attr('class', 'milestone-tag');
+            const tx = dn.x + ms.dx;
+            const ty = dn.y + ms.dy;
+            const w = ms.text.length * 10 + 18;
+            mg.append('line').attr('x1', dn.x).attr('y1', dn.y).attr('x2', tx).attr('y2', ty);
+            mg.append('rect').attr('x', tx - w / 2).attr('y', ty - 11).attr('width', w).attr('height', 22);
+            mg.append('text').attr('x', tx).attr('y', ty).text(ms.text);
+          }
+        }
 
       } else if (LAYOUT === 'tree') {
         const dx = 25;
@@ -1674,8 +1872,9 @@
         </div>
 
         <div class="detail-actions">
-          <a class="btn btn-primary" href="https://x.com/${encodeURIComponent(n.handle)}/status/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">↗ 打开 X 原帖</a>
-          <button class="btn" id="btn-copy-share">🔗 复制定位链</button>
+          <a class="btn btn-primary" href="https://x.com/${encodeURIComponent(n.handle)}/status/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">↗ X 原帖</a>
+          <button class="btn" id="btn-save-card">🖼️ 存血脉卡</button>
+          <button class="btn" id="btn-copy-share">🔗 链接</button>
         </div>
       `;
       panel.classList.add('open');
@@ -1684,16 +1883,247 @@
         panel.classList.remove('open');
         applyHighlight();
       };
+      document.getElementById('btn-save-card').onclick = () => downloadLineageCard(n, lineage);
       document.getElementById('btn-copy-share').onclick = (ev) => {
         const url = `${location.origin}${location.pathname}?user=${encodeURIComponent(n.handle)}`;
         navigator.clipboard?.writeText(url).catch(() => {});
-        ev.currentTarget.textContent = '✓ 已复制分享链';
-        setTimeout(() => { ev.currentTarget.textContent = '🔗 复制定位链'; }, 1600);
+        ev.currentTarget.textContent = '✓ 已复制';
+        setTimeout(() => { ev.currentTarget.textContent = '🔗 链接'; }, 1600);
       };
       panel.querySelectorAll('.crumb').forEach(el => {
         el.onclick = () => {
           selectNode(el.dataset.id, true);
           fitView(el.dataset.id);
+        };
+      });
+    }
+
+    /* ---------- Shareable Lineage Card PNG Generator ---------- */
+    function downloadLineageCard(n, lineage) {
+      const W = 1200, H = 630;
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+
+      // Background radial gradient
+      const bg = ctx.createRadialGradient(260, 140, 40, 600, 320, 760);
+      bg.addColorStop(0, '#1b2231');
+      bg.addColorStop(1, '#0b0d12');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle frame
+      ctx.strokeStyle = 'rgba(234, 182, 103, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+
+      // Top title
+      ctx.fillStyle = '#eab667';
+      ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillText('2026 X 年度汉字 · 跨语种 Quote 传播血脉卡', 64, 86);
+
+      // Seal box on left
+      const sealX = 64, sealY = 126, sealS = 168;
+      ctx.fillStyle = '#d9463e';
+      ctx.beginPath();
+      ctx.roundRect(sealX, sealY, sealS, sealS, 18);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#fff8f5';
+      ctx.font = '900 108px "Songti SC", "STSong", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(n.kanji || '字', sealX + sealS / 2, sealY + sealS / 2 + 4);
+
+      // Right of seal: Handle & meta
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 44px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillText(`@${n.handle}`, 268, 176);
+
+      ctx.fillStyle = '#eab667';
+      ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      const parentH = lineage.length >= 2 ? `@${lineage[lineage.length - 2].handle}` : '源头节点';
+      ctx.fillText(`第 ${n.depth} 代 (G${String(n.depth).padStart(2, '0')})  ·  接力自 ${parentH}  ·  ${fmtNum(n.views)} 曝光`, 268, 222);
+
+      // Kanji reason
+      ctx.fillStyle = '#cfd6e3';
+      ctx.font = '400 20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      const reason = n.kanji_reason ? `@grok 判词：${n.kanji_reason}` : `全树共 ${NODES_MAP.size} 节点 · 跨越 5 种文字`;
+      ctx.fillText(reason.slice(0, 44) + (reason.length > 44 ? '…' : ''), 268, 268);
+
+      // Lineage strip
+      ctx.fillStyle = 'rgba(255,255,255,0.04)';
+      ctx.beginPath();
+      ctx.roundRect(64, 326, W - 128, 194, 14);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#9aa3b2';
+      ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillText(`完整血脉路径（共 ${lineage.length} 站，从源头 @${RAW_META.root_handle} 一路传到你）`, 90, 364);
+
+      const chainText = lineage.map(x => `G${x.depth} @${x.handle}${x.kanji ? '(' + x.kanji + ')' : ''}`).join('  →  ');
+      ctx.fillStyle = '#eef0f4';
+      ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      // Simple word wrap
+      const words = chainText.split('  →  ');
+      let line = '', y = 402, lineCount = 0;
+      for (let i = 0; i < words.length; i++) {
+        const sep = i === 0 ? '' : ' → ';
+        const cand = line + sep + words[i];
+        if (ctx.measureText(cand).width > W - 180 && line) {
+          ctx.fillText(line + ' →', 90, y);
+          line = words[i];
+          y += 30;
+          lineCount++;
+          if (lineCount >= 3) break;
+        } else {
+          line = cand;
+        }
+      }
+      if (line && lineCount < 4) ctx.fillText(line, 90, y);
+
+      // Footer
+      ctx.fillStyle = '#9aa3b2';
+      ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillText('在线查找你在哪一代：https://heyjoy.github.io/kanji-tree/', 64, 572);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#eab667';
+      ctx.fillText('@heyjo_Z', W - 64, 572);
+
+      const a = document.createElement('a');
+      a.download = `kanji-lineage-${n.handle}.png`;
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    }
+
+    /* ---------- Stats & Propagation Heatmap ---------- */
+    function renderStatsAndHeatmap() {
+      const all = Array.from(NODES_MAP.values());
+      const maxD = d3.max(all, d => d.depth) || 0;
+      const totalViews = d3.sum(all, d => d.views || 0);
+      const totalQuotes = d3.sum(all, d => d.quotes || 0);
+      const kanjiN = all.filter(d => d.kanji).length;
+
+      document.getElementById('stats-top-grid').innerHTML = `
+        <div class="stat-tile"><div class="sv">${all.length}</div><div class="sk">已捕获活人节点</div></div>
+        <div class="stat-tile"><div class="sv">${maxD + 1} 代</div><div class="sk">最大传播深度</div></div>
+        <div class="stat-tile"><div class="sv">${fmtNum(totalViews)}</div><div class="sk">累计公开曝光</div></div>
+        <div class="stat-tile"><div class="sv">${totalQuotes}</div><div class="sk">全树累计引用数</div></div>
+      `;
+      const upd = RAW_META.updated_at_utc ? `快照更新：${RAW_META.updated_at_utc.replace('T', ' ').replace('Z', ' UTC')}` : '';
+      document.getElementById('hm-updated').textContent = upd;
+
+      // Build Time (2h buckets UTC+8) x Generation bands (G00-02, G03-05, ..., G18-21)
+      const tss = all.map(n => n.created_ts).filter(Boolean);
+      const minT = Math.floor((d3.min(tss) || 0) / 7200) * 7200;
+      const maxT = Math.ceil((d3.max(tss) || 0) / 7200) * 7200;
+      const cols = [];
+      for (let t = minT; t <= maxT; t += 7200) cols.push(t);
+      const bands = [];
+      for (let g = 0; g <= maxD; g += 3) bands.push([g, Math.min(g + 2, maxD)]);
+
+      const cellNodes = new Map();
+      let maxCnt = 1;
+      for (const n of all) {
+        if (!n.created_ts) continue;
+        const ci = Math.min(cols.length - 1, Math.max(0, Math.floor((n.created_ts - minT) / 7200)));
+        const ri = Math.floor(n.depth / 3);
+        const key = `${ri}_${ci}`;
+        if (!cellNodes.has(key)) cellNodes.set(key, []);
+        cellNodes.get(key).push(n);
+        if (cellNodes.get(key).length > maxCnt) maxCnt = cellNodes.get(key).length;
+      }
+
+      const hmBox = document.getElementById('heatmap-box');
+      const gridCols = `56px repeat(${cols.length}, minmax(30px, 1fr))`;
+      let html = `<div class="hm-grid" style="grid-template-columns:${gridCols};">`;
+      let prevDay = '';
+      html += `<div></div>` + cols.map(t => {
+        const s = fmtBJ(t); // MM-DD HH:MM
+        const day = s.slice(3, 5);
+        const hr = s.slice(6, 8);
+        const lbl = (day !== prevDay) ? `<b style="color:var(--gold)">${day}日</b><br>${hr}h` : `${hr}h`;
+        prevDay = day;
+        return `<div style="text-align:center;font-size:9px;line-height:1.15;white-space:nowrap;">${lbl}</div>`;
+      }).join('');
+
+      bands.forEach(([g0, g1], ri) => {
+        const bandLbl = g0 === g1 ? `G${String(g0).padStart(2,'0')}` : `G${String(g0).padStart(2,'0')}-${String(g1).padStart(2,'0')}`;
+        html += `<div style="font-weight:600;color:var(--text-dim);">${bandLbl}</div>`;
+        cols.forEach((t, ci) => {
+          const list = cellNodes.get(`${ri}_${ci}`) || [];
+          const cnt = list.length;
+          const intensity = cnt ? (0.18 + 0.82 * Math.sqrt(cnt / maxCnt)) : 0;
+          const bg = cnt
+            ? (cnt >= maxCnt * 0.65 ? `rgba(217, 70, 62, ${intensity.toFixed(2)})` : `rgba(234, 182, 103, ${intensity.toFixed(2)})`)
+            : 'rgba(255,255,255,0.035)';
+          const viewsSum = d3.sum(list, x => x.views || 0);
+          const title = cnt ? `${fmtBJ(t)} | G${g0}-G${g1}: ${cnt} 人 (${fmtNum(viewsSum)} 曝)` : '该时段无新增';
+          html += `<div class="hm-cell" data-cell="${ri}_${ci}" title="${escapeHtml(title)}" style="background:${bg};">${cnt || ''}</div>`;
+        });
+      });
+      html += `</div>`;
+      hmBox.innerHTML = html;
+
+      hmBox.querySelectorAll('.hm-cell').forEach(el => {
+        el.onclick = () => {
+          const list = cellNodes.get(el.dataset.cell);
+          if (!list || !list.length) return;
+          document.getElementById('stats-modal').classList.remove('open');
+          const top = list.slice().sort((a, b) => (b.views || 0) - (a.views || 0))[0];
+          jumpToNode(top.id);
+        };
+      });
+
+      // Top hubs
+      const hubs = all.slice().sort((a, b) => (b.quotes || 0) - (a.quotes || 0)).slice(0, 6);
+      document.getElementById('top-hubs-list').innerHTML = hubs.map(h => `
+        <div class="hub-row" data-hub="${h.id}">
+          <span><b style="color:var(--gold)">G${String(h.depth).padStart(2,'0')}</b> @${escapeHtml(h.handle)} ${h.kanji ? '【' + escapeHtml(h.kanji) + '】' : ''}</span>
+          <span style="color:var(--text-dim);font-size:11px;">${h.quotes} 引用 · ${fmtNum(h.views)} 曝</span>
+        </div>
+      `).join('');
+      document.querySelectorAll('#top-hubs-list .hub-row').forEach(el => {
+        el.onclick = () => {
+          document.getElementById('stats-modal').classList.remove('open');
+          jumpToNode(el.dataset.hub);
+        };
+      });
+
+      // Script breakdown
+      const scMap = new Map();
+      all.forEach(n => scMap.set(n.script, (scMap.get(n.script) || 0) + 1));
+      const scArr = Array.from(scMap.entries()).sort((a, b) => b[1] - a[1]);
+      document.getElementById('script-bar').innerHTML = scArr.map(([sc, cnt]) =>
+        `<div style="width:${(cnt / all.length * 100).toFixed(1)}%;background:${SCRIPT_COLOR[sc] || '#888'};" title="${SCRIPT_LABEL[sc] || sc}: ${cnt}"></div>`
+      ).join('');
+      document.getElementById('script-legend').innerHTML = scArr.map(([sc, cnt]) =>
+        `<span class="legend-item"><i class="dot" style="background:${SCRIPT_COLOR[sc] || '#888'}"></i>${SCRIPT_LABEL[sc] || sc} <b>${cnt}</b> (${(cnt/all.length*100).toFixed(1)}%)</span>`
+      ).join('');
+
+      // Modal kanji chips
+      const kMap = new Map();
+      all.forEach(n => { if (n.kanji) kMap.set(n.kanji, (kMap.get(n.kanji) || 0) + 1); });
+      const kTop = Array.from(kMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      const mkBox = document.getElementById('modal-kanji-chips');
+      mkBox.innerHTML = kTop.map(([ch, cnt]) =>
+        `<button class="k-chip" data-k="${escapeHtml(ch)}"><span class="k-badge">${escapeHtml(ch)}</span><span class="k-cnt">${cnt}</span></button>`
+      ).join('');
+      mkBox.querySelectorAll('.k-chip').forEach(btn => {
+        btn.onclick = () => {
+          ACTIVE_KANJI = btn.dataset.k;
+          document.getElementById('kanji-clear').style.display = 'inline';
+          document.getElementById('stats-modal').classList.remove('open');
+          renderKanjiChips();
+          applyHighlight();
         };
       });
     }
@@ -1745,8 +2175,6 @@
       const input = document.getElementById('live-url-input').value;
       const tid = extractTweetId(input);
       const statusEl = document.getElementById('live-status');
-      const issueBtn = document.getElementById('btn-submit-issue');
-      issueBtn.style.display = 'none';
 
       if (!tid) {
         statusEl.className = 'show err';
@@ -1829,15 +2257,7 @@
         statusEl.textContent =
           `🎉 成功实时入树！@${parent.handle} 位于第 ${parent.depth} 代 (G${String(parent.depth).padStart(2, '0')})，` +
           `从主树节点 @${anchorNode.handle} (G${anchorNode.depth}) 分叉，现场补全了 ${climbed.length} 个新节点！`;
-
-        const issueTitle = encodeURIComponent(`收录新分支: @${parent.handle} (G${parent.depth})`);
-        const issueBody = encodeURIComponent(
-          `推文链接：https://x.com/${parent.handle}/status/${parent.id}\n` +
-          `实时追溯接入点：@${anchorNode.handle} (G${anchorNode.depth})\n` +
-          `新增跳数：${climbed.length}`
-        );
-        issueBtn.href = `https://github.com/Heyjoy/kanji-tree/issues/new?title=${issueTitle}&body=${issueBody}`;
-        issueBtn.style.display = 'inline-flex';
+        setTimeout(() => document.getElementById('find-modal').classList.remove('open'), 1200);
       } catch (err) {
         statusEl.className = 'show err';
         statusEl.textContent = `实时追溯出错：${err.message || err}`;
@@ -2077,11 +2497,24 @@
         findStatus.style.display = 'none';
         liveFallback.style.display = 'none';
         document.getElementById('live-status').className = '';
-        document.getElementById('btn-submit-issue').style.display = 'none';
         if (prefillHandle) findInput.value = prefillHandle.startsWith('@') ? prefillHandle : '@' + prefillHandle;
         setTimeout(() => findInput.focus(), 40);
         if (autoRun && prefillHandle) runFindMyAccount();
       }
+
+      // Stats & Heatmap modal
+      const statsModal = document.getElementById('stats-modal');
+      document.getElementById('btn-stats').onclick = () => {
+        renderStatsAndHeatmap();
+        statsModal.classList.add('open');
+      };
+      document.getElementById('btn-close-stats').onclick = () => statsModal.classList.remove('open');
+      statsModal.onclick = (e) => { if (e.target === statsModal) statsModal.classList.remove('open'); };
+
+      // Mobile kanji drawer toggle
+      document.getElementById('btn-mobile-kanji').onclick = () => {
+        document.querySelector('.left-dock').classList.toggle('mobile-open');
+      };
 
       function runFindMyAccount() {
         const raw = findInput.value.trim();
