@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 X 年度汉字 · 跨语种 Quote 传播树</title>
+  <meta name="description" content="追踪 @DurantRaym93677 发起的 @grok 年度汉字接力：跨越日/简/繁/英/俄五种文字、21 代传承的实时交互传播树。贴上你的推文链接即可现场实时入树。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --bg-panel: rgba(18, 21, 28, 0.92);
+      --bg-card: #151922;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #eef0f4;
+      --text-dim: #9aa3b2;
+      --text-faint: #677080;
+      --seal: #d9463e;
+      --seal-glow: rgba(217, 70, 62, 0.35);
+      --gold: #eab667;
+      --ja: #f0655b;
+      --zhcn: #4cc2b8;
+      --zhtw: #7bd88f;
+      --en: #8d9bff;
+      --ru: #f59e42;
+      --live: #f472b6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 22% 18%, #161b26 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top bar */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 30;
+      background: rgba(12, 14, 18, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .brand-seal {
+      width: 34px; height: 34px;
+      border-radius: 6px;
+      background: var(--seal);
+      color: #fff6f2;
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 900;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px var(--seal-glow), inset 0 0 0 1.5px rgba(255,255,255,0.22);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-sub b { color: var(--text); font-weight: 600; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px 6px 28px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      width: 185px;
+      outline: none;
+      transition: border-color .15s, background .15s;
+    }
+    .search-box input:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.1);
+    }
+    .search-box .icon {
+      position: absolute;
+      left: 9px;
+      font-size: 12px;
+      color: var(--text-faint);
+      pointer-events: none;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .seg button {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all .15s;
+    }
+    .seg button.active {
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+    }
+
+    .btn {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255,255,255,0.13); border-color: var(--border-strong); }
+    .btn-primary {
+      background: linear-gradient(135deg, #d9463e, #b8322c);
+      border-color: rgba(255,255,255,0.18);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn.active-toggle {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(234, 182, 103, 0.12);
+    }
+
+    /* Main SVG canvas */
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      padding-top: 62px;
+      z-index: 1;
+    }
+    svg#tree-svg {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      display: block;
+    }
+    svg#tree-svg:active { cursor: grabbing; }
+
+    .link {
+      fill: none;
+      stroke: rgba(154, 163, 178, 0.25);
+      stroke-width: 1.5px;
+      transition: stroke .18s, stroke-opacity .18s, stroke-width .18s;
+    }
+    .link.backbone {
+      stroke: rgba(234, 182, 103, 0.58);
+      stroke-width: 2.3px;
+    }
+    .link.live-edge {
+      stroke: var(--live);
+      stroke-width: 2.5px;
+      stroke-dasharray: 5 3;
+    }
+    .link.highlighted {
+      stroke: var(--gold) !important;
+      stroke-width: 3px !important;
+      stroke-opacity: 1 !important;
+    }
+    .link.dimmed {
+      stroke-opacity: 0.08 !important;
+    }
+
+    .node { cursor: pointer; }
+    .node.dimmed { opacity: 0.16; }
+    .node circle.halo {
+      fill: none;
+      stroke-width: 1.5px;
+      opacity: 0;
+      transition: opacity .15s;
+    }
+    .node:hover circle.halo,
+    .node.selected circle.halo,
+    .node.highlighted circle.halo {
+      opacity: 0.9;
+    }
+    .node text.handle-label {
+      fill: #dce1ea;
+      font-size: 11px;
+      font-weight: 500;
+      paint-order: stroke;
+      stroke: rgba(12, 14, 18, 0.88);
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    .node.backbone text.handle-label {
+      fill: #f7deb0;
+      font-weight: 600;
+    }
+    .node.live-node text.handle-label {
+      fill: #fbcfe8;
+      font-weight: 700;
+    }
+    .node rect.kanji-box {
+      rx: 3px;
+      ry: 3px;
+      fill: var(--seal);
+      stroke: rgba(255, 240, 235, 0.35);
+      stroke-width: 0.8px;
+    }
+    .node.kanji-match rect.kanji-box {
+      fill: #f59e0b;
+      stroke: #fff;
+      stroke-width: 1.5px;
+    }
+    .node text.kanji-char {
+      fill: #fff9f5;
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      font-size: 10.5px;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .gen-guide {
+      stroke: rgba(255,255,255,0.035);
+      stroke-dasharray: 3 5;
+    }
+    .gen-label {
+      fill: rgba(255,255,255,0.22);
+      font-size: 10px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+
+    /* Legend & Kanji floating panel (left top — natural whitespace above G00-G07) */
+    .left-dock {
+      position: fixed;
+      left: 14px;
+      top: 72px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 268px;
+      pointer-events: none;
+    }
+    .dock-card {
+      pointer-events: auto;
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 11px;
+      color: var(--text-dim);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .kanji-bar-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-dim);
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+    .kanji-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .k-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px 2px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 11.5px;
+      transition: all .15s;
+    }
+    .k-chip:hover { border-color: var(--seal); background: rgba(217, 70, 62, 0.16); }
+    .k-chip.active { border-color: var(--gold); background: rgba(234, 182, 103, 0.24); color: #fff; }
+    .k-chip .k-badge {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      background: var(--seal);
+      color: #fff;
+      width: 18px; height: 18px;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+    }
+    .k-chip .k-cnt { color: var(--text-dim); font-size: 10.5px; }
+
+    /* Right detail drawer */
+    #detail-panel {
+      position: fixed;
+      top: 72px;
+      right: 14px;
+      bottom: 60px;
+      width: 340px;
+      max-width: calc(100vw - 28px);
+      z-index: 25;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 16px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    #detail-panel.open { display: flex; }
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .author-row img {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--border-strong);
+      background: #1e2430;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+    .author-handle { font-size: 12px; color: var(--text-dim); }
+    .close-btn {
+      background: rgba(255,255,255,0.07);
+      border: none;
+      color: var(--text-dim);
+      width: 26px; height: 26px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .close-btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
+
+    .kanji-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(217,70,62,0.16), rgba(234,182,103,0.08));
+      border: 1px solid rgba(217, 70, 62, 0.35);
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+    .kanji-stamp-lg {
+      width: 50px; height: 50px;
+      border-radius: 8px;
+      background: var(--seal);
+      color: #fff8f5;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 30px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px var(--seal-glow), inset 0 0 0 1.5px rgba(255,255,255,0.25);
+    }
+    .kanji-reason {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #e9dde0;
+    }
+    .kanji-reason small {
+      display: block;
+      color: var(--gold);
+      font-size: 10.5px;
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    .pill.gold { color: var(--gold); border-color: rgba(234,182,103,0.4); background: rgba(234,182,103,0.1); }
+    .pill.mut { color: #fca5a5; border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.12); }
+
+    .tweet-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #e4e8f0;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .metric-cell {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .metric-cell .v { font-size: 13.5px; font-weight: 700; color: #fff; }
+    .metric-cell .k { font-size: 10px; color: var(--text-faint); margin-top: 2px; }
+
+    .lineage-box {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .lineage-title {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+    .lineage-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+    }
+    .crumb {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text);
+      transition: all .15s;
+    }
+    .crumb:hover { border-color: var(--gold); color: var(--gold); }
+    .crumb.current { background: rgba(234,182,103,0.18); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+    .crumb-sep { color: var(--text-faint); font-size: 10px; }
+
+    .detail-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .detail-actions a, .detail-actions button {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      justify-content: center;
+    }
+
+    /* Bottom playback & footer bar */
+    footer {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 25;
+      background: rgba(12, 14, 18, 0.88);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+    .playback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 560px;
+    }
+    .playback input[type=range] {
+      flex: 1;
+      accent-color: var(--seal);
+      cursor: pointer;
+    }
+    .playback-time {
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      font-weight: 600;
+      min-width: 116px;
+      font-size: 11.5px;
+    }
+    .footnote {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .footnote a { color: var(--text-dim); text-decoration: underline; }
+
+    /* Live trace modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 7, 11, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #151922;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      width: 480px;
+      max-width: 100%;
+      padding: 20px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.65);
+    }
+    .modal h2 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal p.desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .modal-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .modal-input-row input {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      outline: none;
+    }
+    .modal-input-row input:focus { border-color: var(--gold); }
+    #live-status {
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      min-height: 44px;
+      white-space: pre-line;
+      display: none;
+    }
+    #live-status.show { display: block; }
+    #live-status.ok { border-color: rgba(76, 194, 184, 0.45); color: #ccf5f0; background: rgba(76, 194, 184, 0.09); }
+    #live-status.err { border-color: rgba(248, 113, 113, 0.45); color: #fecaca; background: rgba(248, 113, 113, 0.09); }
+    .modal-foot {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 780px) {
+      .left-dock { display: none; }
+      .footnote { display: none; }
+      .search-box input { width: 135px; }
+      header { padding: 8px 12px; }
+      #canvas-wrap { padding-top: 96px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-seal">字</div>
+      <div>
+        <div class="brand-title">
+          2026 X 年度汉字 · 跨语种 Quote 传播树
+        </div>
+        <div class="brand-sub" id="kpi-bar">加载传播树数据中...</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <span class="icon">🔍</span>
+        <input id="search-input" type="text" placeholder="搜 @handle 或汉字…" autocomplete="off" />
+      </div>
+
+      <div class="seg" role="group" aria-label="Layout">
+        <button id="btn-layout-tree" class="active" title="横向代数演化树">演化树</button>
+        <button id="btn-layout-force" title="力导向星系图（可拖拽）">星系图</button>
+      </div>
+
+      <button id="btn-backbone" class="btn active-toggle" title="高亮 @heyjo_Z 考古的 16 代主干线">★ 16代主干</button>
+      <button id="btn-fit" class="btn" title="重置视角适配全树">⌖ 居中</button>
+      <button id="btn-open-live" class="btn btn-primary">➕ 测你的推文</button>
+    </div>
+  </header>
+
+  <main id="canvas-wrap">
+    <svg id="tree-svg"></svg>
+  </main>
+
+  <aside class="left-dock">
+    <div class="dock-card">
+      <div class="legend-row">
+        <span class="legend-item"><i class="dot" style="background:var(--ja)"></i>日文</span>
+        <span class="legend-item"><i class="dot" style="background:var(--zhcn)"></i>简中</span>
+        <span class="legend-item"><i class="dot" style="background:var(--zhtw)"></i>繁中</span>
+        <span class="legend-item"><i class="dot" style="background:var(--en)"></i>英文</span>
+        <span class="legend-item"><i class="dot" style="background:var(--ru)"></i>俄文</span>
+        <span class="legend-item"><i class="dot" style="background:var(--live)"></i>现场入树</span>
+      </div>
+    </div>
+    <div class="dock-card">
+      <div class="kanji-bar-title">
+        <span>@grok 年度汉字榜（点击筛选）</span>
+        <span id="kanji-clear" style="cursor:pointer;color:var(--gold);display:none;">清除</span>
+      </div>
+      <div class="kanji-chips" id="kanji-chips"></div>
+    </div>
+  </aside>
+
+  <aside id="detail-panel" aria-live="polite"></aside>
+
+  <footer>
+    <div class="playback">
+      <button id="btn-play" class="btn" style="padding:4px 10px;">▶ 扩散回放</button>
+      <input id="time-slider" type="range" min="0" max="100" value="100" />
+      <span class="playback-time" id="time-label">全部节点</span>
+    </div>
+    <div class="footnote">
+      根帖 <a href="https://x.com/DurantRaym93677/status/2133273972972384336" target="_blank" rel="noopener">@DurantRaym93677</a> · 仅收录公开可检索 Quote 及实时追溯节点 ·
+      <a id="repo-link" href="https://github.com/Heyjoy/kanji-tree" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <!-- Real-time Tweet Trace Modal -->
+  <div class="modal-backdrop" id="live-modal">
+    <div class="modal">
+      <h2>🌱 实时把你的推文接进传播树</h2>
+      <p class="desc">
+        粘贴你参与「年度汉字」那条推文的链接（或 19 位推文 ID）。浏览器会直接通过公开 FxTwitter 接口向上追溯你的 Quote 血脉链，<b>纯前端实时计算、无需登录</b>，立刻告诉你你是第几代、从谁那里分叉！
+      </p>
+      <div class="modal-input-row">
+        <input id="live-url-input" type="text" placeholder="https://x.com/username/status/2133..." />
+        <button id="btn-run-live" class="btn btn-primary">追溯入树</button>
+      </div>
+      <div id="live-status"></div>
+      <div class="modal-foot">
+        <a id="btn-submit-issue" class="btn" href="#" target="_blank" rel="noopener" style="display:none;">📌 提交收录进主树</a>
+        <button id="btn-close-live" class="btn" style="margin-left:auto;">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_COLOR = {
+      'ja': '#f0655b',
+      'zh-CN': '#4cc2b8',
+      'zh-TW': '#7bd88f',
+      'en': '#8d9bff',
+      'ru': '#f59e42',
+      'other': '#9aa3b2'
+    };
+    const SCRIPT_LABEL = {
+      'ja': '日文',
+      'zh-CN': '简中',
+      'zh-TW': '繁中',
+      'en': '英文',
+      'ru': '俄文',
+      'other': '其他'
+    };
+
+    let RAW_META = {};
+    let NODES_MAP = new Map(); // id -> node
+    let LIVE_IDS = new Set();
+    let LAYOUT = 'tree'; // 'tree' | 'force'
+    let FORCE_SIM = null;
+    let FORCE_NODES = [];
+    let SHOW_BACKBONE = true;
+    let ACTIVE_KANJI = '';
+    let SELECTED_ID = '';
+    let TIME_CUTOFF = Infinity;
+    let MIN_TS = 0;
+    let MAX_TS = 0;
+    let PLAY_TIMER = null;
+
+    const svg = d3.select('#tree-svg');
+    const gRoot = svg.append('g').attr('class', 'viewport');
+    const gGuides = gRoot.append('g').attr('class', 'guides');
+    const gLinks = gRoot.append('g').attr('class', 'links');
+    const gNodes = gRoot.append('g').attr('class', 'nodes');
+
+    const zoom = d3.zoom()
+      .scaleExtent([0.15, 3.5])
+      .on('zoom', (ev) => gRoot.attr('transform', ev.transform));
+    svg.call(zoom);
+
+    function fmtNum(n) {
+      n = Number(n || 0);
+      if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '万';
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+      return String(n);
+    }
+
+    function fmtBJ(ts) {
+      if (!ts) return '';
+      const d = new Date((ts + 8 * 3600) * 1000);
+      const pad = (x) => String(x).padStart(2, '0');
+      return `${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[c]);
+    }
+
+    function detectScriptClient(text, lang) {
+      const t = (text || '').replace(/https?:\/\/\S+|#\S+|@\S+/g, '').trim();
+      if (/[\u3040-\u30ff]/.test(t)) return 'ja';
+      if (/[\u0400-\u04ff]/.test(t)) return 'ru';
+      if (/[顧體貼給選來嗎這說個歲寫會與為]/.test(t)) return 'zh-TW';
+      if (/[\u4e00-\u9fff]/.test(t)) return 'zh-CN';
+      if (lang === 'ja') return 'ja';
+      if (lang === 'en') return 'en';
+      return 'zh-CN';
+    }
+
+    function getAncestorIds(id) {
+      const set = new Set();
+      let cur = id;
+      let guard = 0;
+      while (cur && NODES_MAP.has(cur) && guard++ < 60) {
+        set.add(cur);
+        cur = NODES_MAP.get(cur).parent_id;
+      }
+      return set;
+    }
+
+    function getLineageList(id) {
+      const arr = [];
+      let cur = id;
+      let guard = 0;
+      while (cur && NODES_MAP.has(cur) && guard++ < 60) {
+        arr.push(NODES_MAP.get(cur));
+        cur = NODES_MAP.get(cur).parent_id;
+      }
+      return arr.reverse();
+    }
+
+    function updateKPI() {
+      const all = Array.from(NODES_MAP.values());
+      const maxD = d3.max(all, d => d.depth) || 0;
+      const totalViews = d3.sum(all, d => d.views || 0);
+      const kanjiN = all.filter(d => d.kanji).length;
+      const scripts = new Set(all.map(d => d.script));
+      const liveExtra = LIVE_IDS.size ? ` · <b style="color:var(--live)">+${LIVE_IDS.size} 实时</b>` : '';
+      document.getElementById('kpi-bar').innerHTML =
+        `<span><b>${all.length}</b> 节点</span>` +
+        `<span><b>${maxD + 1}</b> 代传承</span>` +
+        `<span><b>${fmtNum(totalViews)}</b> 累计曝光</span>` +
+        `<span><b>${scripts.size}</b> 种文字</span>` +
+        `<span><b>${kanjiN}</b> 枚年度汉字</span>` +
+        liveExtra;
+    }
+
+    function renderKanjiChips() {
+      const counts = new Map();
+      for (const n of NODES_MAP.values()) {
+        if (n.kanji) counts.set(n.kanji, (counts.get(n.kanji) || 0) + 1);
+      }
+      const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+      const box = document.getElementById('kanji-chips');
+      box.innerHTML = sorted.slice(0, 24).map(([ch, cnt]) =>
+        `<button class="k-chip ${ACTIVE_KANJI === ch ? 'active' : ''}" data-k="${escapeHtml(ch)}">` +
+        `<span class="k-badge">${escapeHtml(ch)}</span><span class="k-cnt">${cnt}</span></button>`
+      ).join('');
+      box.querySelectorAll('.k-chip').forEach(btn => {
+        btn.onclick = () => {
+          const k = btn.dataset.k;
+          ACTIVE_KANJI = (ACTIVE_KANJI === k) ? '' : k;
+          document.getElementById('kanji-clear').style.display = ACTIVE_KANJI ? 'inline' : 'none';
+          renderKanjiChips();
+          applyHighlight();
+        };
+      });
+    }
+
+    function buildHierarchy() {
+      const rootId = RAW_META.root_id;
+      const visible = Array.from(NODES_MAP.values()).filter(n =>
+        n.id === rootId || (n.created_ts || 0) <= TIME_CUTOFF
+      );
+      const visSet = new Set(visible.map(n => n.id));
+      // 仅保留父节点也可见的节点，防止时间轴回放时出现悬空节点
+      const connected = visible.filter(n => n.id === rootId || visSet.has(n.parent_id));
+      const strat = d3.stratify()
+        .id(d => d.id)
+        .parentId(d => d.id === rootId ? null : d.parent_id);
+      const root = strat(connected);
+      root.sort((a, b) => {
+        // 主干节点靠上，其次按子树大小与时间
+        if (a.data.on_backbone !== b.data.on_backbone) return a.data.on_backbone ? -1 : 1;
+        if ((b.data.subtree_size || 1) !== (a.data.subtree_size || 1)) return (b.data.subtree_size || 1) - (a.data.subtree_size || 1);
+        return (a.data.created_ts || 0) - (b.data.created_ts || 0);
+      });
+      return root;
+    }
+
+    let CURRENT_ROOT = null;
+
+    function renderTree(autoFit = false) {
+      if (FORCE_SIM) { FORCE_SIM.stop(); FORCE_SIM = null; }
+      const root = buildHierarchy();
+      CURRENT_ROOT = root;
+      gGuides.selectAll('*').remove();
+
+      let nodes, links;
+      if (LAYOUT === 'tree') {
+        const dx = 25;
+        const dy = 132;
+        const treeLayout = d3.tree()
+          .nodeSize([dx, dy])
+          .separation((a, b) => (a.parent === b.parent ? 1.0 : 1.25));
+        treeLayout(root);
+        nodes = root.descendants();
+        links = root.links();
+
+        // 绘制代数标尺
+        const maxD = d3.max(nodes, d => d.depth) || 0;
+        const minX = (d3.min(nodes, d => d.x) || 0) - 34;
+        const maxX = (d3.max(nodes, d => d.x) || 0) + 34;
+        for (let g = 0; g <= maxD; g++) {
+          const gx = g * dy;
+          gGuides.append('line')
+            .attr('class', 'gen-guide')
+            .attr('x1', gx).attr('y1', minX)
+            .attr('x2', gx).attr('y2', maxX);
+          gGuides.append('text')
+            .attr('class', 'gen-label')
+            .attr('x', gx).attr('y', minX - 8)
+            .text(`G${String(g).padStart(2, '0')}`);
+        }
+
+        const linkGen = d3.linkHorizontal().x(d => d.y).y(d => d.x);
+        gLinks.selectAll('path.link')
+          .data(links, d => d.target.id)
+          .join('path')
+          .attr('class', d => {
+            const cls = ['link'];
+            if (SHOW_BACKBONE && d.target.data.on_backbone) cls.push('backbone');
+            if (LIVE_IDS.has(d.target.id)) cls.push('live-edge');
+            return cls.join(' ');
+          })
+          .attr('d', linkGen);
+
+        const nodeSel = gNodes.selectAll('g.node')
+          .data(nodes, d => d.id)
+          .join(enter => {
+            const g = enter.append('g').attr('class', 'node');
+            g.append('circle').attr('class', 'halo');
+            g.append('circle').attr('class', 'core');
+            g.append('rect').attr('class', 'kanji-box');
+            g.append('text').attr('class', 'kanji-char');
+            g.append('text').attr('class', 'handle-label');
+            return g;
+          });
+
+        nodeSel
+          .on('.drag', null)
+          .attr('class', d => {
+            const cls = ['node'];
+            if (SHOW_BACKBONE && d.data.on_backbone) cls.push('backbone');
+            if (LIVE_IDS.has(d.id)) cls.push('live-node');
+            return cls.join(' ');
+          })
+          .attr('transform', d => `translate(${d.y},${d.x})`)
+          .on('mouseenter', (_, d) => applyHighlight(d.id))
+          .on('mouseleave', () => applyHighlight())
+          .on('click', (ev, d) => {
+            ev.stopPropagation();
+            selectNode(d.id);
+          });
+
+        nodeSel.each(function(d) {
+          const g = d3.select(this);
+          const isRoot = d.id === RAW_META.root_id;
+          const r = isRoot ? 9.5 : nodeRadius(d.data);
+          const col = LIVE_IDS.has(d.id) ? '#f472b6' : (SCRIPT_COLOR[d.data.script] || '#9aa3b2');
+          g.select('circle.core')
+            .attr('r', r)
+            .attr('fill', col)
+            .attr('stroke', (d.data.on_backbone && SHOW_BACKBONE) || isRoot ? '#eab667' : '#0c0e12')
+            .attr('stroke-width', isRoot ? 2.8 : (d.data.on_backbone && SHOW_BACKBONE ? 2.1 : 1.3));
+          g.select('circle.halo')
+            .attr('r', r + 5)
+            .attr('stroke', d.data.on_backbone || isRoot ? '#eab667' : col)
+            .style('opacity', isRoot ? 0.65 : null);
+
+          const hasK = !!d.data.kanji;
+          g.select('rect.kanji-box')
+            .style('display', hasK ? null : 'none')
+            .attr('x', r + 5).attr('y', -8).attr('width', 16).attr('height', 16);
+          g.select('text.kanji-char')
+            .style('display', hasK ? null : 'none')
+            .attr('x', r + 13).attr('y', 0)
+            .text(d.data.kanji || '');
+          g.select('text.handle-label')
+            .attr('x', hasK ? r + 24 : r + 7)
+            .attr('y', 4)
+            .attr('text-anchor', 'start')
+            .text(isRoot ? `源头 @${d.data.handle}` : `@${d.data.handle}`);
+        });
+
+      } else {
+        // Force-directed constellation layout
+        const wrap = document.getElementById('canvas-wrap');
+        const W = wrap.clientWidth;
+        const H = wrap.clientHeight;
+        nodes = root.descendants().map(d => ({
+          id: d.id,
+          depth: d.depth,
+          data: d.data,
+          x: W * 0.12 + d.depth * 52 + (Math.random() - 0.5) * 80,
+          y: H * 0.5 + (Math.random() - 0.5) * 260,
+        }));
+        FORCE_NODES = nodes;
+        const byId = new Map(nodes.map(n => [n.id, n]));
+        links = root.links().map(l => ({
+          source: byId.get(l.source.id),
+          target: byId.get(l.target.id),
+        }));
+
+        const linkSel = gLinks.selectAll('path.link')
+          .data(links, d => d.target.id)
+          .join('path')
+          .attr('class', d => {
+            const cls = ['link'];
+            if (SHOW_BACKBONE && d.target.data.on_backbone) cls.push('backbone');
+            if (LIVE_IDS.has(d.target.id)) cls.push('live-edge');
+            return cls.join(' ');
+          });
+
+        const nodeSel = gNodes.selectAll('g.node')
+          .data(nodes, d => d.id)
+          .join(enter => {
+            const g = enter.append('g').attr('class', 'node');
+            g.append('circle').attr('class', 'halo');
+            g.append('circle').attr('class', 'core');
+            g.append('rect').attr('class', 'kanji-box');
+            g.append('text').attr('class', 'kanji-char');
+            g.append('text').attr('class', 'handle-label');
+            return g;
+          });
+
+        nodeSel
+          .attr('class', d => {
+            const cls = ['node'];
+            if (SHOW_BACKBONE && d.data.on_backbone) cls.push('backbone');
+            if (LIVE_IDS.has(d.id)) cls.push('live-node');
+            return cls.join(' ');
+          })
+          .on('mouseenter', (_, d) => applyHighlight(d.id))
+          .on('mouseleave', () => applyHighlight())
+          .on('click', (ev, d) => {
+            ev.stopPropagation();
+            selectNode(d.id);
+          });
+
+        nodeSel.each(function(d) {
+          const g = d3.select(this);
+          const isRoot = d.id === RAW_META.root_id;
+          const r = isRoot ? 11 : nodeRadius(d.data) + (d.data.quotes >= 10 ? 2 : 0);
+          const col = LIVE_IDS.has(d.id) ? '#f472b6' : (SCRIPT_COLOR[d.data.script] || '#9aa3b2');
+          g.select('circle.core')
+            .attr('r', r)
+            .attr('fill', col)
+            .attr('stroke', (d.data.on_backbone && SHOW_BACKBONE) || isRoot ? '#eab667' : '#0c0e12')
+            .attr('stroke-width', isRoot ? 3 : (d.data.on_backbone && SHOW_BACKBONE ? 2.2 : 1.4));
+          g.select('circle.halo')
+            .attr('r', r + 5)
+            .attr('stroke', d.data.on_backbone || isRoot ? '#eab667' : col)
+            .style('opacity', isRoot ? 0.65 : null);
+
+          const hasK = !!d.data.kanji;
+          g.select('rect.kanji-box')
+            .style('display', hasK ? null : 'none')
+            .attr('x', r + 5).attr('y', -8).attr('width', 16).attr('height', 16);
+          g.select('text.kanji-char')
+            .style('display', hasK ? null : 'none')
+            .attr('x', r + 13).attr('y', 0)
+            .text(d.data.kanji || '');
+          g.select('text.handle-label')
+            .attr('x', hasK ? r + 24 : r + 7)
+            .attr('y', 4)
+            .attr('text-anchor', 'start')
+            .text(isRoot ? `源头 @${d.data.handle}` : `@${d.data.handle}`);
+        });
+
+        const tickFn = () => {
+          linkSel.attr('d', d => {
+            const dx = d.target.x - d.source.x;
+            const dy = d.target.y - d.source.y;
+            const dr = Math.hypot(dx, dy) * 1.65;
+            return `M${d.source.x},${d.source.y}A${dr},${dr} 0 0,1 ${d.target.x},${d.target.y}`;
+          });
+          nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
+        };
+
+        FORCE_SIM = d3.forceSimulation(nodes)
+          .force('link', d3.forceLink(links).id(d => d.id).distance(d => 62 + Math.min(45, (d.source.data.captured_children || 1) * 5)).strength(0.85))
+          .force('charge', d3.forceManyBody().strength(-360))
+          .force('collide', d3.forceCollide(32))
+          .force('x', d3.forceX(d => d.depth * 62).strength(0.22))
+          .force('y', d3.forceY(H * 0.5).strength(0.06))
+          .on('tick', tickFn);
+
+        // 先静默迭代 140 步让星系图秒出稳态，不等慢悠悠晃动
+        FORCE_SIM.tick(140);
+        tickFn();
+
+        nodeSel.call(d3.drag()
+          .on('start', (ev, d) => { if (!ev.active) FORCE_SIM.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
+          .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
+          .on('end', (ev, d) => { if (!ev.active) FORCE_SIM.alphaTarget(0); d.fx = null; d.fy = null; })
+        );
+      }
+
+      applyHighlight();
+      if (autoFit) fitView();
+    }
+
+    function nodeRadius(d) {
+      const v = Math.max(10, d.views || 10);
+      const q = d.quotes || 0;
+      return Math.min(11, Math.max(4.5, 3.2 + Math.log10(v) * 1.15 + Math.min(q, 20) * 0.08));
+    }
+
+    function fitView(focusId = null) {
+      const wrap = document.getElementById('canvas-wrap');
+      const W = wrap.clientWidth;
+      const H = wrap.clientHeight;
+      if (focusId) {
+        let tx = null, ty = null;
+        if (LAYOUT === 'tree' && CURRENT_ROOT) {
+          const target = CURRENT_ROOT.descendants().find(d => d.id === focusId);
+          if (target) { tx = target.y; ty = target.x; }
+        } else if (LAYOUT === 'force') {
+          const target = FORCE_NODES.find(d => d.id === focusId);
+          if (target) { tx = target.x; ty = target.y; }
+        }
+        if (tx !== null) {
+          const k = 1.25;
+          svg.transition().duration(480).call(
+            zoom.transform,
+            d3.zoomIdentity.translate(W * 0.44 - tx * k, H * 0.5 - ty * k).scale(k)
+          );
+          return;
+        }
+      }
+      const bbox = gRoot.node().getBBox();
+      if (!bbox.width || !bbox.height) return;
+      const padX = 48;
+      const padTop = 36;
+      const padBottom = 68;
+      const scale = Math.min(1.15, Math.min((W - padX * 2) / bbox.width, (H - padTop - padBottom) / bbox.height));
+      const tx = W / 2 - (bbox.x + bbox.width / 2) * scale;
+      const ty = padTop + (H - padTop - padBottom) / 2 - (bbox.y + bbox.height / 2) * scale;
+      svg.transition().duration(450).call(
+        zoom.transform,
+        d3.zoomIdentity.translate(tx, ty).scale(scale)
+      );
+    }
+
+    function applyHighlight(hoverId = null) {
+      const focusId = hoverId || SELECTED_ID;
+      const q = document.getElementById('search-input').value.trim().toLowerCase().replace(/^@/, '');
+
+      let activeIds = null;
+      if (focusId && NODES_MAP.has(focusId)) {
+        activeIds = getAncestorIds(focusId);
+      } else if (ACTIVE_KANJI) {
+        activeIds = new Set();
+        for (const n of NODES_MAP.values()) {
+          if (n.kanji === ACTIVE_KANJI) {
+            for (const aid of getAncestorIds(n.id)) activeIds.add(aid);
+          }
+        }
+      } else if (q) {
+        activeIds = new Set();
+        for (const n of NODES_MAP.values()) {
+          if (n.handle.toLowerCase().includes(q) || (n.name || '').toLowerCase().includes(q) || (n.kanji || '') === q) {
+            for (const aid of getAncestorIds(n.id)) activeIds.add(aid);
+          }
+        }
+      }
+
+      gNodes.selectAll('g.node')
+        .classed('selected', d => d.id === SELECTED_ID)
+        .classed('highlighted', d => activeIds ? activeIds.has(d.id) : false)
+        .classed('dimmed', d => activeIds ? !activeIds.has(d.id) : false)
+        .classed('kanji-match', d => !!(ACTIVE_KANJI && d.data.kanji === ACTIVE_KANJI));
+
+      gLinks.selectAll('path.link')
+        .classed('highlighted', d => activeIds ? (activeIds.has(d.target.id) && activeIds.has(d.source.id)) : false)
+        .classed('dimmed', d => activeIds ? !(activeIds.has(d.target.id) && activeIds.has(d.source.id)) : false);
+    }
+
+    function selectNode(id) {
+      SELECTED_ID = id;
+      applyHighlight();
+      const n = NODES_MAP.get(id);
+      if (!n) return;
+      const panel = document.getElementById('detail-panel');
+      const lineage = getLineageList(id);
+      const mutPills = (n.mutations || []).map(m => `<span class="pill mut">🧬 ${escapeHtml(m)}</span>`).join('');
+      const livePill = LIVE_IDS.has(id) ? `<span class="pill" style="color:var(--live);border-color:var(--live);">🌱 实时追溯</span>` : '';
+      const bbPill = n.on_backbone ? `<span class="pill gold">★ 16代主干</span>` : '';
+      const kanjiBlock = n.kanji ? `
+        <div class="kanji-hero">
+          <div class="kanji-stamp-lg">${escapeHtml(n.kanji)}</div>
+          <div class="kanji-reason">
+            <small>@grok 年度汉字判词</small>
+            ${escapeHtml(n.kanji_reason || '来自 @grok 评论区回复')}
+          </div>
+        </div>` : '';
+
+      const crumbsHtml = lineage.map((item, idx) =>
+        `${idx > 0 ? '<span class="crumb-sep">→</span>' : ''}` +
+        `<span class="crumb ${item.id === id ? 'current' : ''}" data-id="${item.id}">` +
+        `G${item.depth} @${escapeHtml(item.handle)}${item.kanji ? '·' + escapeHtml(item.kanji) : ''}</span>`
+      ).join('');
+
+      const fallbackLetter = escapeHtml((n.kanji || n.handle || '?')[0].toUpperCase());
+      panel.innerHTML = `
+        <div class="detail-head">
+          <div class="author-row">
+            <div style="position:relative;width:42px;height:42px;flex-shrink:0;">
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2a3142,#1a1f2b);border:1.5px solid var(--border-strong);display:grid;place-items:center;font-weight:700;color:var(--gold);font-family:'Noto Serif SC',serif;font-size:17px;">${fallbackLetter}</div>
+              <img src="${escapeHtml(n.avatar || '')}" alt="" style="position:absolute;inset:0;width:42px;height:42px;" onerror="this.style.display='none'" />
+            </div>
+            <div style="min-width:0">
+              <div class="author-name">${escapeHtml(n.name || n.handle)}</div>
+              <div class="author-handle">@${escapeHtml(n.handle)} · ${fmtNum(n.followers)} 粉</div>
+            </div>
+          </div>
+          <button class="close-btn" id="btn-close-detail" title="关闭">✕</button>
+        </div>
+
+        <div class="tags-row">
+          <span class="pill gold">第 ${n.depth} 代 (G${String(n.depth).padStart(2, '0')})</span>
+          <span class="pill">${SCRIPT_LABEL[n.script] || n.script}</span>
+          <span class="pill">${fmtBJ(n.created_ts)} UTC+8</span>
+          ${bbPill}${livePill}${mutPills}
+        </div>
+
+        ${kanjiBlock}
+
+        <div class="tweet-box">${escapeHtml(n.text)}</div>
+
+        <div class="metrics-grid">
+          <div class="metric-cell"><div class="v">${fmtNum(n.views)}</div><div class="k">曝光</div></div>
+          <div class="metric-cell"><div class="v">${fmtNum(n.likes)}</div><div class="k">点赞</div></div>
+          <div class="metric-cell"><div class="v">${n.quotes || 0}</div><div class="k">总引用</div></div>
+          <div class="metric-cell"><div class="v">${n.captured_children || 0}</div><div class="k">已收录分支</div></div>
+        </div>
+
+        <div class="lineage-box">
+          <div class="lineage-title">血脉传承路径（共 ${lineage.length} 站，点击跳转）</div>
+          <div class="lineage-chain">${crumbsHtml}</div>
+        </div>
+
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="https://x.com/${encodeURIComponent(n.handle)}/status/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">↗ 打开 X 原帖</a>
+          <button class="btn" id="btn-focus-node">⌖ 定位居中</button>
+        </div>
+      `;
+      panel.classList.add('open');
+      document.getElementById('btn-close-detail').onclick = () => {
+        SELECTED_ID = '';
+        panel.classList.remove('open');
+        applyHighlight();
+      };
+      document.getElementById('btn-focus-node').onclick = () => fitView(id);
+      panel.querySelectorAll('.crumb').forEach(el => {
+        el.onclick = () => {
+          selectNode(el.dataset.id);
+          fitView(el.dataset.id);
+        };
+      });
+    }
+
+    /* ---------- Live FxTwitter Trace ---------- */
+    function extractTweetId(raw) {
+      const m = String(raw || '').trim().match(/status\/(\d{15,22})|\b(\d{17,22})\b/);
+      return m ? (m[1] || m[2]) : null;
+    }
+
+    async function fetchFxBrowser(tid) {
+      const resp = await fetch(`https://api.fxtwitter.com/i/status/${tid}`);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      return data && data.tweet ? data.tweet : null;
+    }
+
+    function twToNode(tw, parentId, depth) {
+      const au = tw.author || {};
+      const text = tw.text || '';
+      return {
+        id: String(tw.id),
+        parent_id: parentId,
+        handle: au.screen_name || 'unknown',
+        name: au.name || au.screen_name || '',
+        avatar: au.avatar_url || '',
+        followers: Number(au.followers || 0),
+        created_at: tw.created_at || '',
+        created_ts: Number(tw.created_timestamp || 0),
+        lang: tw.lang || '',
+        script: detectScriptClient(text, tw.lang || ''),
+        text,
+        views: Number(tw.views || 0),
+        likes: Number(tw.likes || 0),
+        replies: Number(tw.replies || 0),
+        retweets: Number(tw.retweets || 0),
+        quotes: Number(tw.quotes || 0),
+        depth,
+        captured_children: 0,
+        subtree_size: 1,
+        kanji: '',
+        kanji_reason: '',
+        on_backbone: false,
+        mutations: [],
+      };
+    }
+
+    async function runLiveTrace() {
+      const input = document.getElementById('live-url-input').value;
+      const tid = extractTweetId(input);
+      const statusEl = document.getElementById('live-status');
+      const issueBtn = document.getElementById('btn-submit-issue');
+      issueBtn.style.display = 'none';
+
+      if (!tid) {
+        statusEl.className = 'show err';
+        statusEl.textContent = '请粘贴有效的 X 推文链接（例如 https://x.com/xxx/status/2133...）或推文 ID。';
+        return;
+      }
+
+      if (NODES_MAP.has(tid)) {
+        const existing = NODES_MAP.get(tid);
+        statusEl.className = 'show ok';
+        statusEl.textContent = `✅ @${existing.handle} 已在传播树中！位于第 ${existing.depth} 代 (G${String(existing.depth).padStart(2, '0')})。已为你定位高亮。`;
+        selectNode(tid);
+        fitView(tid);
+        return;
+      }
+
+      statusEl.className = 'show';
+      statusEl.textContent = `⏳ 正在通过 FxTwitter 实时向上追溯 ${tid} ...`;
+      const runBtn = document.getElementById('btn-run-live');
+      runBtn.disabled = true;
+
+      try {
+        const climbed = [];
+        const seen = new Set();
+        let cur = tid;
+        let anchorNode = null;
+
+        while (cur && !seen.has(cur) && climbed.length < 35) {
+          seen.add(cur);
+          if (NODES_MAP.has(cur)) {
+            anchorNode = NODES_MAP.get(cur);
+            break;
+          }
+          statusEl.textContent = `⏳ 正在实时追溯第 ${climbed.length + 1} 跳 (${cur})...`;
+          const tw = await fetchFxBrowser(cur);
+          if (!tw) break;
+          climbed.push(tw);
+          const q = tw.quote;
+          cur = (q && q.id) ? String(q.id) : null;
+        }
+
+        if (!climbed.length) {
+          statusEl.className = 'show err';
+          statusEl.textContent = '未能读取该推文（可能为私密账号、已删除或接口暂不可用）。';
+          return;
+        }
+
+        if (!anchorNode) {
+          const topTw = climbed[climbed.length - 1];
+          const topHandle = (topTw.author && topTw.author.screen_name) || 'unknown';
+          statusEl.className = 'show err';
+          statusEl.textContent =
+            `向上追溯了 ${climbed.length} 代到达根帖 @${topHandle}，它不在 @${RAW_META.root_handle} 这棵主树上（可能是另起炉灶的平行接力树）。\n` +
+            `你的链条：${climbed.slice().reverse().map(t => '@' + (t.author?.screen_name || '?')).join(' → ')}`;
+          return;
+        }
+
+        // 从 anchorNode 向下把 climbed 逆序接进树
+        let parent = anchorNode;
+        for (let i = climbed.length - 1; i >= 0; i--) {
+          const tw = climbed[i];
+          const node = twToNode(tw, parent.id, parent.depth + 1);
+          if (parent.script !== node.script) node.mutations.push(`${parent.script}→${node.script}`);
+          NODES_MAP.set(node.id, node);
+          LIVE_IDS.add(node.id);
+          parent.captured_children = (parent.captured_children || 0) + 1;
+          parent = node;
+        }
+
+        // 更新时间轴范围并重绘
+        TIME_CUTOFF = Infinity;
+        document.getElementById('time-slider').value = 100;
+        document.getElementById('time-label').textContent = '全部节点';
+        updateKPI();
+        renderTree(false);
+        selectNode(parent.id);
+        fitView(parent.id);
+
+        statusEl.className = 'show ok';
+        statusEl.textContent =
+          `🎉 成功实时入树！@${parent.handle} 位于第 ${parent.depth} 代 (G${String(parent.depth).padStart(2, '0')})，` +
+          `从主树节点 @${anchorNode.handle} (G${anchorNode.depth}) 分叉，现场补全了 ${climbed.length} 个新节点！`;
+
+        const issueTitle = encodeURIComponent(`收录新分支: @${parent.handle} (G${parent.depth})`);
+        const issueBody = encodeURIComponent(
+          `推文链接：https://x.com/${parent.handle}/status/${parent.id}\n` +
+          `实时追溯接入点：@${anchorNode.handle} (G${anchorNode.depth})\n` +
+          `新增跳数：${climbed.length}`
+        );
+        issueBtn.href = `https://github.com/Heyjoy/kanji-tree/issues/new?title=${issueTitle}&body=${issueBody}`;
+        issueBtn.style.display = 'inline-flex';
+      } catch (err) {
+        statusEl.className = 'show err';
+        statusEl.textContent = `实时追溯出错：${err.message || err}`;
+      } finally {
+        runBtn.disabled = false;
+      }
+    }
+
+    /* ---------- Playback ---------- */
+    function stopPlayback() {
+      if (PLAY_TIMER) {
+        clearInterval(PLAY_TIMER);
+        PLAY_TIMER = null;
+        document.getElementById('btn-play').textContent = '▶ 扩散回放';
+      }
+    }
+
+    function setSliderPct(pct) {
+      const slider = document.getElementById('time-slider');
+      slider.value = pct;
+      if (pct >= 100) {
+        TIME_CUTOFF = Infinity;
+        document.getElementById('time-label').textContent = '全部节点';
+      } else {
+        const ts = Math.round(MIN_TS + (MAX_TS - MIN_TS) * (pct / 100));
+        TIME_CUTOFF = ts;
+        document.getElementById('time-label').textContent = fmtBJ(ts) + ' UTC+8';
+      }
+      renderTree(false);
+    }
+
+    /* ---------- Boot ---------- */
+    async function boot() {
+      const resp = await fetch('./data.json?v=' + Date.now());
+      const data = await resp.json();
+      RAW_META = data.meta || {};
+      NODES_MAP = new Map((data.nodes || []).map(n => [n.id, n]));
+
+      const tss = Array.from(NODES_MAP.values()).map(n => n.created_ts).filter(Boolean);
+      MIN_TS = d3.min(tss) || 0;
+      MAX_TS = d3.max(tss) || 0;
+
+      updateKPI();
+      renderKanjiChips();
+      renderTree(true);
+
+      // Events
+      svg.on('click', () => {
+        SELECTED_ID = '';
+        document.getElementById('detail-panel').classList.remove('open');
+        applyHighlight();
+      });
+
+      document.getElementById('btn-layout-tree').onclick = () => {
+        LAYOUT = 'tree';
+        document.getElementById('btn-layout-tree').classList.add('active');
+        document.getElementById('btn-layout-force').classList.remove('active');
+        renderTree(true);
+      };
+      document.getElementById('btn-layout-force').onclick = () => {
+        LAYOUT = 'force';
+        document.getElementById('btn-layout-force').classList.add('active');
+        document.getElementById('btn-layout-tree').classList.remove('active');
+        renderTree(true);
+      };
+      document.getElementById('btn-backbone').onclick = (e) => {
+        SHOW_BACKBONE = !SHOW_BACKBONE;
+        e.currentTarget.classList.toggle('active-toggle', SHOW_BACKBONE);
+        renderTree(false);
+      };
+      document.getElementById('btn-fit').onclick = () => fitView();
+
+      document.getElementById('kanji-clear').onclick = () => {
+        ACTIVE_KANJI = '';
+        document.getElementById('kanji-clear').style.display = 'none';
+        renderKanjiChips();
+        applyHighlight();
+      };
+
+      let searchTimer = null;
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          applyHighlight();
+          const q = e.target.value.trim().toLowerCase().replace(/^@/, '');
+          if (!q) return;
+          const exact = Array.from(NODES_MAP.values()).find(n => n.handle.toLowerCase() === q);
+          if (exact) {
+            selectNode(exact.id);
+            fitView(exact.id);
+          }
+        }, 140);
+      });
+
+      document.getElementById('time-slider').addEventListener('input', (e) => {
+        stopPlayback();
+        setSliderPct(Number(e.target.value));
+      });
+      document.getElementById('btn-play').onclick = () => {
+        if (PLAY_TIMER) { stopPlayback(); return; }
+        let pct = Number(document.getElementById('time-slider').value);
+        if (pct >= 100) pct = 0;
+        document.getElementById('btn-play').textContent = '⏸ 暂停';
+        setSliderPct(pct);
+        PLAY_TIMER = setInterval(() => {
+          pct += 2.5;
+          if (pct >= 100) {
+            setSliderPct(100);
+            stopPlayback();
+          } else {
+            setSliderPct(pct);
+          }
+        }, 180);
+      };
+
+      // Live modal
+      const modal = document.getElementById('live-modal');
+      document.getElementById('btn-open-live').onclick = () => {
+        modal.classList.add('open');
+        document.getElementById('live-url-input').focus();
+      };
+      document.getElementById('btn-close-live').onclick = () => modal.classList.remove('open');
+      modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+      document.getElementById('btn-run-live').onclick = runLiveTrace;
+      document.getElementById('live-url-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') runLiveTrace();
+      });
+
+      // 支持 URL 参数 ?tweet=... 直接分享并定位节点，甚至现场入树
+      const params = new URLSearchParams(location.search);
+      const qTweet = params.get('tweet');
+      if (qTweet) {
+        const tid = extractTweetId(qTweet);
+        if (tid && NODES_MAP.has(tid)) {
+          selectNode(tid);
+          fitView(tid);
+        } else if (tid) {
+          document.getElementById('live-url-input').value = qTweet;
+          modal.classList.add('open');
+          runLiveTrace();
+        }
+      }
+    }
+
+    boot().catch(err => {
+      document.getElementById('kpi-bar').textContent = '加载失败：' + err.message;
+    });
+  </script>
+</body>
+</html>
