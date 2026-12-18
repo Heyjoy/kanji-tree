@@ -41,7 +41,7 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 22% 18%, #161b26 0%, var(--bg) 62%);
+      background: #07090e;
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -284,6 +284,17 @@
       background: rgba(234, 182, 103, 0.12);
     }
 
+    /* Nebula animated background canvas */
+    #nebula-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
     /* Main SVG canvas */
     #canvas-wrap {
       position: fixed;
@@ -298,6 +309,16 @@
       display: block;
     }
     svg#tree-svg:active { cursor: grabbing; }
+
+    circle.hub-nebula {
+      pointer-events: none;
+      mix-blend-mode: screen;
+      animation: nebulaAura 5.2s ease-in-out infinite;
+    }
+    @keyframes nebulaAura {
+      0%, 100% { opacity: 0.48; }
+      50%      { opacity: 0.85; }
+    }
 
     .link {
       fill: none;
@@ -994,6 +1015,8 @@
     </div>
   </header>
 
+  <canvas id="nebula-canvas" aria-hidden="true"></canvas>
+
   <main id="canvas-wrap">
     <svg id="tree-svg"></svg>
   </main>
@@ -1132,17 +1155,180 @@
     let PLAY_TIMER = null;
 
     const svg = d3.select('#tree-svg');
+    const defs = svg.append('defs');
+    // Soft radial gradients for star/hub nebula auras
+    const AURA_PALETTE = [
+      ['aura-ja', '#f0655b'],
+      ['aura-zhcn', '#4cc2b8'],
+      ['aura-zhtw', '#7bd88f'],
+      ['aura-en', '#8d9bff'],
+      ['aura-ru', '#f59e42'],
+      ['aura-gold', '#eab667'],
+    ];
+    for (const [gid, hex] of AURA_PALETTE) {
+      const rg = defs.append('radialGradient').attr('id', gid);
+      rg.append('stop').attr('offset', '0%').attr('stop-color', hex).attr('stop-opacity', 0.55);
+      rg.append('stop').attr('offset', '45%').attr('stop-color', hex).attr('stop-opacity', 0.18);
+      rg.append('stop').attr('offset', '100%').attr('stop-color', hex).attr('stop-opacity', 0);
+    }
+    const glowFilter = defs.append('filter').attr('id', 'star-glow').attr('x', '-60%').attr('y', '-60%').attr('width', '220%').attr('height', '220%');
+    glowFilter.append('feGaussianBlur').attr('stdDeviation', '2.8').attr('result', 'blur');
+    const fm = glowFilter.append('feMerge');
+    fm.append('feMergeNode').attr('in', 'blur');
+    fm.append('feMergeNode').attr('in', 'SourceGraphic');
+
     const gRoot = svg.append('g').attr('class', 'viewport');
     const gGuides = gRoot.append('g').attr('class', 'guides');
+    const gAuras = gRoot.append('g').attr('class', 'hub-auras');
     const gLinks = gRoot.append('g').attr('class', 'links');
     const gFlow = gRoot.append('g').attr('class', 'flow-links');
     const gNodes = gRoot.append('g').attr('class', 'nodes');
     const gFx = gRoot.append('g').attr('class', 'fx-layer');
 
+    let CAM_TRANSFORM = { x: 0, y: 0, k: 1 };
     const zoom = d3.zoom()
       .scaleExtent([0.15, 3.5])
-      .on('zoom', (ev) => gRoot.attr('transform', ev.transform));
+      .on('zoom', (ev) => {
+        CAM_TRANSFORM = ev.transform;
+        gRoot.attr('transform', ev.transform);
+      });
     svg.call(zoom);
+
+    /* ---------- Deep-Space Nebula Canvas Engine (60fps + Parallax) ---------- */
+    (function initNebulaCanvas() {
+      const canvas = document.getElementById('nebula-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W = 0, H = 0, dpr = 1;
+
+      const isMobile = window.innerWidth < 780;
+      const STAR_COUNT = isMobile ? 85 : 175;
+      const stars = Array.from({ length: STAR_COUNT }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() < 0.14 ? (1.2 + Math.random() * 1.1) : (0.45 + Math.random() * 0.85),
+        depth: 0.08 + Math.random() * 0.34,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.4 + Math.random() * 1.3,
+        tint: ['#ffffff', '#ffe8c2', '#c7f5f0', '#ffd2cc', '#cdd4ff'][Math.floor(Math.random() * 5)],
+      }));
+
+      // Volumetric drifting nebula clouds matching script palette
+      const clouds = [
+        { x: 0.22, y: 0.28, rx: 0.34, color: [217, 70, 62],  alpha: 0.13, vx: 0.00014, vy: 0.00009, ph: 0.2 },
+        { x: 0.72, y: 0.36, rx: 0.38, color: [76, 194, 184], alpha: 0.12, vx: -0.00012, vy: 0.00011, ph: 1.7 },
+        { x: 0.50, y: 0.68, rx: 0.42, color: [234, 182, 103],alpha: 0.10, vx: 0.00010, vy: -0.00008, ph: 3.1 },
+        { x: 0.82, y: 0.76, rx: 0.30, color: [141, 155, 255],alpha: 0.10, vx: -0.00011, vy: -0.00010, ph: 4.5 },
+        { x: 0.18, y: 0.78, rx: 0.28, color: [123, 216, 143],alpha: 0.08, vx: 0.00009, vy: 0.00007, ph: 5.4 },
+      ];
+
+      let meteor = null;
+      let nextMeteorAt = performance.now() + 4500;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function drawFrame(now) {
+        const t = now * 0.001;
+        // Deep cosmic ink backdrop
+        const base = ctx.createRadialGradient(W * 0.3, H * 0.22, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+        base.addColorStop(0, '#131826');
+        base.addColorStop(0.55, '#0b0e15');
+        base.addColorStop(1, '#07090e');
+        ctx.fillStyle = base;
+        ctx.fillRect(0, 0, W, H);
+
+        const px = (CAM_TRANSFORM.x || 0) * 0.09;
+        const py = (CAM_TRANSFORM.y || 0) * 0.09;
+
+        // 1) Volumetric nebula clouds (screen blend)
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        for (const c of clouds) {
+          const driftX = reducedMotion ? 0 : Math.sin(t * 0.18 + c.ph) * W * 0.045;
+          const driftY = reducedMotion ? 0 : Math.cos(t * 0.14 + c.ph) * H * 0.04;
+          const cx = ((c.x * W + driftX + px * 0.45) % (W + 400) + (W + 400)) % (W + 400) - 200;
+          const cy = ((c.y * H + driftY + py * 0.45) % (H + 400) + (H + 400)) % (H + 400) - 200;
+          const rad = Math.max(W, H) * c.rx * (reducedMotion ? 1 : (0.94 + 0.08 * Math.sin(t * 0.35 + c.ph)));
+          const a = c.alpha * (reducedMotion ? 1 : (0.85 + 0.2 * Math.sin(t * 0.42 + c.ph)));
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+          g.addColorStop(0, `rgba(${c.color[0]},${c.color[1]},${c.color[2]},${a.toFixed(3)})`);
+          g.addColorStop(0.45, `rgba(${c.color[0]},${c.color[1]},${c.color[2]},${(a * 0.42).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${c.color[0]},${c.color[1]},${c.color[2]},0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 2) Parallax twinkling starfield
+        for (const s of stars) {
+          const sx = ((s.x * W + px * s.depth) % W + W) % W;
+          const sy = ((s.y * H + py * s.depth) % H + H) % H;
+          const tw = reducedMotion ? 0.55 : (0.28 + 0.62 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase)));
+          ctx.globalAlpha = tw;
+          ctx.fillStyle = s.tint;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // 3) Occasional subtle golden shooting star
+        if (!reducedMotion) {
+          if (!meteor && now > nextMeteorAt) {
+            meteor = {
+              x: W * (0.15 + Math.random() * 0.7),
+              y: H * (0.06 + Math.random() * 0.3),
+              vx: 7.5 + Math.random() * 4.5,
+              vy: 2.6 + Math.random() * 2.2,
+              life: 0,
+              maxLife: 38,
+            };
+          }
+          if (meteor) {
+            meteor.x += meteor.vx;
+            meteor.y += meteor.vy;
+            meteor.life++;
+            const p = meteor.life / meteor.maxLife;
+            const alpha = Math.sin(p * Math.PI) * 0.65;
+            const tail = 58;
+            const mg = ctx.createLinearGradient(meteor.x, meteor.y, meteor.x - meteor.vx * (tail / 9), meteor.y - meteor.vy * (tail / 9));
+            mg.addColorStop(0, `rgba(255, 238, 194, ${alpha.toFixed(3)})`);
+            mg.addColorStop(1, 'rgba(255, 238, 194, 0)');
+            ctx.strokeStyle = mg;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(meteor.x, meteor.y);
+            ctx.lineTo(meteor.x - meteor.vx * (tail / 9), meteor.y - meteor.vy * (tail / 9));
+            ctx.stroke();
+            if (meteor.life >= meteor.maxLife) {
+              meteor = null;
+              nextMeteorAt = now + 5500 + Math.random() * 6000;
+            }
+          }
+        }
+
+        if (!document.hidden && !reducedMotion) {
+          requestAnimationFrame(drawFrame);
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !reducedMotion) requestAnimationFrame(drawFrame);
+      });
+      requestAnimationFrame(drawFrame);
+    })();
 
     function fmtNum(n) {
       n = Number(n || 0);
@@ -1277,12 +1463,42 @@
       });
     }
 
+    function renderHubAuras(nodes, getXY) {
+      const auraKey = (d) => {
+        if (d.id === RAW_META.root_id) return 'url(#aura-gold)';
+        const sc = d.data.script;
+        if (sc === 'ja') return 'url(#aura-ja)';
+        if (sc === 'zh-TW') return 'url(#aura-zhtw)';
+        if (sc === 'en') return 'url(#aura-en)';
+        if (sc === 'ru') return 'url(#aura-ru)';
+        return 'url(#aura-zhcn)';
+      };
+      const hubs = nodes.filter(d =>
+        d.id === RAW_META.root_id || (d.data.quotes || 0) >= 8 || (d.data.views || 0) >= 8000 || d.data.on_backbone
+      );
+      gAuras.selectAll('circle.hub-nebula')
+        .data(hubs, d => d.id)
+        .join('circle')
+        .attr('class', 'hub-nebula')
+        .attr('cx', d => getXY(d)[0])
+        .attr('cy', d => getXY(d)[1])
+        .attr('r', d => {
+          if (d.id === RAW_META.root_id) return 56;
+          if ((d.data.quotes || 0) >= 12 || (d.data.views || 0) >= 12000) return 52;
+          if ((d.data.quotes || 0) >= 8) return 38;
+          return 24;
+        })
+        .attr('fill', auraKey)
+        .style('animation-delay', (_, i) => `${(i * 0.37) % 4}s`);
+    }
+
     function renderTree(autoFit = false, animateCascade = false) {
       if (FORCE_SIM) { FORCE_SIM.stop(); FORCE_SIM = null; }
       const root = buildHierarchy();
       CURRENT_ROOT = root;
       NODE_POS = new Map();
       gGuides.selectAll('*').remove();
+      gAuras.selectAll('*').remove();
       gFx.selectAll('*').remove();
 
       let nodes, links;
@@ -1297,6 +1513,7 @@
         nodes = root.descendants();
         links = root.links();
         nodes.forEach(d => NODE_POS.set(d.id, { x: d.x, y: d.y }));
+        renderHubAuras(nodes, d => [d.x, d.y]);
 
         const maxD = d3.max(nodes, d => d.depth) || 0;
         const minX = (d3.min(nodes, d => d.x) || 0) - 86;
@@ -1461,6 +1678,7 @@
         nodes = root.descendants();
         links = root.links();
         nodes.forEach(d => NODE_POS.set(d.id, { x: d.y, y: d.x }));
+        renderHubAuras(nodes, d => [d.y, d.x]);
 
         const maxD = d3.max(nodes, d => d.depth) || 0;
         const minX = (d3.min(nodes, d => d.x) || 0) - 34;
@@ -1694,6 +1912,7 @@
           flowSel.attr('d', arcD);
           nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
           nodes.forEach(n => NODE_POS.set(n.id, { x: n.x, y: n.y }));
+          renderHubAuras(nodes, d => [d.x, d.y]);
         };
 
         FORCE_SIM = d3.forceSimulation(nodes)
