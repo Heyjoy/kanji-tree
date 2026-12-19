@@ -28,11 +28,11 @@
       --seal: #d9463e;
       --seal-glow: rgba(217, 70, 62, 0.35);
       --gold: #eab667;
-      --ja: #f0655b;
-      --zhcn: #4cc2b8;
-      --zhtw: #7bd88f;
-      --en: #8d9bff;
-      --ru: #f59e42;
+      --ja: #a96b63;
+      --zhcn: #5f9189;
+      --zhtw: #7c9a79;
+      --en: #7a85ad;
+      --ru: #a38863;
       --live: #f472b6;
     }
 
@@ -316,19 +316,19 @@
       animation: nebulaAura 5.2s ease-in-out infinite;
     }
     @keyframes nebulaAura {
-      0%, 100% { opacity: 0.48; }
-      50%      { opacity: 0.85; }
+      0%, 100% { opacity: 0.18; }
+      50%      { opacity: 0.36; }
     }
 
     .link {
       fill: none;
-      stroke: rgba(154, 163, 178, 0.24);
-      stroke-width: 1.5px;
+      stroke: rgba(148, 162, 182, 0.19);
+      stroke-width: 1.05px;
       transition: stroke .22s, stroke-opacity .22s, stroke-width .22s;
     }
     .link.backbone {
-      stroke: rgba(234, 182, 103, 0.52);
-      stroke-width: 2.2px;
+      stroke: rgba(234, 182, 103, 0.40);
+      stroke-width: 1.25px;
     }
     .link.live-edge {
       stroke: var(--live);
@@ -341,7 +341,7 @@
       stroke-opacity: 1 !important;
     }
     .link.dimmed {
-      stroke-opacity: 0.08 !important;
+      stroke-opacity: 0.06 !important;
     }
 
     /* Flowing energy pulse along backbone / active lineage */
@@ -351,14 +351,14 @@
     }
     .link-flow {
       fill: none;
-      stroke: #ffe4a3;
-      stroke-width: 2.4px;
+      stroke: #e9c77f;
+      stroke-width: 1.4px;
       stroke-linecap: round;
-      stroke-dasharray: 8 28;
-      opacity: 0.85;
+      stroke-dasharray: 5 24;
+      opacity: 0.55;
       pointer-events: none;
-      filter: drop-shadow(0 0 5px rgba(234, 182, 103, 0.85));
-      animation: flowDash 1.35s linear infinite;
+      filter: drop-shadow(0 0 3px rgba(234, 182, 103, 0.6));
+      animation: flowDash 1.8s linear infinite;
     }
     .link-flow.dimmed { opacity: 0 !important; }
     .link-flow.highlighted {
@@ -394,37 +394,41 @@
     }
 
     .link.tag-link {
-      stroke: rgba(217, 70, 62, 0.24);
-      stroke-width: 1.1px;
-      stroke-dasharray: 3 4;
+      stroke: rgba(168, 150, 108, 0.20);
+      stroke-width: 0.9px;
+      stroke-dasharray: 2 3;
     }
     .link.tag-link.highlighted {
-      stroke: #ff7a6b !important;
-      stroke-width: 2.2px !important;
+      stroke: #e6c07b !important;
+      stroke-width: 1.6px !important;
       stroke-dasharray: none;
     }
     .node.tag-node circle.core {
-      fill: var(--seal);
+      fill: rgba(24, 28, 38, 0.86);
+      stroke: rgba(234, 182, 103, 0.62);
+      stroke-width: 1.2px;
+    }
+    .node.tag-node.highlighted circle.core,
+    .node.tag-node:hover circle.core {
       stroke: #fde68a;
-      stroke-width: 2px;
-      filter: drop-shadow(0 0 12px rgba(217, 70, 62, 0.75));
+      stroke-width: 1.8px;
     }
     .node.tag-node text.tag-kanji {
-      fill: #fff9f5;
+      fill: #e9c77f;
       font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-      font-weight: 900;
+      font-weight: 700;
       text-anchor: middle;
       dominant-baseline: central;
       pointer-events: none;
     }
     .node.tag-node text.tag-cnt {
-      fill: #fde68a;
-      font-size: 9.5px;
-      font-weight: 700;
+      fill: #8e9bb1;
+      font-size: 8.5px;
+      font-weight: 600;
       text-anchor: middle;
       paint-order: stroke;
-      stroke: rgba(7, 9, 14, 0.9);
-      stroke-width: 2.5px;
+      stroke: rgba(8, 10, 16, 0.9);
+      stroke-width: 2px;
       pointer-events: none;
     }
     .node.lod-hide-label text.handle-label,
@@ -472,7 +476,7 @@
     }
 
     .node { cursor: pointer; transition: opacity .22s; }
-    .node.dimmed { opacity: 0.14; }
+    .node.dimmed { opacity: 0.11; }
     .node circle.core { transition: r .18s, filter .18s; }
     .node:hover circle.core { filter: drop-shadow(0 0 8px rgba(234, 182, 103, 0.85)); }
     .node circle.halo {
@@ -487,9 +491,9 @@
       opacity: 0.9;
     }
     .node text.handle-label {
-      fill: #dce1ea;
-      font-size: 11px;
-      font-weight: 500;
+      fill: #c6cedc;
+      font-size: 10px;
+      font-weight: 400;
       paint-order: stroke;
       stroke: rgba(12, 14, 18, 0.88);
       stroke-width: 3px;
@@ -504,11 +508,11 @@
       font-weight: 700;
     }
     .node rect.kanji-box {
-      rx: 3px;
-      ry: 3px;
-      fill: var(--seal);
-      stroke: rgba(255, 240, 235, 0.35);
-      stroke-width: 0.8px;
+      rx: 2.5px;
+      ry: 2.5px;
+      fill: rgba(217, 70, 62, 0.82);
+      stroke: rgba(255, 240, 235, 0.25);
+      stroke-width: 0.6px;
     }
     .node.kanji-match rect.kanji-box {
       fill: #f59e0b;
@@ -518,8 +522,8 @@
     .node text.kanji-char {
       fill: #fff9f5;
       font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-      font-weight: 700;
-      font-size: 10.5px;
+      font-weight: 600;
+      font-size: 8.5px;
       text-anchor: middle;
       dominant-baseline: central;
       pointer-events: none;
@@ -1197,6 +1201,7 @@
     <div style="font-weight:700;color:var(--gold);font-size:11px;letter-spacing:0.03em;">✦ OBSIDIAN 知识云控制</div>
     <label><input type="checkbox" id="chk-tag-hubs" checked /> 汉字引力核（共享汉字聚合）</label>
     <label><input type="checkbox" id="chk-lod-labels" checked /> 缩远隐藏小节点文字（LOD）</label>
+    <label><input type="checkbox" id="chk-color-script" /> 语种着色（默认 Obsidian 灰阶）</label>
     <label><input type="checkbox" id="chk-float" checked /> 悬浮漂移（动态呼吸）</label>
     <label style="gap:6px;">引力强度 <input type="range" id="rng-gravity" min="0.5" max="2" step="0.1" value="1" style="width:74px;accent-color:var(--seal);" /></label>
   </div>
@@ -1280,12 +1285,12 @@
 
   <script>
     const SCRIPT_COLOR = {
-      'ja': '#f0655b',
-      'zh-CN': '#4cc2b8',
-      'zh-TW': '#7bd88f',
-      'en': '#8d9bff',
-      'ru': '#f59e42',
-      'other': '#9aa3b2'
+      'ja': '#a96b63',
+      'zh-CN': '#5f9189',
+      'zh-TW': '#7c9a79',
+      'en': '#7a85ad',
+      'ru': '#a38863',
+      'other': '#7f8a9a'
     };
     const SCRIPT_LABEL = {
       'ja': '日文',
@@ -1304,6 +1309,7 @@
     let FORCE_ADJ = new Map(); // id -> Set(neighbor ids) for Obsidian 1-hop focus
     let CLOUD_TAG_HUBS = true;
     let CLOUD_LOD_LABELS = true;
+    let CLOUD_COLOR_BY_SCRIPT = false;
     let CLOUD_FLOAT = true;
     let CLOUD_GRAVITY = 1.0;
     let SHOW_BACKBONE = true;
@@ -1377,24 +1383,24 @@
       let W = 0, H = 0, dpr = 1;
 
       const isMobile = window.innerWidth < 780;
-      const STAR_COUNT = isMobile ? 85 : 175;
+      const STAR_COUNT = isMobile ? 36 : 64;
       const stars = Array.from({ length: STAR_COUNT }, () => ({
         x: Math.random(),
         y: Math.random(),
-        r: Math.random() < 0.14 ? (1.2 + Math.random() * 1.1) : (0.45 + Math.random() * 0.85),
-        depth: 0.08 + Math.random() * 0.34,
+        r: 0.4 + Math.random() * 0.6,
+        depth: 0.08 + Math.random() * 0.30,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.4 + Math.random() * 1.3,
+        speed: 0.3 + Math.random() * 0.9,
         tint: ['#ffffff', '#ffe8c2', '#c7f5f0', '#ffd2cc', '#cdd4ff'][Math.floor(Math.random() * 5)],
       }));
 
       // Volumetric drifting nebula clouds matching script palette
       const clouds = [
-        { x: 0.22, y: 0.28, rx: 0.34, color: [217, 70, 62],  alpha: 0.13, vx: 0.00014, vy: 0.00009, ph: 0.2 },
-        { x: 0.72, y: 0.36, rx: 0.38, color: [76, 194, 184], alpha: 0.12, vx: -0.00012, vy: 0.00011, ph: 1.7 },
-        { x: 0.50, y: 0.68, rx: 0.42, color: [234, 182, 103],alpha: 0.10, vx: 0.00010, vy: -0.00008, ph: 3.1 },
-        { x: 0.82, y: 0.76, rx: 0.30, color: [141, 155, 255],alpha: 0.10, vx: -0.00011, vy: -0.00010, ph: 4.5 },
-        { x: 0.18, y: 0.78, rx: 0.28, color: [123, 216, 143],alpha: 0.08, vx: 0.00009, vy: 0.00007, ph: 5.4 },
+        { x: 0.24, y: 0.30, rx: 0.38, color: [150, 105, 100], alpha: 0.028, vx: 0.00014, vy: 0.00009, ph: 0.2 },
+        { x: 0.74, y: 0.38, rx: 0.40, color: [95, 145, 137], alpha: 0.025, vx: -0.00012, vy: 0.00011, ph: 1.7 },
+        { x: 0.52, y: 0.68, rx: 0.42, color: [180, 150, 105], alpha: 0.022, vx: 0.00010, vy: -0.00008, ph: 3.1 },
+        { x: 0.82, y: 0.76, rx: 0.30, color: [125, 138, 175], alpha: 0.022, vx: -0.00011, vy: -0.00010, ph: 4.5 },
+        { x: 0.18, y: 0.78, rx: 0.28, color: [130, 158, 130], alpha: 0.020, vx: 0.00009, vy: 0.00007, ph: 5.4 },
       ];
 
       let meteor = null;
@@ -1415,9 +1421,9 @@
         const t = now * 0.001;
         // Deep cosmic ink backdrop
         const base = ctx.createRadialGradient(W * 0.3, H * 0.22, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
-        base.addColorStop(0, '#131826');
-        base.addColorStop(0.55, '#0b0e15');
-        base.addColorStop(1, '#07090e');
+        base.addColorStop(0, '#11141b');
+        base.addColorStop(0.55, '#0c0f14');
+        base.addColorStop(1, '#080a0d');
         ctx.fillStyle = base;
         ctx.fillRect(0, 0, W, H);
 
@@ -1449,7 +1455,7 @@
         for (const s of stars) {
           const sx = ((s.x * W + px * s.depth) % W + W) % W;
           const sy = ((s.y * H + py * s.depth) % H + H) % H;
-          const tw = reducedMotion ? 0.55 : (0.28 + 0.62 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase)));
+          const tw = reducedMotion ? 0.12 : (0.05 + 0.13 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase)));
           ctx.globalAlpha = tw;
           ctx.fillStyle = s.tint;
           ctx.beginPath();
@@ -1459,7 +1465,7 @@
         ctx.globalAlpha = 1;
 
         // 3) Occasional subtle golden shooting star
-        if (!reducedMotion) {
+        if (false && !reducedMotion) {
           if (!meteor && now > nextMeteorAt) {
             meteor = {
               x: W * (0.15 + Math.random() * 0.7),
@@ -1667,6 +1673,20 @@
         .style('animation-delay', (_, i) => `${(i * 0.37) % 4}s`);
     }
 
+    function cloudPersonColor(n) {
+      if (LIVE_IDS.has(n.id)) return '#e879a0';
+      if (n.id === RAW_META.root_id) return '#d9b56b';
+      if (CLOUD_COLOR_BY_SCRIPT) return SCRIPT_COLOR[n.data.script] || '#7f8a9a';
+      return n.data.on_backbone && SHOW_BACKBONE ? '#b3bece' : '#9aa5b6';
+    }
+
+    function recolorCloudNodes() {
+      gNodes.selectAll('g.node').each(function(d) {
+        if (d.isTag) return;
+        d3.select(this).select('circle.core').attr('fill', cloudPersonColor(d));
+      });
+    }
+
     function renderTree(autoFit = false) {
       if (FORCE_SIM) { FORCE_SIM.stop(); FORCE_SIM = null; }
       const root = buildHierarchy();
@@ -1759,7 +1779,7 @@
         .data(links.filter(l => !l.isTagLink), d => d.id)
         .join('path')
         .attr('class', 'link-flow')
-        .style('display', d => (SHOW_BACKBONE && d.target.data.on_backbone) || LIVE_IDS.has(d.target.id) ? null : 'none');
+        .style('display', 'none');
 
       const nodeSel = gNodes.selectAll('g.node')
         .data(nodes, d => d.id)
@@ -1809,73 +1829,55 @@
         g.select('text.handle-label').style('display', null);
 
         if (d.isTag) {
-          const r = Math.min(26, 13 + Math.sqrt(d.count) * 3.1);
-          g.select('circle.root-pulse').style('display', null).attr('r', r + 7);
+          const r = Math.min(15, 7.5 + Math.sqrt(d.count) * 1.55);
+          g.select('circle.root-pulse').style('display', 'none').attr('r', r + 5);
           g.select('circle.core').attr('r', r).attr('fill', null).attr('stroke', null).attr('stroke-width', null);
-          g.select('circle.halo').attr('r', r + 5).attr('stroke', '#fde68a').style('opacity', 0.5);
+          g.select('circle.halo').attr('r', r + 4).attr('stroke', '#d9b56b').style('opacity', 0.22);
           g.select('rect.kanji-box').style('display', 'none');
           g.select('text.kanji-char').style('display', 'none');
           g.select('text.handle-label').style('display', 'none');
-          g.select('text.tag-kanji').style('display', null).style('font-size', `${Math.round(r * 1.05)}px`).text(d.kanji);
-          g.select('text.tag-cnt').style('display', null).attr('y', r + 12).text(`${d.count}人`);
+          g.select('text.tag-kanji').style('display', null).style('font-size', `${Math.round(r * 0.82)}px`).text(d.kanji);
+          g.select('text.tag-cnt').style('display', null).attr('y', r + 10).text(`${d.count}人`);
           return;
         }
 
         const isRoot = d.id === RAW_META.root_id;
-        const r = isRoot ? 11.5 : Math.min(13, nodeRadius(d.data) + Math.min(3.5, Math.sqrt(d.deg || 1) * 0.9));
-        const col = LIVE_IDS.has(d.id) ? '#f472b6' : (SCRIPT_COLOR[d.data.script] || '#9aa3b2');
-        g.select('circle.root-pulse').style('display', isRoot ? null : 'none').attr('r', r + 8);
+        const r = isRoot ? 7.4 : Math.min(6.8, nodeRadius(d.data) + Math.min(1.2, Math.sqrt(d.deg || 1) * 0.45));
+        const col = cloudPersonColor(d);
+        g.select('circle.root-pulse').style('display', isRoot ? null : 'none').attr('r', r + 6);
         g.select('circle.core')
           .attr('r', r)
           .attr('fill', col)
-          .attr('stroke', (d.data.on_backbone && SHOW_BACKBONE) || isRoot ? '#eab667' : '#0c0e12')
-          .attr('stroke-width', isRoot ? 3 : (d.data.on_backbone && SHOW_BACKBONE ? 2.1 : 1.2));
+          .attr('stroke', (d.data.on_backbone && SHOW_BACKBONE) || isRoot ? '#d9b56b' : 'rgba(10,12,17,0.55)')
+          .attr('stroke-width', isRoot ? 1.6 : (d.data.on_backbone && SHOW_BACKBONE ? 1.4 : 0.8));
         g.select('circle.halo')
-          .attr('r', r + 5)
-          .attr('stroke', d.data.on_backbone || isRoot ? '#eab667' : col)
-          .style('opacity', isRoot ? 0.65 : null);
+          .attr('r', r + 4)
+          .attr('stroke', d.data.on_backbone || isRoot ? '#d9b56b' : col)
+          .style('opacity', isRoot ? 0.45 : null);
 
         const hasK = !!d.data.kanji;
         g.select('rect.kanji-box')
           .style('display', hasK ? null : 'none')
-          .attr('x', r + 4).attr('y', -7.5).attr('width', 15).attr('height', 15);
+          .attr('x', r + 3).attr('y', -6).attr('width', 12).attr('height', 12);
         g.select('text.kanji-char')
           .style('display', hasK ? null : 'none')
-          .attr('x', r + 11.5).attr('y', 0)
+          .attr('x', r + 9).attr('y', 0)
           .text(d.data.kanji || '');
         g.select('text.handle-label')
-          .attr('x', hasK ? r + 22 : r + 7)
-          .attr('y', 4)
+          .attr('x', hasK ? r + 17 : r + 6)
+          .attr('y', 3.5)
           .attr('text-anchor', 'start')
           .text(isRoot ? `源头 @${d.data.handle}` : `@${d.data.handle}`);
       });
 
       const lineD = d => `M${d.source.x},${d.source.y}L${d.target.x},${d.target.y}`;
 
-      const auraHubs = nodes.filter(n => n.isTag || n.id === RAW_META.root_id || (n.data.quotes || 0) >= 12 || (n.data.views || 0) >= 12000);
-      const auraKey = (n) => {
-        if (n.isTag) return 'url(#aura-gold)';
-        if (n.id === RAW_META.root_id) return 'url(#aura-gold)';
-        const sc = n.data.script;
-        if (sc === 'ja') return 'url(#aura-ja)';
-        if (sc === 'zh-TW') return 'url(#aura-zhtw)';
-        if (sc === 'en') return 'url(#aura-en)';
-        if (sc === 'ru') return 'url(#aura-ru)';
-        return 'url(#aura-zhcn)';
-      };
       const auraSel = gAuras.selectAll('circle.hub-nebula')
-        .data(auraHubs, n => n.id)
+        .data(nodes.filter(n => n.id === RAW_META.root_id), n => n.id)
         .join('circle')
         .attr('class', 'hub-nebula')
-        .attr('r', n => {
-          if (n.isTag) return Math.min(74, 34 + (n.count || 2) * 2.2);
-          if (n.id === RAW_META.root_id) return 56;
-          if ((n.data.quotes || 0) >= 12 || (n.data.views || 0) >= 12000) return 52;
-          if ((n.data.quotes || 0) >= 8) return 38;
-          return 24;
-        })
-        .attr('fill', auraKey)
-        .style('animation-delay', (_, i) => `${(i * 0.37) % 4}s`);
+        .attr('r', 34)
+        .attr('fill', 'url(#aura-gold)');
 
       const tickFn = () => {
         linkSel.attr('d', lineD);
@@ -1973,7 +1975,7 @@
     function nodeRadius(d) {
       const v = Math.max(10, d.views || 10);
       const q = d.quotes || 0;
-      return Math.min(11, Math.max(4.5, 3.2 + Math.log10(v) * 1.15 + Math.min(q, 20) * 0.08));
+      return Math.min(6.4, Math.max(2.6, 1.8 + Math.log10(v) * 0.9 + Math.min(q, 20) * 0.05));
     }
 
     function fitView(focusId = null) {
@@ -2049,7 +2051,7 @@
       gFlow.selectAll('path.link-flow')
         .style('display', d => {
           if (activeIds) return (activeIds.has(d.target.id) && activeIds.has(d.source.id)) ? null : 'none';
-          return ((SHOW_BACKBONE && d.target.data.on_backbone) || LIVE_IDS.has(d.target.id)) ? null : 'none';
+          return 'none';
         })
         .classed('highlighted', d => !!(activeIds && activeIds.has(d.target.id) && activeIds.has(d.source.id)))
         .classed('dimmed', false);
@@ -2809,6 +2811,10 @@
       };
 
       // Obsidian cloud controls
+      document.getElementById('chk-color-script').onchange = (e) => {
+        CLOUD_COLOR_BY_SCRIPT = e.target.checked;
+        recolorCloudNodes();
+      };
       document.getElementById('chk-tag-hubs').onchange = (e) => {
         CLOUD_TAG_HUBS = e.target.checked;
         renderTree(true);
