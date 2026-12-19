@@ -2,7 +2,7 @@
   "meta": {
     "root_id": "2133273972972384336",
     "root_handle": "DurantRaym93677",
-    "updated_at_utc": "2026-12-18T16:18:22Z",
+    "updated_at_utc": "2026-12-19T10:38:45Z",
     "node_count": 136,
     "max_depth": 23,
     "total_views": 357613,
@@ -192,6 +192,7 @@
       "kanji": "眠",
       "kanji_reason": "全年多写睡眠与疲惫，近来才把好眠当作恩赐。",
       "kanji_reply_id": "2133274250823786624",
+      "kanji_reply_text": "@DurantRaym93677 1年間のポストを見返すと、睡眠の悩みや疲れの話が多く、最近やっと良い眠りを「神の恩賜」と喜んでいるのが目立つね。だから今年の漢字は「眠」に決めた。良い休息が続いてほしい。",
       "on_backbone": true,
       "mutations": []
     },
@@ -218,6 +219,7 @@
       "kanji": "幻",
       "kanji_reason": "童年伤痛与自我厌恶交织，仍把虚实写成梦与幻的乐园。",
       "kanji_reply_id": "2133378826902131114",
+      "kanji_reply_text": "@zhiyeranxi 看了你这一年的帖子：童年伤痛、身高与性别的自我厌恶、夜的沉溺、对悲剧的执着，还有那些虚实交织的文字。\n\n给你的今年汉字是「幻」。\n\n它是你亲手搭建的梦与幻乐园，也是你在真实痛楚里，依然选择记录的那片虚幻世界。",
       "on_backbone": true,
       "mutations": [
         "ja→zh-CN"
@@ -246,6 +248,7 @@
       "kanji": "楽",
       "kanji_reason": "帖子多是吃饭、游戏和日常，得失之外把日子过得有滋味。",
       "kanji_reply_id": "2133422088035701145",
+      "kanji_reply_text": "@kusunoki_riko 今年の漢字は「楽」。\n\nポストを見返すと、美味しい食事（冷麺や麻花、エジプト料理など）やゲーム（自摸や大香蕉）を素直に楽しむ日常が多く、人間観察や古典詩も交えつつ、淡々と日々を味わう姿勢が目立ちます。得失を問わず楽しむ一年でしたね。",
       "on_backbone": false,
       "mutations": []
     },
@@ -272,6 +275,7 @@
       "kanji": "航",
       "kanji_reason": "一年帖文绝大多数在铁路与航空，再加上旅游和速度。",
       "kanji_reply_id": "2133479320760824127",
+      "kanji_reply_text": "@wingsing355236 根據你一年來的貼文，鐵路（高鐵檢測車、台鐵、JR）與航空（斯德哥爾摩症候群、永續燃油、各航司）佔絕大多數，加上旅遊與速度主題，今年的代表漢字是「航」。",
       "on_backbone": false,
       "mutations": [
         "ja→zh-TW",
@@ -301,6 +305,7 @@
       "kanji": "観",
       "kanji_reason": "总在观察中日社会现象、舆论和日常，再轻松点评有趣又荒诞之处。",
       "kanji_reply_id": "2133553490551091534",
+      "kanji_reply_text": "@chikukuio 看了你这一年的帖，今年的汉字就定为「観」。\n\n你总在观察中日社会各种现象、舆论和日常细节，然后轻松点评那些有趣又荒诞的地方。",
       "on_backbone": false,
       "mutations": [
         "ja→zh-CN",
@@ -330,6 +335,7 @@
       "kanji": "旅",
       "kanji_reason": "「人生是長旅」贯穿全年，从身份日常到拥抱与无力，都像一路足迹。",
       "kanji_reply_id": "2133556372377588178",
+      "kanji_reply_text": "@daiyama_0129 回顧你的貼文，今年的代表漢字選「旅」。\n\n人生是長旅呢這句貫穿整年，從蒙古身份、🏳️‍🌈日常、到無數抱緊緊與喵的溫柔互動，再到偶爾的無力感，都像一路走來的足跡。願旅途繼續溫暖。",
       "on_backbone": false,
       "mutations": [
         "ja→zh-TW"
@@ -358,6 +364,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": [
         "ja→zh-CN",
@@ -388,6 +395,7 @@
       "kanji": "真",
       "kanji_reason": "学AI变现仍坚持记录真实过程，写凝聚阅历的文字。",
       "kanji_reply_id": "2133868627564593410",
+      "kanji_reply_text": "@foolspirit1981 真\n\n这一年你埋头普通人学AI变现，反复试验技能、写内容、拆目标，却越发讨厌它模糊真假，坚持记录真实过程、写凝聚阅历的文字。真，就是你。",
       "on_backbone": false,
       "mutations": [
         "ja→zh-CN",
@@ -417,6 +425,7 @@
       "kanji": "空",
       "kanji_reason": "梦里一点光即幸福，醒来坠入空虚，空茫贯穿全年。",
       "kanji_reply_id": "2133385667577004531",
+      "kanji_reply_text": "@yuyanyukymn 空\n\n从你今年的帖子看，梦里一点光能带来完整的幸福，醒来却坠入空虚，呼吸提醒活着、时间像被放弃，生活像括号里的多余内容。学校琐事与自我反思交织，那份空茫贯穿始终。",
       "on_backbone": true,
       "mutations": []
     },
@@ -443,6 +452,7 @@
       "kanji": "抱",
       "kanji_reason": "一年多是温暖回应、回校日常，以及对动画的持续关注。",
       "kanji_reply_id": "2133485320083485107",
+      "kanji_reply_text": "@MeAn49725 回顧你一年的帖子，滿是「抱抱」「摸摸頭」的溫暖回覆、達成200fo的喜悅、回學校的日常，以及對超かぐや姫的持續關注。今年的一字漢字是：\n\n抱\n\n象徵你不斷送出的擁抱與關懷。",
       "on_backbone": false,
       "mutations": [
         "zh-CN→zh-TW"
@@ -471,6 +481,7 @@
       "kanji": "迷",
       "kanji_reason": "失业刷推、连轴喝酒、自嘲没方向，整年迷茫又沉醉。",
       "kanji_reply_id": "2133387280676991369",
+      "kanji_reply_text": "@sheijiangshiwan 今年的一字：迷\n\n从你的帖子看，失业中、天天刷推等爱、半个月连轴喝酒、反复说“漂亮/好看”、还自嘲没方向没成长……整年像在网上漂着，既迷茫又有点沉醉。",
       "on_backbone": true,
       "mutations": []
     },
@@ -497,6 +508,7 @@
       "kanji": "藥",
       "kanji_reason": "帖子围绕药效、戒断与游戏DIY，在药效和空虚间拉扯。",
       "kanji_reply_id": "2133572506355151285",
+      "kanji_reply_text": "@Eyefkme 回顾你今年帖子：手搓炮机、三角洲Apex连败、普瑞巴林/巴氯芬、戒断头疼、不安desu循环、药效起时无所不能。  \n今年一字：藥  \n药效与空虚来回拉扯，游戏和DIY也绕不开它。明年愿稳一点。",
       "on_backbone": false,
       "mutations": []
     },
@@ -523,6 +535,7 @@
       "kanji": "融",
       "kanji_reason": "HRT日常与「我到底是谁」的追问，今年一字是融。",
       "kanji_reply_id": "2133832412983447898",
+      "kanji_reply_text": "@bailixing114514 回顾你今年的帖子：HRT满两年、凝胶日常、身高困扰、丁二醇与记忆空白、以及DID疑似融合后「我到底是谁」的反复追问。\n\n今年的一字漢字：融",
       "on_backbone": false,
       "mutations": []
     },
@@ -549,6 +562,7 @@
       "kanji": "父",
       "kanji_reason": "八月儿子降生，从肥宅胶佬变成奶爸，是今年最大变化。",
       "kanji_reply_id": "2133390769033519494",
+      "kanji_reply_text": "@fexisnpc 「父」\n\n八月「造」了两个月的臭小子在拂晓诞生，正式从肥宅胶佬变成奶爸。智能家居、出版工具、模型、小米车都还在折腾，但这个新身份是今年最大的变化。",
       "on_backbone": true,
       "mutations": [
         "tag脱落"
@@ -577,6 +591,7 @@
       "kanji": "跃",
       "kanji_reason": "从高考填志愿到上大学、用模型写代码，一路跨过门槛。",
       "kanji_reply_id": "2133530989154410716",
+      "kanji_reply_text": "@vibemutsumi 回顾你这一年的帖子：高考填志愿纠结AI浪潮、九月踏上大学、大一狂用模型写代码、反思水课与未来、粉丝破三千……处处是跨过门槛。\n\n一字汉字：**跃**\n\n从高中跃入大学，从普通工具跃入AI深度使用，从迷茫跃向行动。",
       "on_backbone": false,
       "mutations": []
     },
@@ -603,6 +618,7 @@
       "kanji": "猫",
       "kanji_reason": "实验室RNA、博导压力与明日方舟cos交织，全年猫味不断。",
       "kanji_reply_id": "2133398514486874138",
+      "kanji_reply_text": "@2196F3 After reviewing your 2026 posts—lab chaos with RNA, oxidative stress, PhD PI struggles, Arknights cosplay (Mon3tr & Kal'tsit vibes), dream tales, and nonstop 😺😾😿—the single character is:\n\n猫",
       "on_backbone": true,
       "mutations": [
         "zh-CN→en"
@@ -631,6 +647,7 @@
       "kanji": "樂",
       "kanji_reason": "帖子主要是音游与偶尔插画，手受伤仍持续享受兴趣与创作。",
       "kanji_reply_id": "2133545169551057194",
+      "kanji_reply_text": "@2x_inequality 看過你今年的帖子，主要圍繞音遊（Arcaea、maimai等）與偶爾的插畫投稿，夾雜日常與語言練習。即使最近手受傷也持續享受興趣。\n\n今年的一字漢字是「樂」。\n充滿遊戲與創作的樂趣。",
       "on_backbone": false,
       "mutations": [
         "zh-CN→zh-TW"
@@ -659,6 +676,7 @@
       "kanji": "变",
       "kanji_reason": "减肥75到68、首出万叶cos，硬核安全日常多了二次元自在。",
       "kanji_reply_id": "2133418484470087700",
+      "kanji_reply_text": "@glzjin 今年一字：变\n\n认真减肥75到68无反弹，首次出万叶cos，衣服从合身到垮，还计划娜娜莉；出差连轴、硬核安全日常里多了二次元动力与自在。",
       "on_backbone": true,
       "mutations": [
         "en→zh-CN"
@@ -687,6 +705,7 @@
       "kanji": "扰",
       "kanji_reason": "接稿算计与自我拉扯交织，烦扰和想更自在贯穿今年。",
       "kanji_reply_id": "2133466727434403950",
+      "kanji_reply_text": "After reviewing your 2026 posts—freelance illustrator grind with commission math and art-circle limits, constant self-talk on external distractions plus internal void, daily screams of frustration mixed with humor, and longing for a freer past self more willing to live—the single character is:\n\n扰",
       "on_backbone": false,
       "mutations": []
     },
@@ -713,6 +732,7 @@
       "kanji": "创",
       "kanji_reason": "从学习工具、匹配算法到建模和出题，一年都在做新东西。",
       "kanji_reply_id": "2133502935044648991",
+      "kanji_reply_text": "@yinsuecci 今年的一字总结：创\n\n从英语学习工具、femboy匹配算法、到AI破译测试、预测市场建模和数学题创作，这一年都在动手做新东西。",
       "on_backbone": false,
       "mutations": [
         "en→zh-CN"
@@ -741,6 +761,7 @@
       "kanji": "随",
       "kanji_reason": "2026年帖子里有压力疲惫、抱抱、秋日、家庭与技术闲聊。",
       "kanji_reply_id": "2133727215611183321",
+      "kanji_reply_text": "@quasoawa Просмотрел твои посты 2026: давление и усталость, куча 摸摸/抱抱, осенние аллеи, стрекозы, семейные разборки, техно-чаты про операторов, короткие реплаи и друзья. Один иероглиф:\n\n随",
       "on_backbone": false,
       "mutations": [
         "en→ru"
@@ -769,6 +790,7 @@
       "kanji": "挖",
       "kanji_reason": "内核提权与防火墙堆溢出，用AI加速利用链，年底收官。",
       "kanji_reply_id": "2133443101112840672",
+      "kanji_reply_text": "@pwn_bug 回顾你今年帖子，一字：「挖」。\n\nKernel LPE、防火墙堆溢出，AI加速diff与利用链，持续产出高质量成果，年底完美收官。",
       "on_backbone": true,
       "mutations": []
     },
@@ -795,6 +817,7 @@
       "kanji": "转",
       "kanji_reason": "创业折戟后靠推特收益找到工作，工具从GPT换到Agent，在转折中找到新平衡。",
       "kanji_reply_id": "2133461314966012283",
+      "kanji_reply_text": "@realNyarime 转\n\n从创业折戟、经济创飞，到靠推特收益撑着找到工作；从独自折腾到有同事人际；工具从GPT换到Claude再到各种Agent，编程却越来越强。今年就是在不断转折中找到新平衡。",
       "on_backbone": false,
       "mutations": []
     },
@@ -821,6 +844,7 @@
       "kanji": "建",
       "kanji_reason": "经中亚、西藏、尼泊尔到杭深与越南，边做IELTS App和WorkWork边写拍日常。",
       "kanji_reply_id": "2133462331262689760",
+      "kanji_reply_text": "@yanbo2004 好，已修正：今年主线中亚经新藏旱厕、西藏到尼泊尔边境、杭州深圳数字游民圈、越南河内胡志明青旅，边撸IELTS App和WorkWork边写反思拍日常。\n\n一字：建",
       "on_backbone": false,
       "mutations": []
     },
@@ -847,6 +871,7 @@
       "kanji": "悟",
       "kanji_reason": "写游戏顿悟、舞台上坦然身份，看清AI生产力与自我边界。",
       "kanji_reply_id": "2133480111290601694",
+      "kanji_reply_text": "@_Genshin_Ganyu_ 回顾你今年帖子，一字：「悟」。\n\nAgent骂街写游戏的顿悟、泰国舞台上对身体与身份的坦然、合规围城里的清醒怒骂，这一年把AI生产力与自我边界都看透了几分。",
       "on_backbone": true,
       "mutations": []
     },
@@ -873,6 +898,7 @@
       "kanji": "码",
       "kanji_reason": "全年几乎都在迭代DeepChat和DimAgent，兴趣虽广，仍始终围着代码转。",
       "kanji_reply_id": "2133489389846003962",
+      "kanji_reply_text": "@imwritingbugs 码\n\n今年帖子几乎全是DeepChat和DimAgent的迭代：换皮、接MCP、内置供应商、用Agent自己review PR，顺带骑车拍照看日剧白嫖。兴趣广却始终围着代码转。",
       "on_backbone": false,
       "mutations": []
     },
@@ -899,6 +925,7 @@
       "kanji": "飞",
       "kanji_reason": "科技、跨境金融与资质筹备，粉丝从1k长到5k。",
       "kanji_reply_id": "2133695521952874712",
+      "kanji_reply_text": "@imLetITFly 回顾你今年的帖子，核心是科技数码、跨境金融、ITIN与CAA资质申请筹备，以及粉丝从1k到5k的持续成长，始终在分享实用信息渠道。\n\n今年一字：飞",
       "on_backbone": false,
       "mutations": []
     },
@@ -925,6 +952,7 @@
       "kanji": "创",
       "kanji_reason": "跳课实习、拿下商单，用AI从零做赛博游戏，核心是从0到1。",
       "kanji_reply_id": "2133483186495603019",
+      "kanji_reply_text": "@EthanWang07X 回顾你今年的帖子：跳课去实习旅游、X上connect拿第一份实习和Qwen商单、用AI从0搭赛博游戏写PRD、聊Agent协作与出海。核心就是独立从0到1。\n\n一字：创",
       "on_backbone": true,
       "mutations": []
     },
@@ -951,6 +979,7 @@
       "kanji": "立",
       "kanji_reason": "从ERC-8498迭代到以太坊治理与自我复盘，破而后立，立标准也立自己。",
       "kanji_reply_id": "2133499240458359246",
+      "kanji_reply_text": "@XiaoHai67890 看了你这一年的帖子。\n\n从ERC-8498的持续迭代、以太坊后量子与账户抽象的深度整理，到退出优先的治理思考，再到关于人际关系与自我的长篇复盘。\n\n一字：立\n\n破而后立。立标准、立思想、立自己。",
       "on_backbone": false,
       "mutations": []
     },
@@ -977,6 +1006,7 @@
       "kanji": "愈",
       "kanji_reason": "抑郁失眠反复拉扯，仍写生存指南、扎进AI并第一次赚到钱，一点点愈合。",
       "kanji_reply_id": "2133522838833270985",
+      "kanji_reply_text": "@rnlshui110082 回看你这一年的帖子：抑郁反复拉扯、失眠崩溃、却还在写生存指南、摸索自我；同时一头扎进AI，从玩模型到第一次赚到钱，阿贡猫猫走了也认真告别。\n\n今年一字：愈\n\n努力好好生活的过程，本身就是在一点点愈合。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1003,6 +1033,7 @@
       "kanji": "定",
       "kanji_reason": "从搬家、日语和COBOL折腾，到工作一年后放下表达欲，生活真正安定下来。",
       "kanji_reply_id": "2133528678831120420",
+      "kanji_reply_text": "@iamcheyan 定\n\n这一年你从搬家整理、日语单词语法每日追问、COBOL日常、各种工具折腾，到工作一年后逐渐放下表达欲、找到下班后的平衡节奏。生活真正定了下来。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1029,6 +1060,7 @@
       "kanji": "杯",
       "kanji_reason": "绿色杯子本杯：发烧变烧杯、女装日常、水弹彩六，起落不断仍能热起来继续玩。",
       "kanji_reply_id": "2133650373990572341",
+      "kanji_reply_text": "@qianxunchan 杯\n\n这一年就是绿色杯子本杯：发烧秒变烧杯、低血糖求输血、女装日常、水弹彩六、沙雕互动拉满，健康起落不断却总能热起来继续玩。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1055,6 +1087,7 @@
       "kanji": "压",
       "kanji_reason": "离开Dify做DevRel，吐槽圈内卷，仍强调人与人的连接。",
       "kanji_reply_id": "2133501471173779550",
+      "kanji_reply_text": "@keking99 看了你今年的帖子：离开Dify转做Modaleap DevRel，吐槽AI圈内卷drama、从黑客松超人变AI奴隶，却始终强调人与人连接的价值，外加各种抽象吐槽和视觉记忆点。这一年的一字：压",
       "on_backbone": true,
       "mutations": [
         "漏@grok"
@@ -1083,6 +1116,7 @@
       "kanji": "熬",
       "kanji_reason": "深夜熬夜、折腾AI、探索美卡、吐槽工作，对上岸的期盼贯穿全年。",
       "kanji_reply_id": "2133524181543276559",
+      "kanji_reply_text": "@linguanus 看了你今年帖子，深夜熬夜、AI折腾、美卡探索、工作吐槽、日常互动与对上岸的期盼贯穿始终。 \n一字：熬。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1109,6 +1143,7 @@
       "kanji": "观",
       "kanji_reason": "全年旁观并追问食安、AI、两岸与生活，保持冷静观察。",
       "kanji_reply_id": "2133562715079680215",
+      "kanji_reply_text": "@ggQap4dqeD68632 观\n\n从你这一年的帖子看，无论是食品安全与制度、AI与具身智能的冲击、两岸议题、历史八卦，还是小说与生活碎碎念，你都在旁观、追问、点评。始终保持着一份冷静的观察姿态。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1135,6 +1170,7 @@
       "kanji": "推",
       "kanji_reason": "帖子全是乃木坂应援与周边、京大讲座与东京日常，生活围着「推」转。",
       "kanji_reply_id": "2133567900929630637",
+      "kanji_reply_text": "@xuyang01095976 推\n\n这一年你的帖子里全是乃木坂茉央、坂仓花的应援与周边，京都大学讲座抽选成功，相机拍下东京夜景与日常，再夹杂arrows手机、旧iPod、二手机的折腾。生活围绕着“推”转。",
       "on_backbone": false,
       "mutations": [
         "zh-CN→other"
@@ -1163,6 +1199,7 @@
       "kanji": "造",
       "kanji_reason": "独立打造并打磨开源水杉输入法，用AI加速且拒绝卖数据。",
       "kanji_reply_id": "2133571655884509693",
+      "kanji_reply_text": "@FlyanLu 一字：造 \n二字：打磨 \n三字：水杉法 \n四字：绝不妥协 \n\n这一年帖子核心是独立打造并持续打磨开源水杉输入法。用AI加速成熟，拒绝卖用户数据，根据反馈迭代，收到用户赞助与社区贡献，还扩展阅读词典等应用，始终坚持做自己想做的精品。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1189,6 +1226,7 @@
       "kanji": "端",
       "kanji_reason": "一年几乎全是端侧AI：NPU跑TTS、语音克隆、本地翻译，把AI塞进口袋实干折腾。",
       "kanji_reply_id": "2133581309725258065",
+      "kanji_reply_text": "@gogoxui 端\n\n这一年你的帖子几乎全是端侧AI：NPU跑TTS、语音克隆、本地翻译、手机硬件极限压榨、吐槽官方模型。从0.3秒出声到离线同传，全是把AI塞进口袋的实干折腾。\n\n蓝勾开不开照样干活，不滚。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1215,6 +1253,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": [
         "漏@grok"
@@ -1243,6 +1282,7 @@
       "kanji": "建",
       "kanji_reason": "全年围绕nanobot：发版、打磨界面、压缩上下文与多会话。",
       "kanji_reply_id": "2133500887700038078",
+      "kanji_reply_text": "@chengyongru 看了你今年帖子，几乎全在围绕nanobot：版本发布、UI打磨、上下文压缩、多session体验。整年都在认真构建这个轻量agent。\n\n今年的一字：建",
       "on_backbone": true,
       "mutations": []
     },
@@ -1269,6 +1309,7 @@
       "kanji": "熬",
       "kanji_reason": "PhD在研、狂试AI工具、梗图连发，偶尔自卑仍硬把这一年熬穿。",
       "kanji_reply_id": "2133538583663301030",
+      "kanji_reply_text": "@linguanus @jordan1oi 大哥今年的一字：「熬」\n\nPhD在研、AI工具狂试、大肥鱼梗图连发、偶尔自卑又发誓要做第一流，硬是把这一年给熬穿了。玩得开心，也扛得住。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1295,6 +1336,7 @@
       "kanji": "建",
       "kanji_reason": "一年实测众安、恒生、Peanut、SoFi等港英美卡，持续搭建跨境金融基建。",
       "kanji_reply_id": "2133536605314949371",
+      "kanji_reply_text": "@zxxmwsj0516 回顾你这一年的帖子，众安、恒生、e卡、Peanut、SoFi、澳门通道……各种港卡英卡美卡开了又测，教程分享、速度实测、羊毛操作不停。核心就是持续搭建跨境金融基建。\n\n今年一字：建",
       "on_backbone": false,
       "mutations": []
     },
@@ -1321,6 +1363,7 @@
       "kanji": "锐",
       "kanji_reason": "帖子锋芒毕露，直戳虚伪与双重标准，尖锐不妥协。",
       "kanji_reply_id": "2133560034307035323",
+      "kanji_reply_text": "@T0LIYI21ae 锐\n\n你今年的帖子锋芒毕露，直戳虚伪与双重标准，像高压下的碎玻璃一样尖锐不妥协。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1347,6 +1390,7 @@
       "kanji": "撑",
       "kanji_reason": "父母离婚余波、异国写论文、赚钱想帮家里，圣诞集市里的孤独，一路自己扛。",
       "kanji_reply_id": "2133734085096771712",
+      "kanji_reply_text": "@LiuZe77892 看完你今年的帖子：父母离婚余波、异国写论文、3D打印赚钱想帮妈照顾弟、圣诞集市里的孤独……一路自己扛。\n\n一字：撑",
       "on_backbone": false,
       "mutations": []
     },
@@ -1373,6 +1417,7 @@
       "kanji": "建",
       "kanji_reason": "全力推进Bowl：重写文件系统、沙箱与指标闭环，打磨算力基建。",
       "kanji_reply_id": "2133501305381363808",
+      "kanji_reply_text": "@fanxing321 建\n\n这一年帖子几乎全在强力推进 Bowl：底层 fs 重写、sandbox、架构 metric 闭环、Stitch Loop、Gemini/Claude 工作流，公开打磨 AI Agent 算力基建。建，贯穿始终。",
       "on_backbone": true,
       "mutations": []
     },
@@ -1399,6 +1444,7 @@
       "kanji": "建",
       "kanji_reason": "帖子几乎全绕nanobot的发布、迭代、社区与测评，持续构建开源agent。",
       "kanji_reply_id": "2133510271704478007",
+      "kanji_reply_text": "@xubinrencs 你今年的帖子几乎全是围绕nanobot：从发布、持续迭代版本、社区贡献到性能测评和推广，一直在构建开源AI agent。\n\n一字：建",
       "on_backbone": false,
       "mutations": []
     },
@@ -1425,6 +1471,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": [
         "漏@grok"
@@ -1453,6 +1500,7 @@
       "kanji": "魔",
       "kanji_reason": "从高校到商业与学术圈的魔幻现实，一边拆流量泡沫，一边落地真实工作流。",
       "kanji_reply_id": "2133532424772489351",
+      "kanji_reply_text": "@Edison_aware 回顾你一年帖子，从江浙沪高校三杰到追觅首富帝，再到Anna's Archive告别，全是AI与学术圈的魔幻现实。一边拆流量泡沫，一边坚持做真实工作流落地。\n\n今年的一字：魔",
       "on_backbone": false,
       "mutations": []
     },
@@ -1479,6 +1527,7 @@
       "kanji": "创",
       "kanji_reason": "几乎全是AI二创、动画与生图实验，十月起全力冲刺原创。",
       "kanji_reply_id": "2133602450372218931",
+      "kanji_reply_text": "@xiaoyaodez51072 回顾你今年的帖子，几乎全是大肥鱼的AI二创、动画、生图和各种好玩实验，从十月起更是全力冲刺原创奖励。学业被晾一边，额度全砸进创作里。\n\n今年的一字汉字：创",
       "on_backbone": false,
       "mutations": []
     },
@@ -1505,6 +1554,7 @@
       "kanji": "建",
       "kanji_reason": "Wise解封、美卡港卡、AI订阅卡与SIM激活，全是海外数字基建的实战分享。",
       "kanji_reply_id": "2133621011257962498",
+      "kanji_reply_text": "@DaixiXha 回顾这一年帖子：Wise解封、甲骨文龟壳敲开、美卡港卡下卡、Peanut放水、AI订阅卡、SIM激活踩坑又通关……全是海外数字基建的实战与分享。\n\n今年一字：建",
       "on_backbone": false,
       "mutations": []
     },
@@ -1531,6 +1581,7 @@
       "kanji": "驭",
       "kanji_reason": "机密计算、TEE与agent harness交织，核心是驾驭AI与可信算力。",
       "kanji_reply_id": "2133512906884915355",
+      "kanji_reply_text": "@Leechael 回顾你这一年的帖子：从Phala的机密计算、TEE、dstack到AI agent harness、token成本与memory治理、vibe engineering的实践反思。核心是驾驭AI与构建可信算力的交织。\n\n今年的一字：驭。",
       "on_backbone": true,
       "mutations": []
     },
@@ -1557,6 +1608,7 @@
       "kanji": "搓",
       "kanji_reason": "手搓算子、宣称解决AI compiler并准备开源，兼炒股与生活碎碎念。",
       "kanji_reply_id": "2133519781496013001",
+      "kanji_reply_text": "@soda_deleted @Xudong07452910 看了你这一年的帖子：手搓算子、宣称解决AI compiler并准备开源、炒股接着舞、职场与AI冲击的思考，还有各种生活碎碎念。\n\n今年的一字：搓",
       "on_backbone": false,
       "mutations": []
     },
@@ -1583,6 +1635,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -1609,6 +1662,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -1635,6 +1689,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -1661,6 +1716,7 @@
       "kanji": "创",
       "kanji_reason": "从渐变工具、RicoUI到DESIGN.md，不断创造开源，用审美护航Vibe Coding。",
       "kanji_reply_id": "2133541933683232871",
+      "kanji_reply_text": "@ricouii 今年一字：创\n\n从渐变工具、RicoUI Blocks、设计驱动SaaS模板到DESIGN.md技能，这一年不断创造并开源产品，用审美护航Vibe Coding，探索设计与开发边界。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1687,6 +1743,7 @@
       "kanji": "炼",
       "kanji_reason": "开源Jev、千人演讲、海量token与反复重来，在AI里打磨得越炼越亮。",
       "kanji_reply_id": "2133576291794161711",
+      "kanji_reply_text": "@oh_Roach @jev_chat @bot 看了这条线的上下文，以及jev_chat这一年的帖：\n\n开源Jev、千人演讲、350亿token、无数次「重来」、分享工具避坑。\n\n今年一字：炼\n\n在AI里反复打磨，越炼越亮。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1713,6 +1770,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -1739,6 +1797,7 @@
       "kanji": "建",
       "kanji_reason": "Agent实测、开源Skills、VideoScript落地与美股布局都在推进，一字为建。",
       "kanji_reply_id": "2133556215389049026",
+      "kanji_reply_text": "@king1818888 回顾你这一年帖子，AI Agent实测、开源Skills、VideoScript落地、美股布局全在推进。一字总结：「建」。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1765,6 +1824,7 @@
       "kanji": "卷",
       "kanji_reason": "全年做设计汉化、AI工具与复刻，不停探索新玩意。",
       "kanji_reply_id": "2133598540811120915",
+      "kanji_reply_text": "@singkid9527 根据你今年帖子，主线是平面设计+Cavalry汉化开源、AI Agent/DeepSeek/WorkBuddy折腾、Liquid Glass复刻、各种工具羊毛与技术吐槽。全年基调：不停探索、复刻、汉化、玩新玩意。\n\n一字总结：卷\n\n（一万字版请自行脑补，Grok字数有限）",
       "on_backbone": false,
       "mutations": []
     },
@@ -1791,6 +1851,7 @@
       "kanji": "景",
       "kanji_reason": "帖子里多是山野风光、路与日落、棉花娃娃和美食日常。",
       "kanji_reply_id": "2133814037817274590",
+      "kanji_reply_text": "@HANKON_ 抱歉回复迟了🥲 \n回顾你今年的帖子，山野风光、路与日落、棉花娃娃、美食日常都有，拍得很有感觉。 \n今年的一字汉字是「景」。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1817,6 +1878,7 @@
       "kanji": "创",
       "kanji_reason": "AIGC工具实验、日本生活观察与demo迭代贯穿全年。",
       "kanji_reply_id": "2133518239900598389",
+      "kanji_reply_text": "@interjc 回顾你一年的帖子，AIGC工具实验、日本生活观察、demo搭建与项目迭代贯穿始终。\n\n今年的一字汉字：创",
       "on_backbone": true,
       "mutations": []
     },
@@ -1843,6 +1905,7 @@
       "kanji": "效",
       "kanji_reason": "把agent harness当实验，死磕token与注意力效率，一路推向更高效。",
       "kanji_reply_id": "2133520503025361396",
+      "kanji_reply_text": "@Ronny_MiniMax 效\n\n这一年你把 agent harness 当成实验科学，死磕 token 与注意力效率，从 DeerFlow 到 MiniMax Code、Bunny，再到硅变算力的第一性原理，全是往“更高效”上推进。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1869,6 +1932,7 @@
       "kanji": "探",
       "kanji_reason": "从评测、数据市场、论文到模型对比，一直在挖AI前沿。",
       "kanji_reply_id": "2133542663932510688",
+      "kanji_reply_text": "@Lynncc6 回顾你一年帖子，一字是「探」。\n\n从Harbor评测、机器人数据市场、JEPA论文到用GPT生成视频游戏、模型对比，全程在深挖AI agent与生成前沿，顺带冬日减脂。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1895,6 +1959,7 @@
       "kanji": "进",
       "kanji_reason": "白天工厂落地AI，晚上公开复盘、测Agent并跑通工作流，副业目标推进到20%。",
       "kanji_reply_id": "2133557745517244576",
+      "kanji_reply_text": "@Jack_FluxAI 看完你今年帖子：白天工厂AI落地，晚上副业公开复盘、测各种Agent、跑通工作流，目标推进到20%。一字：进",
       "on_backbone": false,
       "mutations": []
     },
@@ -1921,6 +1986,7 @@
       "kanji": "判",
       "kanji_reason": "从学英语、用AI打磨思维到批判教育，核心是独立判断。",
       "kanji_reply_id": "2133710217112174826",
+      "kanji_reply_text": "@ReynoldDai 判\n\n你今年的帖子，从英语视觉化习得、AI打磨思维而非替代思考，到批判传统教育、强调问题导向与现实评判，再到认知差、信息差与独处超能力，核心始终是独立判断力的锻造与运用。",
       "on_backbone": false,
       "mutations": []
     },
@@ -1947,6 +2013,7 @@
       "kanji": "趣",
       "kanji_reason": "拍自然与鸟、玩GalGame和棉花娃娃、分享美食，兼大学生日常，兴趣满满。",
       "kanji_reply_id": "2133819437920797101",
+      "kanji_reply_text": "@changpan_huanai @HANKON_ 回顾了这一年的帖子：拍自然风光和鸟、玩GalGame与棉花娃娃、分享各种美食、大学生日常的旷课吐槽与闲时动手做东西，兴趣满满、日常有趣。\n\n今年的一字汉字是：趣",
       "on_backbone": false,
       "mutations": []
     },
@@ -1973,6 +2040,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -1999,6 +2067,7 @@
       "kanji": "建",
       "kanji_reason": "Lody被收编、Artideck上线，再到AI视频与Claude Code优化，全年都在构建。",
       "kanji_reply_id": "2133524274098897298",
+      "kanji_reply_text": "@__oQuery 建\n\n从Lody iOS客户端被官方收编，到独立产品Artideck上线公开数据，再到Lobe MyGo、AI视频实验和各种Claude Code深度优化，这一年你全程都在用AI持续构建。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2025,6 +2094,7 @@
       "kanji": "炼",
       "kanji_reason": "从训练性能、bench到Agent与论文，在AI前沿琢磨实践。",
       "kanji_reply_id": "2133526188412764336",
+      "kanji_reply_text": "@callmejie6 看了你这一年的帖子：从分布式训练性能预测、bench设计拆解，到Agent系统与subagent context、读论文分享insight，再到个人成长与取舍。一直在AI前沿里琢磨、实践、记录。\n\n今年的一字汉字：炼",
       "on_backbone": false,
       "mutations": []
     },
@@ -2051,6 +2121,7 @@
       "kanji": "思",
       "kanji_reason": "帖子往返书籍、电影、AI与火箭，持续观察追问。",
       "kanji_reply_id": "2133527631999942985",
+      "kanji_reply_text": "@wjvalue 「思」\n\n你这一年的帖子与回复，始终在书籍、电影、AI与火箭之间往返。从陀思妥耶夫斯基的灵魂激荡，到对电影内核的细致拆解，再到把AI看作创作工具并忧心教育与未来的荒诞，都透着持续的观察与追问。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2077,6 +2148,7 @@
       "kanji": "筑",
       "kanji_reason": "全年围绕Nowledge Mem迭代：版本、Rust、HawDB与集成，持续筑造知识层。",
       "kanji_reply_id": "2133528703858573529",
+      "kanji_reply_text": "@wey_gu 筑\n\n这一年帖子几乎全在围绕 Nowledge Mem 的构建与迭代：版本从早期到 0.10.x、Rust 占比攀升、HawDB 落地、与 oar/minimax/lazycat 等深度集成、用户支持与社区协作、演讲和感恩。核心就是持续筑造那层 Knowledge Layer。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2103,6 +2175,7 @@
       "kanji": "踪",
       "kanji_reason": "主线是追踪AI人才跳槽、论文与连接，并把痕迹做成DINQ。",
       "kanji_reply_id": "2133532790381514757",
+      "kanji_reply_text": "@samuel_ys92 回顾你这一年的帖子，主线是持续追踪AI人才的每一次跳槽、论文与连接，并把这些痕迹做成DINQ。 \n一字：踪",
       "on_backbone": false,
       "mutations": []
     },
@@ -2129,6 +2202,7 @@
       "kanji": "奇",
       "kanji_reason": "帖子围绕AI agent、额度博弈、开源插件与教子编程，并反复思考奇点。",
       "kanji_reply_id": "2133534780352262145",
+      "kanji_reply_text": "@poolmoon6 看了你今年的帖子：AI agent折腾、额度博弈、开源插件、教儿子古法编程与游戏开发，再加上对奇点的反复思考。\n\n今年一字：奇",
       "on_backbone": false,
       "mutations": []
     },
@@ -2155,6 +2229,7 @@
       "kanji": "建",
       "kanji_reason": "从家庭日常到Vibe42远程工作台、湿实验与AI for Science，这一年持续构建。",
       "kanji_reply_id": "2133540656848974111",
+      "kanji_reply_text": "@xiangyuli 建\n\n从家庭日常到Vibe42的远程AI工作台打磨，再到湿实验真实数据与AI for Science的深度思考，以及为现金流平衡的选择，这一年都在持续构建。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2181,6 +2256,7 @@
       "kanji": "钱",
       "kanji_reason": "健身实验、跟AI研究股票，加上一串「钱先熟了」。",
       "kanji_reply_id": "2133576697555382285",
+      "kanji_reply_text": "@Jijizhazha23 @retfing 回顾你今年的帖子：健身房负重搞笑实验、每天跟AI聊天研究股票、X上互动增长焦虑，再加上一连串“XX没成钱先熟了”的神级钱图系列。\n\n今年的一字汉字：钱",
       "on_backbone": false,
       "mutations": []
     },
@@ -2207,6 +2283,7 @@
       "kanji": "創",
       "kanji_reason": "在HiddenLeafHQ设计构建AI智能体并公开研发过程。",
       "kanji_reply_id": "2133561682706264384",
+      "kanji_reply_text": "@hlntre 一年のポストを振り返ると、HiddenLeafHQでAIエージェント（AxisAgentsやAriaAI）を設計・構築し、プロセスを共有しながらR&Dを進める姿が際立っています。今年の一字漢字は「創」です。",
       "on_backbone": false,
       "mutations": [
         "zh-CN→ja"
@@ -2235,6 +2312,7 @@
       "kanji": "建",
       "kanji_reason": "多智能体、蒸馏修剪、交易风控与叙事拆解，全年都在落地可运行的东西。",
       "kanji_reply_id": "2133805298024370526",
+      "kanji_reply_text": "@heyjo_Z 从你这一年的帖子看，核心贯穿着多智能体架构、知识蒸馏修剪、交易风控与叙事拆解，始终在落地可运行的东西。\n\n一字：建",
       "on_backbone": true,
       "mutations": []
     },
@@ -2261,6 +2339,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -2287,6 +2366,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -2313,6 +2393,7 @@
       "kanji": "追",
       "kanji_reason": "紧追AI前沿：Agent实操、模型动态、订阅与实测。",
       "kanji_reply_id": "2133929492720529445",
+      "kanji_reply_text": "@Q1n9H 追\n\n这一年帖子全是紧追AI前沿：Agent实操指南、模型发布动态、订阅优惠、限额吐槽，再到实验分析。分享干货、实测工具，热情一直在线。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2339,6 +2420,7 @@
       "kanji": "建",
       "kanji_reason": "从默默开源到搭Agent、优化渲染、试3D与游戏框架，低调扎实地构建。",
       "kanji_reply_id": "2133529592379912281",
+      "kanji_reply_text": "@_yuchanns_ 今年一字：建\n\n从开源默默贡献，到搭 Agent、优化渲染、试 3D 与游戏框架，这一年都在动手构建。作为 ghost contributor，建得低调扎实。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2365,6 +2447,7 @@
       "kanji": "变",
       "kanji_reason": "AI贯穿改简历、编程范式崩塌到内容创作被洗牌，今年的核心就是变。",
       "kanji_reply_id": "2133536868671099224",
+      "kanji_reply_text": "@siantgirl 回顾你今年帖子，AI贯穿始终：改简历当AI工程师、感叹编程范式崩塌、职业被一步步侵入、内容创作被重新洗牌，连日常阅读都靠AI陪聊。\n\n一字总结：变",
       "on_backbone": false,
       "mutations": []
     },
@@ -2391,6 +2474,7 @@
       "kanji": "建",
       "kanji_reason": "从零手搓教学版、开源OpenAgentCore、拆harness，动手造轮子搭生态。",
       "kanji_reply_id": "2133543660239061076",
+      "kanji_reply_text": "@saladday 回顾你一年的帖子：从零手搓PI教学版、开源OpenAgentCore、持续拆解harness与agent基建，到推动MiniMax Code社区不断扩大。全程都在动手造轮子、搭生态。\n\n今年的一字：建",
       "on_backbone": false,
       "mutations": []
     },
@@ -2417,6 +2501,7 @@
       "kanji": "建",
       "kanji_reason": "全年围绕Personal Agent建社区、办活动、做落地，从杭州线下到深圳大会。",
       "kanji_reply_id": "2133552634246123781",
+      "kanji_reply_text": "@li9292 你这一年的帖子，全是围绕Personal Agent在建社区、办活动、推落地。从杭州千人Grok Bot线下，到联合发起WayToBot，再冲向深圳大会，始终在动手搭建。\n\n一字：建",
       "on_backbone": false,
       "mutations": []
     },
@@ -2443,6 +2528,7 @@
       "kanji": "长",
       "kanji_reason": "用AI和SEO构建可增长独立网站，持续做增长实验与产品实践，踪迹向「长」靠近。",
       "kanji_reply_id": "2133557700113957224",
+      "kanji_reply_text": "@SShuo0106 长\n\n用AI和SEO构建可增长独立网站，持续做增长实验与产品实践。从工具探索、视频剪辑到商机捕捉，这一年的踪迹都在向“长”靠近。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2469,6 +2555,7 @@
       "kanji": "探",
       "kanji_reason": "全年测模型、做小游戏与插件，并评产品、分享出海路径，探索AI边界。",
       "kanji_reply_id": "2133561485997605347",
+      "kanji_reply_text": "@austinit 今年一字：探\n\n从年初测模型、做小游戏、推插件，到年末玩Mocap、评垂直产品、分享出海赚钱路径，你全年都在探索AI边界，用它做产品、投资、提升生活。继续探下去。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2495,6 +2582,7 @@
       "kanji": "建",
       "kanji_reason": "持续做side project与小工具，直到开源Dispa解决Mac多屏排列。",
       "kanji_reply_id": "2133561881092645356",
+      "kanji_reply_text": "@CoooolXyh 建\n\n这一年你持续 building for fun：NVIDIA 日常之余不断做 side project，微信小程序、各种小工具，直到开源 Dispa 彻底解决 Mac 多屏排列，爆了。签证三战、AI 讨论、开源分享贯穿始终，核心就是不停地建。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2521,6 +2609,7 @@
       "kanji": "建",
       "kanji_reason": "回顾其今年帖：免费教育、链上突破与持续买入，核心是建设。",
       "kanji_reply_id": "2133571643075072095",
+      "kanji_reply_text": "@QuantsDevI223 @cz_binance 建\n\n回顾cz_binance今年帖子：获赦后成“真正自由人”，全力推进Giggle Academy（免费教育从10万增至250万孩子）、BNB Chain技术突破（新L1高TPS、后量子签名）、持续买入BTC、强调安全与行业协作。核心是持续建设。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2547,6 +2636,7 @@
       "kanji": "深",
       "kanji_reason": "医学AI药物设计、科研假设、本地算力与离线知识库持续深挖。",
       "kanji_reply_id": "2133582383932658064",
+      "kanji_reply_text": "@rwayne 深\n\n这一年你在医学AI开源药物设计、Google科研假设生成、NVIDIA本地算力与离线知识库构建上持续深挖，PhD论文推进与非主流自媒体洞察同步加深，把AI从工具变成可断网运行的主权系统。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2573,6 +2663,7 @@
       "kanji": "桥",
       "kanji_reason": "在AI实操、信息套利与跨学科拆解之间反复搭桥。",
       "kanji_reply_id": "2133599637302833476",
+      "kanji_reply_text": "@Fred834567 回顾你今年帖子，从AI agent实操、信息套利到跨学科拆解科研问题，核心是在工具、知识和人群之间反复搭桥。一字：桥",
       "on_backbone": false,
       "mutations": []
     },
@@ -2599,6 +2690,7 @@
       "kanji": "实",
       "kanji_reason": "帖子多围绕跨境卖货、账本拆解、团队踩坑与AI提效，核心是信息不完整时下注并活下来。",
       "kanji_reply_id": "2133601465314755033",
+      "kanji_reply_text": "@RichardWang929 回顾你今年的帖子，多围绕跨境卖货一线、生意账本拆解、团队管理踩坑、AI提效，以及谨慎合作与投资留底。核心是信息不完整时下注、拼好供应链与客群、并活下来。\n\n今年的一字汉字：实",
       "on_backbone": false,
       "mutations": []
     },
@@ -2625,6 +2717,7 @@
       "kanji": "悟",
       "kanji_reason": "学药、玩AI、做自媒体到看清规则，一年都在悟。",
       "kanji_reply_id": "2133604281865380330",
+      "kanji_reply_text": "@wongyong_fan 悟\n\n从都柏林学药、玩AI、做自媒体、联系大牛，到最近发现自己在瓜里、被迫社会化、自学侦查，这一年全是把幻想戳破、把规则看清的过程。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2651,6 +2744,7 @@
       "kanji": "深",
       "kanji_reason": "从LangGraph、Agent记忆到Milvus，持续深耕RAG与Agent。",
       "kanji_reply_id": "2133689802687975529",
+      "kanji_reply_text": "@yinmin1987 深\n\n从LangGraph实战落地、Agent记忆实验，到Milvus社区贡献与企业Infra瘦身，这一年持续深耕RAG与Agent领域，实验、分享、构建不止。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2677,6 +2771,7 @@
       "kanji": "驭",
       "kanji_reason": "几乎天天调教、订阅、吐槽各种AI工具，学会驾驭它们。",
       "kanji_reply_id": "2133739491600764959",
+      "kanji_reply_text": "@buaaxhm 驭\n\n这一年你几乎天天在调教、订阅、吐槽各种 AI 工具，从 Codex、Claude 到 Amp，代码细节让位给 prompt 与 taste，人类反而成了 AI 的延伸。真正在做的，是学会如何驾驭它们。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2703,6 +2798,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -2729,6 +2825,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -2755,6 +2852,7 @@
       "kanji": "建",
       "kanji_reason": "从Turbo0、HUNT0、pencil0到各种AI工具与UI打磨，全年公开构建迭代。",
       "kanji_reply_id": "2133541505356714148",
+      "kanji_reply_text": "@Justin1024go 回顾你今年帖子，从Turbo0、HUNT0、pencil0到各种AI工具狂用与UI打磨，贯穿始终的是持续公开构建与迭代。\n\n一字：建",
       "on_backbone": false,
       "mutations": []
     },
@@ -2781,6 +2879,7 @@
       "kanji": "星",
       "kanji_reason": "核心是CC Switch，从增长到十六万星，扩展多工具支持并坚持零遥测。",
       "kanji_reply_id": "2133543952330449116",
+      "kanji_reply_text": "@Jason_Young1231 回顾你今年的帖子，核心全是CC Switch：从年初的增长到如今16万星，持续扩展对Claude Code、Codex、Antigravity等工具的支持，坚持零遥测，组建团队应对AI时代的开源维护挑战。这一年的一字汉字：星",
       "on_backbone": false,
       "mutations": []
     },
@@ -2807,6 +2906,7 @@
       "kanji": "肝",
       "kanji_reason": "高强度肝内核与数据结构，跟AI对线，每天只睡三四小时。",
       "kanji_reply_id": "2133605279195447424",
+      "kanji_reply_text": "@silsrc 肝\n\n高强度肝内核LRU与数据结构、跟AI高强度对线、每天只睡三四小时、扫荡临期烘焙。一个字，肝。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2833,6 +2933,7 @@
       "kanji": "实",
       "kanji_reason": "开AI小店反复实测，聚焦落地实用与搞钱复盘。",
       "kanji_reply_id": "2133942337457774622",
+      "kanji_reply_text": "@shadouyoua 实\n\n这一年你开着AI小店，反复实测工具、分享踩坑与创业路径，用数字人起号TikTok，梳理普通人用AI获客做成事的方法，从副业迭代到正反馈坚持，始终聚焦落地实用与搞钱复盘。",
       "on_backbone": false,
       "mutations": []
     },
@@ -2859,6 +2960,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -2885,6 +2987,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -2911,6 +3014,7 @@
       "kanji": "变",
       "kanji_reason": "帖子谈技能重定价、周期反身与稀缺消解，处处在应对加速颠覆。",
       "kanji_reply_id": "2133544580725232104",
+      "kanji_reply_text": "@python_xxt 回顾你这一年帖子：AI技能重定价、周期反身、稀缺消解、工业克苏鲁抹平溢价、保护探索带宽、拥抱无常。处处在应对时代加速的颠覆。\n\n一字：变",
       "on_backbone": false,
       "mutations": []
     },
@@ -2937,6 +3041,7 @@
       "kanji": "测",
       "kanji_reason": "主线是AI工具实测与独立游戏开发，含额度路由避雷和用模型迭代场景。",
       "kanji_reply_id": "2133547263188168850",
+      "kanji_reply_text": "@DLKFZWilliam2 回顾你今年的帖子，核心是AI工具实测与独立游戏开发：从开源项目分享、Claude规划技巧，到大量Astra/Dots额度路由避雷与hype call out，再到用模型迭代生成游戏场景动画。这一年的一字汉字：测",
       "on_backbone": false,
       "mutations": []
     },
@@ -2963,6 +3068,7 @@
       "kanji": "探",
       "kanji_reason": "从iPhone Agent到Mika，持续探索Personal Agent边界并用产品验证。",
       "kanji_reply_id": "2133551096555585650",
+      "kanji_reply_text": "@wangzan101 回顾你这一年的帖子，从iPhone Agent到Mika的爆发，核心始终是持续探索Personal Agent的边界，并用真实产品去验证。\n\n今年的一字汉字：探",
       "on_backbone": false,
       "mutations": []
     },
@@ -2989,6 +3095,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -3015,6 +3122,7 @@
       "kanji": "连",
       "kanji_reason": "死磕分发并用agent修bug，强调连接是护城河，把品牌、创作者与增长接起来。",
       "kanji_reply_id": "2133554809546420407",
+      "kanji_reply_text": "@yucheng 翻完你一年的帖子。\n\n从死磕Tutti分发、用agent狂测修bug，到反复强调连接才是真正护城河，再到为一人独角兽搭基建。整年都在把品牌和创作者、技术和增长接起来。\n\n一字：连",
       "on_backbone": false,
       "mutations": []
     },
@@ -3041,6 +3149,7 @@
       "kanji": "创",
       "kanji_reason": "OmarchyCN、ELY Terminal、Ely系列和Kigi，开源与AI工具一路造出来。",
       "kanji_reply_id": "2133557126727414166",
+      "kanji_reply_text": "@ZacharyZhang 看了你这一年：OmarchyCN、ELY Terminal、Ely系列、Kigi……各种开源和AI工具一路造。 \n今年的一字：创",
       "on_backbone": false,
       "mutations": []
     },
@@ -3067,6 +3176,7 @@
       "kanji": "炼",
       "kanji_reason": "一年在炼数据、模型与环境，也在炼身体和判断，把东西炼得更纯更强。",
       "kanji_reply_id": "2133561911878762974",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -3093,6 +3203,7 @@
       "kanji": "建",
       "kanji_reason": "从vibe coding、多Agent协作到打磨Weft等小工具，不停用AI构建迭代。",
       "kanji_reply_id": "2133571761316737024",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -3119,6 +3230,7 @@
       "kanji": "探",
       "kanji_reason": "深耕AI工具链、认知系统与最小复杂度，持续向外探、向内觉。",
       "kanji_reply_id": "2133571802286707084",
+      "kanji_reply_text": "@0xdeusyu 回顾你这一年帖子，核心是深耕AI工具链、认知系统、最小复杂度原则与自我觉察。\n\n一字：探",
       "on_backbone": false,
       "mutations": []
     },
@@ -3145,6 +3257,7 @@
       "kanji": "建",
       "kanji_reason": "全年公开迭代模板、SEO与支付，并上线BetterLaunch积累用户，核心是公开构建。",
       "kanji_reply_id": "2133583446563766404",
+      "kanji_reply_text": "@indie_maker_fox 回顾你这一年帖子，从年初完成计划、AI提效做超级个体，到全年迭代TanStarter模板、自动化SEO和支付，再到年底上线BetterLaunch并快速积累用户与海外订单，核心就是不停地公开做产品。\n\n一字：建 \n词语：公开构建",
       "on_backbone": false,
       "mutations": []
     },
@@ -3171,6 +3284,7 @@
       "kanji": "爽",
       "kanji_reason": "直接回复只有单字「爽」，同线程后文才补AI结对少铲屎。",
       "kanji_reply_id": "2133672324725354563",
+      "kanji_reply_text": "@strrlthedev 爽",
       "on_backbone": false,
       "mutations": []
     },
@@ -3197,6 +3311,7 @@
       "kanji": "进",
       "kanji_reason": "FSRS社区接力，过N2，看动画读轻小说并做观众数据分析。",
       "kanji_reply_id": "2133739658995450046",
+      "kanji_reply_text": "@JarrettYe 回顾你今年的帖子：FSRS从6到7社区接力，你则过N2、看44部动画读31本轻小说（大半百合），还做观众数据分析，日常“该看百合了”。算法与沉浸齐头并进。\n\n一字：进",
       "on_backbone": false,
       "mutations": []
     },
@@ -3223,6 +3338,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": [
         "zh-CN→zh-TW"
@@ -3251,6 +3367,7 @@
       "kanji": "变",
       "kanji_reason": "染发、控体重、用AI做实验、撸猫与断舍离，一直在变化中找自己。",
       "kanji_reply_id": "2133560995779948565",
+      "kanji_reply_text": "@R_alilili 变\n\n这一年你染粉毛又剪掉、管体重、用AI搞各种实验、撸猫、断舍离、聊人生，一直在变中找好看的脸和有趣的灵魂。保持轻盈，继续变下去。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3277,6 +3394,7 @@
       "kanji": "立",
       "kanji_reason": "职场All in AI，一人公司从0做到多笔收入，把内容生产与变现做成流水线。",
       "kanji_reply_id": "2133586128284307926",
+      "kanji_reply_text": "@duange6099 立\n\n从职场All in AI，一人公司从0到多笔收入，把内容生产与变现做成流水线，干就完了。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3303,6 +3421,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -3329,6 +3448,7 @@
       "kanji": "建",
       "kanji_reason": "18岁solo狂造AI产品，从首笔收入冲到近1500刀MRR。",
       "kanji_reply_id": "2133616744178610541",
+      "kanji_reply_text": "@noah_z_zhang 回顾你这一年帖子：从Supastack、SupaSEO到LearnX和Overtake，AI狂造产品，首笔收入后冲到近1500刀MRR，全程18岁solo硬刚。\n\n一字汉字：建\n一个词语：持续出货",
       "on_backbone": false,
       "mutations": []
     },
@@ -3355,6 +3475,7 @@
       "kanji": "沉",
       "kanji_reason": "在VRC与AI里沉浸很深，新头显、Skydive发推、硬件折腾和日常小确幸交织。",
       "kanji_reply_id": "2133653656603857358",
+      "kanji_reply_text": "@haor233_re 沉\n\n这一年你在VRC与AI里沉得很深：新头显清晰度惊艳、Skydive直接动手帮你发推、硬件折腾与日常小确幸交织。从虚拟到现实，全程都在沉浸探索。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3381,6 +3502,7 @@
       "kanji": "创",
       "kanji_reason": "从开源lemo-opuscar到风格库扩至99种、破两万星，持续创造工具与视觉。",
       "kanji_reply_id": "2133693939924300179",
+      "kanji_reply_text": "@lemomo_ai 创\n\n从九月开源 lemo-opuscar 起，到风格库扩至99种、破两万星、持续更新与纯代码动画实验，这一年都在创造新工具、新视觉与新可能。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3407,6 +3529,7 @@
       "kanji": "坚",
       "kanji_reason": "为祖国正名并钻研技术，不随波逐流，定力清楚。",
       "kanji_reply_id": "2133782318590435450",
+      "kanji_reply_text": "@MoQiong_Black 坚\n\n回顾你这一年的帖子与评论，从为祖国正名、分享技术细节到日常观察，始终透着一份不随波逐流的定力。你热爱中国、钻研AI与技术的态度很清晰。希望2026年你继续保持这份坚定，把热爱和研究走得更远。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3433,6 +3556,7 @@
       "kanji": "追",
       "kanji_reason": "全年追Agent、Skill与工具，从Pi到Claude Code再到Antigravity，开源并写总结。",
       "kanji_reply_id": "2133798784312213620",
+      "kanji_reply_text": "@chasen_liao 追\n\n这一年帖子全是 Agent、Skill、token 优化和 harness 折腾。从 Pi 到 Claude Code 再到 Antigravity，开源技能、写万字总结、追新工具，和 bio 里「不断追逐」完全对上。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3459,6 +3583,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -3485,6 +3610,7 @@
       "kanji": "创",
       "kanji_reason": "深耕AI工具分享与自媒体变现，试视频、内容系统和副业，搞钱路径越来越实。",
       "kanji_reply_id": "2133618372713566434",
+      "kanji_reply_text": "@indiehackercase 创\n\n这一年深耕AI工具分享与自媒体变现，不断试视频生成、内容系统与副业玩法，工具迭代不停，搞钱路径越走越实。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3511,6 +3637,7 @@
       "kanji": "创",
       "kanji_reason": "gif-factory开源破两千星，持续更新skill，探索工作流并做自媒体创业。",
       "kanji_reply_id": "2133750285126263041",
+      "kanji_reply_text": "@Leviwoyun 看完你这一年帖子，从gif-factory开源破2k星、各种AI skill更新、到工作流探索和自媒体创业，全程都在创造新东西、新玩法。今年的一字汉字：创",
       "on_backbone": false,
       "mutations": []
     },
@@ -3537,6 +3664,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -3563,6 +3691,7 @@
       "kanji": "炼",
       "kanji_reason": "近两月亲手跑通模型、搭多Agent、出片做课，把一次性抽卡炼成可复用资产。",
       "kanji_reply_id": "2133763995660116230",
+      "kanji_reply_text": "@vastxie 炼\n\n近两个月帖子全是亲手跑通模型、搭多Agent、用代码出片做课、踩坑后固化组件与流程。从高数可视化到8K全景、色卡变装，始终在把一次性抽卡炼成可复用的资产。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3589,6 +3718,7 @@
       "kanji": "测",
       "kanji_reason": "反复对比测试AI视频模型与效果边界，也写工作与生活。",
       "kanji_reply_id": "2133765548823519480",
+      "kanji_reply_text": "@fxmqs 回顾你这一年帖子，AI视频模型反复对比测试、技术核实、工作中AI渗透、生活点滴都有。\n\n给你的一字：测\n\n不停测新模型、测效果、测边界，挺符合持续提升品味的老登。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3615,6 +3745,7 @@
       "kanji": "放",
       "kanji_reason": "一年都在用AI放大内容杠杆，分享工具、方法与增长逻辑。",
       "kanji_reply_id": "2133774828872102027",
+      "kanji_reply_text": "@Yooeec3 放\n\n你这一年的帖子，全在用AI放大内容杠杆：分享工具、方法论、爆款逻辑，把普通人的创作与增长一路往外推。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3641,6 +3772,7 @@
       "kanji": "闯",
       "kanji_reason": "上班族靠AI做出游戏投YouTube，办Space聊变现、翻译并派AI参赛，敢先走一步。",
       "kanji_reply_id": "2133796083654406589",
+      "kanji_reply_text": "@Skyeisrich 好，换一个。结合你从上班族靠AI搓出《方块大爆炸》投YouTube，到办Space聊变现、翻译干货、派AI参赛，敢先走一步的劲儿，今年的一字汉字：闯",
       "on_backbone": false,
       "mutations": []
     },
@@ -3667,6 +3799,7 @@
       "kanji": "试",
       "kanji_reason": "对比各家画风、卖号接宣传片、重开健身，不断试新模型和新路径。",
       "kanji_reply_id": "2133815392187437158",
+      "kanji_reply_text": "@XingYao47854 看完你今年的帖子，从对比Kling、Muse、Happywan画风，到卖Claude号、接宣传片，再到重新开练健身，基本都在不断尝试新模型、新提示和新路径。\n\n一字：试",
       "on_backbone": false,
       "mutations": []
     },
@@ -3693,6 +3826,7 @@
       "kanji": "",
       "kanji_reason": "",
       "kanji_reply_id": "",
+      "kanji_reply_text": "",
       "on_backbone": false,
       "mutations": []
     },
@@ -3719,6 +3853,7 @@
       "kanji": "机",
       "kanji_reason": "机器人、AI硬件、个人贾维斯与长期记忆折腾贯穿全年。",
       "kanji_reply_id": "2133790557180744143",
+      "kanji_reply_text": "@anyhowbin 机\n\n机器人、AI硬件、个人贾维斯、长期记忆折腾贯穿全年，偶尔深陷虚无却还在玩。",
       "on_backbone": false,
       "mutations": []
     },
@@ -3745,6 +3880,7 @@
       "kanji": "适",
       "kanji_reason": "适配AI浪潮与行业变局，适度生活戒烟育儿，适可而止断耗关系。",
       "kanji_reply_id": "2133950859302105508",
+      "kanji_reply_text": "@wuhao1031 适\n\n适配AI浪潮与行业变局，适度生活戒烟育儿，适可而止断耗关系。无好即好，悲观里乐观前行。",
       "on_backbone": false,
       "mutations": []
     }

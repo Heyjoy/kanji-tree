@@ -717,37 +717,115 @@
 
     .kanji-hero {
       display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: linear-gradient(145deg, rgba(217,70,62,0.16), rgba(234,182,103,0.07));
+      border: 1px solid rgba(217, 70, 62, 0.38);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kanji-hero-top {
+      display: flex;
       align-items: center;
-      gap: 12px;
-      background: linear-gradient(135deg, rgba(217,70,62,0.16), rgba(234,182,103,0.08));
-      border: 1px solid rgba(217, 70, 62, 0.35);
-      border-radius: 11px;
-      padding: 11px 12px;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kanji-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
     }
     .kanji-stamp-lg {
-      width: 50px; height: 50px;
+      width: 46px; height: 46px;
       border-radius: 8px;
       background: var(--seal);
       color: #fff8f5;
-      font-family: 'Noto Serif SC', serif;
-      font-size: 30px;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: 28px;
       font-weight: 900;
       display: grid;
       place-items: center;
       flex-shrink: 0;
       box-shadow: 0 4px 16px var(--seal-glow), inset 0 0 0 1.5px rgba(255,255,255,0.25);
     }
-    .kanji-reason {
+    .grok-badge-title {
       font-size: 12px;
-      line-height: 1.5;
-      color: #e9dde0;
-    }
-    .kanji-reason small {
-      display: block;
+      font-weight: 700;
       color: var(--gold);
+    }
+    .grok-badge-sub {
       font-size: 10.5px;
-      margin-bottom: 2px;
-      font-weight: 600;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+    .grok-reply-link {
+      font-size: 11px;
+      color: var(--gold);
+      text-decoration: none;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(234,182,103,0.35);
+      background: rgba(234,182,103,0.08);
+      white-space: nowrap;
+    }
+    .grok-reply-link:hover { background: rgba(234,182,103,0.2); }
+    .grok-reply-body {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #f3ece8;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: rgba(10, 12, 18, 0.45);
+      border-left: 2.5px solid var(--seal);
+      border-radius: 0 8px 8px 0;
+      padding: 9px 11px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    /* Hover floating tooltip for quick @grok preview */
+    #hover-tip {
+      position: fixed;
+      z-index: 45;
+      pointer-events: none;
+      max-width: 310px;
+      background: rgba(15, 18, 26, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(234, 182, 103, 0.42);
+      border-radius: 11px;
+      padding: 10px 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      display: none;
+      font-size: 12px;
+    }
+    #hover-tip .ht-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    #hover-tip .ht-seal {
+      width: 24px; height: 24px;
+      border-radius: 5px;
+      background: var(--seal);
+      color: #fff;
+      font-family: "Songti SC", "STSong", serif;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    #hover-tip .ht-handle { font-weight: 700; color: #fff; }
+    #hover-tip .ht-meta { font-size: 10.5px; color: var(--gold); }
+    #hover-tip .ht-grok {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #dde3ee;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .tags-row {
@@ -1042,6 +1120,7 @@
   </aside>
 
   <aside id="detail-panel" aria-live="polite"></aside>
+  <div id="hover-tip" aria-hidden="true"></div>
 
   <footer>
     <div class="playback">
@@ -1586,8 +1665,9 @@
             if (LIVE_IDS.has(d.id)) cls.push('live-node');
             return cls.join(' ');
           })
-          .on('mouseenter', (_, d) => applyHighlight(d.id))
-          .on('mouseleave', () => applyHighlight())
+          .on('mouseenter', (ev, d) => { applyHighlight(d.id); showHoverTip(ev, d); })
+          .on('mousemove', (ev) => moveHoverTip(ev))
+          .on('mouseleave', () => { applyHighlight(); hideHoverTip(); })
           .on('click', (ev, d) => {
             ev.stopPropagation();
             selectNode(d.id, true);
@@ -1750,8 +1830,9 @@
             if (LIVE_IDS.has(d.id)) cls.push('live-node');
             return cls.join(' ');
           })
-          .on('mouseenter', (_, d) => applyHighlight(d.id))
-          .on('mouseleave', () => applyHighlight())
+          .on('mouseenter', (ev, d) => { applyHighlight(d.id); showHoverTip(ev, d); })
+          .on('mousemove', (ev) => moveHoverTip(ev))
+          .on('mouseleave', () => { applyHighlight(); hideHoverTip(); })
           .on('click', (ev, d) => {
             ev.stopPropagation();
             selectNode(d.id, true);
@@ -1861,8 +1942,9 @@
             if (LIVE_IDS.has(d.id)) cls.push('live-node');
             return cls.join(' ');
           })
-          .on('mouseenter', (_, d) => applyHighlight(d.id))
-          .on('mouseleave', () => applyHighlight())
+          .on('mouseenter', (ev, d) => { applyHighlight(d.id); showHoverTip(ev, d); })
+          .on('mousemove', (ev) => moveHoverTip(ev))
+          .on('mouseleave', () => { applyHighlight(); hideHoverTip(); })
           .on('click', (ev, d) => {
             ev.stopPropagation();
             selectNode(d.id, true);
@@ -2025,7 +2107,49 @@
         .classed('dimmed', false);
     }
 
+    function cleanGrokReply(n) {
+      const raw = (n.kanji_reply_text || n.kanji_reason || '').trim();
+      if (!raw) return '';
+      return raw.replace(/^(?:@[A-Za-z0-9_]+\s+)+/, '').trim();
+    }
+
+    const hoverTipEl = document.getElementById('hover-tip');
+    function showHoverTip(ev, d) {
+      if (window.innerWidth < 780) return;
+      const n = d.data;
+      const grokTxt = cleanGrokReply(n);
+      const sealHtml = n.kanji ? `<div class="ht-seal">${escapeHtml(n.kanji)}</div>` : '';
+      hoverTipEl.innerHTML = `
+        <div class="ht-head">
+          ${sealHtml}
+          <div style="min-width:0">
+            <div class="ht-handle">@${escapeHtml(n.handle)}</div>
+            <div class="ht-meta">G${String(n.depth).padStart(2,'0')} · ${fmtNum(n.views)} 曝 · ${n.quotes || 0} 引用</div>
+          </div>
+        </div>
+        ${grokTxt ? `<div class="ht-grok"><span style="color:var(--gold);font-weight:600;">@grok：</span>${escapeHtml(grokTxt)}</div>` : `<div class="ht-grok" style="color:var(--text-faint);">点击查看原帖与传承路径</div>`}
+      `;
+      hoverTipEl.style.display = 'block';
+      moveHoverTip(ev);
+    }
+    function moveHoverTip(ev) {
+      if (hoverTipEl.style.display !== 'block') return;
+      const pad = 16;
+      const tw = hoverTipEl.offsetWidth || 280;
+      const th = hoverTipEl.offsetHeight || 110;
+      let x = ev.clientX + pad;
+      let y = ev.clientY + pad;
+      if (x + tw > window.innerWidth - 14) x = ev.clientX - tw - pad;
+      if (y + th > window.innerHeight - 58) y = ev.clientY - th - pad;
+      hoverTipEl.style.left = Math.max(10, x) + 'px';
+      hoverTipEl.style.top = Math.max(68, y) + 'px';
+    }
+    function hideHoverTip() {
+      hoverTipEl.style.display = 'none';
+    }
+
     function selectNode(id, withPing = false) {
+      hideHoverTip();
       SELECTED_ID = id;
       applyHighlight();
       if (withPing) emitPing(id);
@@ -2036,13 +2160,23 @@
       const mutPills = (n.mutations || []).map(m => `<span class="pill mut">🧬 ${escapeHtml(m)}</span>`).join('');
       const livePill = LIVE_IDS.has(id) ? `<span class="pill" style="color:var(--live);border-color:var(--live);">🌱 实时追溯</span>` : '';
       const bbPill = n.on_backbone ? `<span class="pill gold">★ 16代主干</span>` : '';
-      const kanjiBlock = n.kanji ? `
+      const grokText = cleanGrokReply(n);
+      const grokLink = n.kanji_reply_id
+        ? `<a class="grok-reply-link" href="https://x.com/grok/status/${encodeURIComponent(n.kanji_reply_id)}" target="_blank" rel="noopener">原回复 ↗</a>`
+        : '';
+      const kanjiBlock = (n.kanji || grokText) ? `
         <div class="kanji-hero">
-          <div class="kanji-stamp-lg">${escapeHtml(n.kanji)}</div>
-          <div class="kanji-reason">
-            <small>@grok 年度汉字判词</small>
-            ${escapeHtml(n.kanji_reason || '来自 @grok 评论区回复')}
+          <div class="kanji-hero-top">
+            <div class="kanji-hero-left">
+              ${n.kanji ? `<div class="kanji-stamp-lg">${escapeHtml(n.kanji)}</div>` : ''}
+              <div>
+                <div class="grok-badge-title">@grok 年度汉字回复</div>
+                <div class="grok-badge-sub">${n.kanji_reply_text ? 'X 原文实录' : '摘要记录'}</div>
+              </div>
+            </div>
+            ${grokLink}
           </div>
+          <div class="grok-reply-body">${escapeHtml(grokText || '来自 @grok 评论区回复')}</div>
         </div>` : '';
 
       const crumbsHtml = lineage.map((item, idx) =>
@@ -2169,10 +2303,11 @@
       const parentH = lineage.length >= 2 ? `@${lineage[lineage.length - 2].handle}` : '源头节点';
       ctx.fillText(`第 ${n.depth} 代 (G${String(n.depth).padStart(2, '0')})  ·  接力自 ${parentH}  ·  ${fmtNum(n.views)} 曝光`, 268, 222);
 
-      // Kanji reason
+      // Kanji reason / @grok full reply snippet
       ctx.fillStyle = '#cfd6e3';
       ctx.font = '400 20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      const reason = n.kanji_reason ? `@grok 判词：${n.kanji_reason}` : `全树共 ${NODES_MAP.size} 节点 · 跨越 5 种文字`;
+      const rawG = cleanGrokReply(n).replace(/\s+/g, ' ');
+      const reason = rawG ? `@grok：${rawG}` : `全树共 ${NODES_MAP.size} 节点 · 跨越 5 种文字`;
       ctx.fillText(reason.slice(0, 44) + (reason.length > 44 ? '…' : ''), 268, 268);
 
       // Lineage strip
