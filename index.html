@@ -1201,9 +1201,11 @@
   <aside id="detail-panel" aria-live="polite"></aside>
   <div id="hover-tip" aria-hidden="true"></div>
   <div id="cloud-controls">
-    <div style="font-weight:700;color:var(--gold);font-size:11px;letter-spacing:0.03em;">✦ OBSIDIAN 点云控制</div>
+    <div style="font-weight:700;color:var(--gold);font-size:11px;letter-spacing:0.03em;">✦ OBSIDIAN 知识云控制</div>
     <label><input type="checkbox" id="chk-tag-hubs" checked /> 汉字引力核（共享汉字聚合）</label>
     <label><input type="checkbox" id="chk-lod-labels" checked /> 缩远隐藏小节点文字（LOD）</label>
+    <label><input type="checkbox" id="chk-float" checked /> 悬浮漂移（动态呼吸）</label>
+    <label style="gap:6px;">引力强度 <input type="range" id="rng-gravity" min="0.5" max="2" step="0.1" value="1" style="width:74px;accent-color:var(--seal);" /></label>
   </div>
 
   <footer>
@@ -1310,6 +1312,8 @@
     let FORCE_ADJ = new Map(); // id -> Set(neighbor ids) for Obsidian 1-hop focus
     let CLOUD_TAG_HUBS = true;
     let CLOUD_LOD_LABELS = true;
+    let CLOUD_FLOAT = true;
+    let CLOUD_GRAVITY = 1.0;
     let SHOW_BACKBONE = true;
     let SEARCH_RESULTS = [];
     let SEARCH_CURSOR = -1;
@@ -2184,32 +2188,122 @@
         });
 
         const lineD = d => `M${d.source.x},${d.source.y}L${d.target.x},${d.target.y}`;
+
+        // Persistent aura selection for the hubs so floating ticks stay 60fps light
+        const auraHubs = nodes.filter(n => n.isTag || n.id === RAW_META.root_id || (n.data.quotes || 0) >= 12 || (n.data.views || 0) >= 12000);
+        const auraKey = (n) => {
+          if (n.isTag) return 'url(#aura-gold)';
+          if (n.id === RAW_META.root_id) return 'url(#aura-gold)';
+          const sc = n.data.script;
+          if (sc === 'ja') return 'url(#aura-ja)';
+          if (sc === 'zh-TW') return 'url(#aura-zhtw)';
+          if (sc === 'en') return 'url(#aura-en)';
+          if (sc === 'ru') return 'url(#aura-ru)';
+          return 'url(#aura-zhcn)';
+        };
+        const auraSel = gAuras.selectAll('circle.hub-nebula')
+          .data(auraHubs, n => n.id)
+          .join('circle')
+          .attr('class', 'hub-nebula')
+          .attr('r', n => {
+            if (n.isTag) return Math.min(74, 34 + (n.count || 2) * 2.2);
+            if (n.id === RAW_META.root_id) return 56;
+            if ((n.data.quotes || 0) >= 12 || (n.data.views || 0) >= 12000) return 52;
+            if ((n.data.quotes || 0) >= 8) return 38;
+            return 24;
+          })
+          .attr('fill', auraKey)
+          .style('animation-delay', (_, i) => `${(i * 0.37) % 4}s`);
+
         const tickFn = () => {
           linkSel.attr('d', lineD);
           flowSel.attr('d', lineD);
           nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
           nodes.forEach(n => NODE_POS.set(n.id, { x: n.x, y: n.y }));
-          renderHubAuras(nodes.filter(n => n.isTag || n.id === RAW_META.root_id || (n.data.quotes || 0) >= 12 || (n.data.views || 0) >= 12000), d => [d.x, d.y]);
+          auraSel.attr('cx', n => n.x).attr('cy', n => n.y);
         };
+
+        // Gentle continuous floating force: per-node phase-locked breathing drift
+        function floatingForce(initialAmp) {
+          let ns = [];
+          function force(alpha) {
+            const amp = force.amp;
+            if (!amp) return;
+            const t = performance.now() * 0.001;
+            for (let i = 0; i < ns.length; i++) {
+              const n = ns[i];
+              if (n._phase === undefined) n._phase = (i * 1.6180339) % 6.283185;
+              const ph = n._phase;
+              const breathe = 0.55 + 0.45 * Math.sin(t * 0.45 + ph);
+              n.vx += Math.cos(t * 0.62 + ph) * amp * breathe * alpha;
+              n.vy += Math.sin(t * 0.51 + ph * 1.37) * amp * breathe * alpha;
+            }
+          }
+          force.amp = initialAmp;
+          force.initialize = (nsIn) => { ns = nsIn; };
+          return force;
+        }
+
+        // Soft viewport containment force: keeps the floating cloud from drifting off screen
+        function containForce() {
+          let ns = [];
+          function force(alpha) {
+            const left = W * 0.12, right = W * 0.88, top = H * 0.14, bottom = H * 0.86;
+            for (let i = 0; i < ns.length; i++) {
+              const n = ns[i];
+              if (n.x < left) n.vx += (left - n.x) * 0.05 * alpha;
+              else if (n.x > right) n.vx -= (n.x - right) * 0.05 * alpha;
+              if (n.y < top) n.vy += (top - n.y) * 0.05 * alpha;
+              else if (n.y > bottom) n.vy -= (n.y - bottom) * 0.05 * alpha;
+            }
+          }
+          force.initialize = (nsIn) => { ns = nsIn; };
+          return force;
+        }
+
+        const baseCharge = (d) => d.isTag ? -480 * CLOUD_GRAVITY : -230 * CLOUD_GRAVITY;
 
         FORCE_SIM = d3.forceSimulation(nodes)
           .force('link', d3.forceLink(links).id(d => d.id)
             .distance(d => d.isTagLink ? (72 + Math.sqrt(d.source.count || 2) * 14) : 54)
             .strength(d => d.isTagLink ? 0.28 : 0.72))
-          .force('charge', d3.forceManyBody().strength(d => d.isTag ? -480 : -230))
+          .force('charge', d3.forceManyBody().strength(baseCharge))
           .force('collide', d3.forceCollide(d => d.isTag ? 38 : 20))
           .force('center', d3.forceCenter(W * 0.5, H * 0.5))
-          .force('x', d3.forceX(W * 0.5).strength(0.04))
-          .force('y', d3.forceY(H * 0.5).strength(0.04))
+          .force('x', d3.forceX(W * 0.5).strength(0.08))
+          .force('y', d3.forceY(H * 0.5).strength(0.08))
+          .force('contain', containForce())
+          .force('drift', floatingForce(CLOUD_FLOAT ? 1.2 : 0))
+          .velocityDecay(0.58)
+          .alphaDecay(0)        // never dies out: continuous living graph
+          .alphaMin(0)
           .on('tick', tickFn);
 
+        // Pre-settle into a balanced cluster, then let it live & float
+        FORCE_SIM.stop();
+        FORCE_SIM.alpha(1);
         FORCE_SIM.tick(180);
         tickFn();
+        if (CLOUD_FLOAT) {
+          FORCE_SIM.alphaTarget(0.06);
+          FORCE_SIM.alpha(0.06);
+          FORCE_SIM.restart();
+        }
 
         nodeSel.call(d3.drag()
           .on('start', (ev, d) => { if (!ev.active) FORCE_SIM.alphaTarget(0.28).restart(); d.fx = d.x; d.fy = d.y; })
           .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
-          .on('end', (ev, d) => { if (!ev.active) FORCE_SIM.alphaTarget(0); d.fx = null; d.fy = null; })
+          .on('end', (ev, d) => {
+            if (!ev.active) {
+              d.fx = null; d.fy = null;
+              if (CLOUD_FLOAT) {
+                FORCE_SIM.alphaTarget(0.06);
+              } else {
+                FORCE_SIM.alphaTarget(0);
+                setTimeout(() => { if (FORCE_SIM && !CLOUD_FLOAT) FORCE_SIM.stop(); }, 900);
+              }
+            }
+          })
         );
       }
 
@@ -3086,6 +3180,27 @@
       document.getElementById('chk-lod-labels').onchange = (e) => {
         CLOUD_LOD_LABELS = e.target.checked;
         updateCloudLOD(CAM_TRANSFORM.k || 0.7);
+      };
+      document.getElementById('chk-float').onchange = (e) => {
+        CLOUD_FLOAT = e.target.checked;
+        if (LAYOUT === 'force' && FORCE_SIM) {
+          const driftForce = FORCE_SIM.force('drift');
+          if (driftForce) driftForce.amp = CLOUD_FLOAT ? 1.2 : 0;
+          if (CLOUD_FLOAT) {
+            FORCE_SIM.alpha(0.10).alphaTarget(0.06).restart();
+          } else {
+            FORCE_SIM.alphaTarget(0);
+            setTimeout(() => { if (FORCE_SIM && !CLOUD_FLOAT) FORCE_SIM.stop(); }, 900);
+          }
+        }
+      };
+      document.getElementById('rng-gravity').oninput = (e) => {
+        CLOUD_GRAVITY = Number(e.target.value) || 1.0;
+        if (LAYOUT === 'force' && FORCE_SIM) {
+          FORCE_SIM.force('charge').strength(d => d.isTag ? -480 * CLOUD_GRAVITY : -230 * CLOUD_GRAVITY);
+          FORCE_SIM.alpha(0.5).restart();
+          if (!CLOUD_FLOAT) { setTimeout(() => { if (FORCE_SIM) FORCE_SIM.alphaTarget(0); }, 300); }
+        }
       };
 
       function runFindMyAccount() {
